@@ -76,7 +76,7 @@
           </div>
         </div>
 
-        <!-- 2. 선발인원 및 지급 현황 Tab -->
+        <!-- 2. 장학금 지급현황 Tab -->
         <div v-if="activeTab === 'awards'" class="tab-pane reveal active">
           <div class="glass-card awards-card">
             <h2 class="awards-title">장학생선발인원 및 장학금지급현황 &lt;년도별&gt;</h2>
@@ -122,7 +122,7 @@ defineEmits(['back']);
 
 const tabs = [
   { id: 'performance', name: '사업실적' },
-  { id: 'awards', name: '선발인원 및 지급 현황' }
+  { id: 'awards', name: '장학금 지급현황' }
 ];
 
 const getTabFromHash = (): string => {
@@ -388,7 +388,7 @@ onUnmounted(() => {
   margin-bottom: 35px;
 }
 
-/* ===== 선발인원 및 지급 현황 ===== */
+/* ===== 장학금 지급현황 ===== */
 /* 표가 6열이라 perf-main-card(800px)로는 좁다. 가로 스크롤이 생기지 않도록 넓게 잡고 가운데 둔다. */
 .awards-card {
   width: 100%;

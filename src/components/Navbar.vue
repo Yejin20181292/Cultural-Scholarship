@@ -81,7 +81,7 @@
               <h4 class="mega-col-title" @click="handleNavClick('scholarship-sub', 'performance')">재단사업</h4>
               <ul class="mega-sub-list">
                 <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'performance')">· 사업실적</a></li>
-                <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'awards')">· 선발인원 및 지급 현황</a></li>
+                <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'awards')">· 장학금 지급현황</a></li>
               </ul>
             </div>
 
@@ -245,7 +245,7 @@
               </li>
               <li>
                 <a href="#" @click.prevent="handleNavClick('scholarship-sub', 'awards')">
-                  · 선발인원 및 지급 현황
+                  · 장학금 지급현황
                 </a>
               </li>
             </ul>
