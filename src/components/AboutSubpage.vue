@@ -439,8 +439,8 @@ interface DonorCompany {
 
 const donorCompanies: DonorCompany[] = [
   {
-    name: '회장님',
-    logoText: '회장',
+    name: '박준형 이사장',
+    logoText: '이사장',
     category: '주력 출연사',
     desc: '재단 설립을 이끈 발기인으로, 기본재산 증자와 장학 기금 출연을 이어오며 장학 사업의 토대를 마련했습니다.'
   },
