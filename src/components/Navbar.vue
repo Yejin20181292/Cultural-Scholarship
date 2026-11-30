@@ -70,7 +70,7 @@
                 <li><a href="#" @click.prevent="handleNavClick('about-sub', 'founding')">· 설립취지</a></li>
                 <li><a href="#" @click.prevent="handleNavClick('about-sub', 'history')">· 연혁</a></li>
                 <li><a href="#" @click.prevent="handleNavClick('about-sub', 'assets')">· 자산현황</a></li>
-                <li><a href="#" @click.prevent="handleNavClick('about-sub', 'donors')">· 출연사</a></li>
+                <li><a href="#" @click.prevent="handleNavClick('about-sub', 'donors')">· 출연내역</a></li>
                 <li><a href="#" @click.prevent="handleNavClick('about-sub', 'people')">· 함께하는 사람들</a></li>
                 <li><a href="#" @click.prevent="handleNavClick('about-sub', 'contact')">· 오시는 길</a></li>
               </ul>
@@ -209,7 +209,7 @@
               </li>
               <li>
                 <a href="#" @click.prevent="handleNavClick('about-sub', 'donors')">
-                  · 출연사
+                  · 출연내역
                 </a>
               </li>
               <li>

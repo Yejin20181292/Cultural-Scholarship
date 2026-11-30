@@ -187,7 +187,7 @@
           </div>
         </div>
 
-        <!-- 5. 출연사 (Donors & Contributors) -->
+        <!-- 5. 출연내역 (Donors & Contributors) -->
         <div v-if="activeTab === 'donors'" class="tab-pane reveal active">
           <div class="donors-wrapper glass-card">
             <div class="donors-header">
@@ -422,7 +422,7 @@ const tabs = [
   { id: 'founding', name: '설립취지' },
   { id: 'history', name: '연혁' },
   { id: 'assets', name: '자산현황' },
-  { id: 'donors', name: '출연사' },
+  { id: 'donors', name: '출연내역' },
   { id: 'people', name: '함께하는 사람들' },
   { id: 'contact', name: '오시는 길' }
 ];
