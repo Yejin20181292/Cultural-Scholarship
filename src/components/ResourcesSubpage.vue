@@ -13,7 +13,7 @@
       <div class="sub-tabs-wrapper">
         <div class="sub-tabs">
           <button
-            v-for="tab in tabs"
+            v-for="tab in visibleTabs"
             :key="tab.id"
             class="tab-btn"
             :class="{ active: activeTab === tab.id }"
@@ -270,13 +270,20 @@ const setActiveTab = (tabId: string) => {
   window.location.hash = `#resources-sub/${tabId}`;
 };
 
-// 재단소식과 자료실은 같은 화면을 쓴다. 지금 열린 탭이 어느 메뉴 것인지에 따라 배너를 바꾼다.
-// 여기 탭 목록은 Navbar.vue 의 NEWS_TABS 와 같아야 한다.
-const NEWS_TABS = ['news', 'rules'];
+// 재단소식과 자료실은 같은 화면을 쓴다. 지금 열린 탭이 어느 메뉴 것인지에 따라
+// 배너와 탭 막대를 바꾼다. 이 목록은 Navbar.vue 의 NEWS_TABS 와 같아야 한다.
+const NEWS_TABS = ['notice', 'news', 'rules'];
+const isNewsTab = computed(() => NEWS_TABS.includes(activeTab.value));
+
 const banner = computed(() =>
-  NEWS_TABS.includes(activeTab.value)
+  isNewsTab.value
     ? { subtitle: 'FOUNDATION NEWS', title: '재단소식' }
     : { subtitle: 'RESOURCES & GUIDELINES', title: '자료실' }
+);
+
+// 자료실에는 [공시정보] 하나만 둔다. 나머지 탭은 재단소식 쪽에서만 보인다.
+const visibleTabs = computed(() =>
+  isNewsTab.value ? tabs.filter(t => t.id !== 'archive') : tabs.filter(t => t.id === 'archive')
 );
 
 const searchQuery = ref('');

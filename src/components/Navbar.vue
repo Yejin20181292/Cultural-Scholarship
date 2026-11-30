@@ -50,7 +50,7 @@
 
           <!-- 5. 자료실 -->
           <li>
-            <a href="#" :class="{ 'active': isResourcesActive }" @click.prevent="handleNavClick('resources-sub', 'notice')" class="nav-main-link">
+            <a href="#" :class="{ 'active': isResourcesActive }" @click.prevent="handleNavClick('resources-sub', 'archive')" class="nav-main-link">
               <span>자료실</span>
               <svg class="nav-chevron-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -98,6 +98,7 @@
             <div class="mega-menu-col">
               <h4 class="mega-col-title" @click="handleNavClick('resources-sub', 'news')">재단소식</h4>
               <ul class="mega-sub-list">
+                <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'notice')">· 공지사항</a></li>
                 <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">· 소식</a></li>
                 <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">· 장학생 준수사항</a></li>
               </ul>
@@ -105,9 +106,8 @@
 
             <!-- Col 5: 자료실 -->
             <div class="mega-menu-col">
-              <h4 class="mega-col-title" @click="handleNavClick('resources-sub', 'notice')">자료실</h4>
+              <h4 class="mega-col-title" @click="handleNavClick('resources-sub', 'archive')">자료실</h4>
               <ul class="mega-sub-list">
-                <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'notice')">· 공지사항</a></li>
                 <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'archive')">· 공시정보</a></li>
               </ul>
             </div>
@@ -291,6 +291,11 @@
             </div>
             <ul class="mobile-sub-menu" v-show="isMobileNewsSubOpen">
               <li>
+                <a href="#" @click.prevent="handleNavClick('resources-sub', 'notice')">
+                  · 공지사항
+                </a>
+              </li>
+              <li>
                 <a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">
                   · 소식
                 </a>
@@ -306,7 +311,7 @@
           <!-- Mobile 5. 자료실 -->
           <li class="mobile-dropdown-group">
             <div class="mobile-nav-row">
-              <a href="#" :class="{ 'active': isResourcesActive }" @click.prevent="handleNavClick('resources-sub', 'notice')" class="mobile-main-link">
+              <a href="#" :class="{ 'active': isResourcesActive }" @click.prevent="handleNavClick('resources-sub', 'archive')" class="mobile-main-link">
                 자료실
               </a>
               <button class="mobile-sub-toggle" @click.stop="isMobileResourceSubOpen = !isMobileResourceSubOpen" aria-label="서브메뉴 토글">
@@ -316,11 +321,6 @@
               </button>
             </div>
             <ul class="mobile-sub-menu" v-show="isMobileResourceSubOpen">
-              <li>
-                <a href="#" @click.prevent="handleNavClick('resources-sub', 'notice')">
-                  · 공지사항
-                </a>
-              </li>
               <li>
                 <a href="#" @click.prevent="handleNavClick('resources-sub', 'archive')">
                   · 공시정보
@@ -387,7 +387,7 @@ const currentTab = ref(getTabFromHash());
 const syncTab = () => { currentTab.value = getTabFromHash(); };
 
 // 재단소식 메뉴가 쓰는 탭 목록. 자료실은 그 나머지를 쓴다.
-const NEWS_TABS = ['news', 'rules'];
+const NEWS_TABS = ['notice', 'news', 'rules'];
 const isNewsActive = computed(() => props.currentView === 'resources-sub' && NEWS_TABS.includes(currentTab.value));
 const isResourcesActive = computed(() => props.currentView === 'resources-sub' && !NEWS_TABS.includes(currentTab.value));
 
