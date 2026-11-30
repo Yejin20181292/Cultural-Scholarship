@@ -226,8 +226,8 @@ const cohortLabel = computed(() => {
 });
 
 // ----- 장학생 준수사항 -----
-// 본문은 [재단사업] > [장학생 준수사항]에 있고, 여기에는 목록만 둔다.
-// 항목을 고칠 때는 ScholarshipSubpage.vue 의 details 도 함께 고쳐야 한다.
+// 본문은 [재단소식] > [장학생 준수사항]에 있고, 여기에는 목록만 둔다.
+// 항목을 고칠 때는 ScholarshipRules.vue 의 details 도 함께 고쳐야 한다.
 const ruleItems = [
   { badge: '01', title: '장학생 자격 유지 조건', target: '국내 소재 대학교 재학생' },
   { badge: '02', title: '장학금 지급 및 등록', target: '장학생으로 선발된 대학교 재학생' },
@@ -238,7 +238,7 @@ const ruleItems = [
   { badge: '07', title: '장학금 이중 수혜', target: '타 장학금을 함께 받는 장학생' }
 ];
 
-const goRules = () => emit('navigate', 'scholarship-sub', 'rules');
+const goRules = () => emit('navigate', 'resources-sub', 'rules');
 
 // Board State & Data
 const selectedBoardCategory = ref('all');

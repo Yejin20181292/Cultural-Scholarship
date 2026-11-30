@@ -31,7 +31,6 @@
             <ul>
               <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'performance')">사업실적</a></li>
               <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'awards')">선발인원 및 지급 현황</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'rules')">장학생 준수사항</a></li>
             </ul>
           </div>
 
@@ -47,6 +46,7 @@
             <h4 class="col-title title-serif">재단소식</h4>
             <ul>
               <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">소식</a></li>
+              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">장학생 준수사항</a></li>
             </ul>
           </div>
 

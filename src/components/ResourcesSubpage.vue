@@ -3,8 +3,8 @@
     <!-- Hero Banner -->
     <div class="sub-banner">
       <div class="container banner-container">
-        <span class="banner-subtitle">RESOURCES & GUIDELINES</span>
-        <h1 class="banner-title title-serif">자료실</h1>
+        <span class="banner-subtitle">{{ banner.subtitle }}</span>
+        <h1 class="banner-title title-serif">{{ banner.title }}</h1>
       </div>
     </div>
 
@@ -164,7 +164,12 @@
           </div>
         </div>
 
-        <!-- 3. 공시정보 Tab -->
+        <!-- 3. 장학생 준수사항 Tab -->
+        <div v-if="activeTab === 'rules'" class="tab-pane reveal active">
+          <ScholarshipRules />
+        </div>
+
+        <!-- 4. 공시정보 Tab -->
         <div v-if="activeTab === 'archive'" class="tab-pane reveal active">
           <p class="archive-notice">국세청 홈택스 홈페이지 내 [국세청 홈택스 &gt; 공익법인결산서류공시 &gt; 공익법인 결산서류등 공시]에서도 열람하실 수 있습니다.</p>
           <div class="resources-grid">
@@ -208,6 +213,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import ScholarshipRules from './ScholarshipRules.vue';
 import news46thCeremony from '../assets/news_46th_ceremony.jpg';
 import news47thCeremony from '../assets/news_47th_ceremony.jpg';
 import newsRuralScholarship from '../assets/news_rural_scholarship.jpg';
@@ -236,6 +242,7 @@ defineEmits(['back']);
 const tabs = [
   { id: 'notice', name: '공지사항' },
   { id: 'news', name: '소식' },
+  { id: 'rules', name: '장학생 준수사항' },
   { id: 'archive', name: '공시정보' }
 ];
 
@@ -262,6 +269,15 @@ const setActiveTab = (tabId: string) => {
   activeTab.value = tabId;
   window.location.hash = `#resources-sub/${tabId}`;
 };
+
+// 재단소식과 자료실은 같은 화면을 쓴다. 지금 열린 탭이 어느 메뉴 것인지에 따라 배너를 바꾼다.
+// 여기 탭 목록은 Navbar.vue 의 NEWS_TABS 와 같아야 한다.
+const NEWS_TABS = ['news', 'rules'];
+const banner = computed(() =>
+  NEWS_TABS.includes(activeTab.value)
+    ? { subtitle: 'FOUNDATION NEWS', title: '재단소식' }
+    : { subtitle: 'RESOURCES & GUIDELINES', title: '자료실' }
+);
 
 const searchQuery = ref('');
 

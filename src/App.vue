@@ -17,14 +17,22 @@ import { isAuthEnabled } from './composables/useAuth';
 
 export type ViewType = 'home' | 'about-sub' | 'scholarship-sub' | 'community-sub' | 'resources-sub';
 
-// 공지사항이 자료실 아래로 들어가기 전에 쓰던 주소를 새 주소로 바꿔준다.
+// 옛 주소를 지금 주소로 바꿔준다.
 // #notice-sub/notice → #resources-sub/notice, #notice-sub/detail/3 → #resources-sub/notice/3
+// 장학생 준수사항이 재단사업에서 재단소식으로 옮겨가기 전 주소: #scholarship-sub/rules → #resources-sub/rules
 const normalizeLegacyHash = () => {
   const hash = window.location.hash;
+  const base = `${window.location.pathname}${window.location.search}`;
+
+  if (hash.startsWith('#scholarship-sub/rules')) {
+    window.location.replace(`${base}#resources-sub/rules`);
+    return;
+  }
+
   if (!hash.startsWith('#notice-sub')) return;
   const detailId = hash.split('/')[2];
   window.location.replace(
-    `${window.location.pathname}${window.location.search}#resources-sub/notice${detailId ? `/${detailId}` : ''}`
+    `${base}#resources-sub/notice${detailId ? `/${detailId}` : ''}`
   );
 };
 

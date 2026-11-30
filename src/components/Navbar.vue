@@ -82,7 +82,6 @@
               <ul class="mega-sub-list">
                 <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'performance')">· 사업실적</a></li>
                 <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'awards')">· 선발인원 및 지급 현황</a></li>
-                <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'rules')">· 장학생 준수사항</a></li>
               </ul>
             </div>
 
@@ -100,6 +99,7 @@
               <h4 class="mega-col-title" @click="handleNavClick('resources-sub', 'news')">재단소식</h4>
               <ul class="mega-sub-list">
                 <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">· 소식</a></li>
+                <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">· 장학생 준수사항</a></li>
               </ul>
             </div>
 
@@ -248,11 +248,6 @@
                   · 선발인원 및 지급 현황
                 </a>
               </li>
-              <li>
-                <a href="#" @click.prevent="handleNavClick('scholarship-sub', 'rules')">
-                  · 장학생 준수사항
-                </a>
-              </li>
             </ul>
           </li>
 
@@ -288,7 +283,24 @@
               <a href="#" :class="{ 'active': isNewsActive }" @click.prevent="handleNavClick('resources-sub', 'news')" class="mobile-main-link">
                 재단소식
               </a>
+              <button class="mobile-sub-toggle" @click.stop="isMobileNewsSubOpen = !isMobileNewsSubOpen" aria-label="서브메뉴 토글">
+                <svg class="chevron-icon" :class="{ 'rotate': isMobileNewsSubOpen }" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
             </div>
+            <ul class="mobile-sub-menu" v-show="isMobileNewsSubOpen">
+              <li>
+                <a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">
+                  · 소식
+                </a>
+              </li>
+              <li>
+                <a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">
+                  · 장학생 준수사항
+                </a>
+              </li>
+            </ul>
           </li>
 
           <!-- Mobile 5. 자료실 -->
@@ -374,8 +386,10 @@ const getTabFromHash = () => window.location.hash.split('/')[1] ?? '';
 const currentTab = ref(getTabFromHash());
 const syncTab = () => { currentTab.value = getTabFromHash(); };
 
-const isNewsActive = computed(() => props.currentView === 'resources-sub' && currentTab.value === 'news');
-const isResourcesActive = computed(() => props.currentView === 'resources-sub' && currentTab.value !== 'news');
+// 재단소식 메뉴가 쓰는 탭 목록. 자료실은 그 나머지를 쓴다.
+const NEWS_TABS = ['news', 'rules'];
+const isNewsActive = computed(() => props.currentView === 'resources-sub' && NEWS_TABS.includes(currentTab.value));
+const isResourcesActive = computed(() => props.currentView === 'resources-sub' && !NEWS_TABS.includes(currentTab.value));
 
 const isScrolled = ref(false);
 const isMobileMenuOpen = ref(false);
@@ -385,6 +399,7 @@ const dropdownRef = ref<HTMLElement | null>(null);
 const isMobileAboutSubOpen = ref(true);
 const isMobileScholarshipSubOpen = ref(false);
 const isMobileCommunitySubOpen = ref(false);
+const isMobileNewsSubOpen = ref(false);
 const isMobileResourceSubOpen = ref(false);
 
 const toggleMobileMenu = () => {
