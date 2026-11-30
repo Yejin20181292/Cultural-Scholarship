@@ -100,24 +100,41 @@
         <!-- 2. 재단소식 Tab -->
         <div v-if="activeTab === 'news'" class="tab-pane reveal active">
           <!-- 목록 -->
-          <div v-if="!selectedNews" class="news-grid">
-            <div v-for="item in news" :key="item.id" class="news-card glass-card" @click="openNews(item.id)">
-              <div class="news-img-placeholder">
-                <div class="news-img-overlay">
-                  <span v-if="item.category" class="news-badge">{{ item.category }}</span>
+          <template v-if="!selectedNews">
+            <div class="news-year-filter">
+              <button
+                v-for="group in newsGroups"
+                :key="group.id"
+                class="year-chip"
+                :class="{ active: activeNewsGroup === group.id }"
+                @click="activeNewsGroup = group.id"
+              >
+                {{ group.name }}
+                <span class="year-chip-count">{{ group.count }}</span>
+              </button>
+            </div>
+
+            <div class="news-grid">
+              <div v-for="item in filteredNews" :key="item.id" class="news-card glass-card" @click="openNews(item.id)">
+                <div class="news-img-placeholder">
+                  <div class="news-img-overlay">
+                    <span v-if="item.category" class="news-badge">{{ item.category }}</span>
+                  </div>
+                  <img v-if="item.image" :src="item.image" :alt="item.title" class="news-photo" />
+                  <div v-else class="gradient-graphic" :style="{ background: item.gradient }"></div>
                 </div>
-                <img v-if="item.image" :src="item.image" :alt="item.title" class="news-photo" />
-                <div v-else class="gradient-graphic" :style="{ background: item.gradient }"></div>
-              </div>
-              <div class="news-info">
-                <span class="news-date">{{ item.date }}</span>
-                <h4 class="news-title">
-                  <a :href="`#resources-sub/news/${item.id}`" @click.prevent>{{ item.title }}</a>
-                </h4>
-                <p class="news-summary">{{ item.summary }}</p>
+                <div class="news-info">
+                  <span class="news-date">{{ item.date }}</span>
+                  <h4 class="news-title">
+                    <a :href="`#resources-sub/news/${item.id}`" @click.prevent>{{ item.title }}</a>
+                  </h4>
+                  <p class="news-summary">{{ item.summary }}</p>
+                </div>
               </div>
             </div>
-          </div>
+
+            <p v-if="!filteredNews.length" class="news-empty">등록된 소식이 없습니다.</p>
+          </template>
 
           <!-- 상세 -->
           <div v-else class="news-detail glass-card">
@@ -514,6 +531,49 @@ interface ResourceItem {
   filename?: string;
 }
 
+// 소식 연도 분류
+// 올해를 포함한 최근 5년은 연도별로 나누고, 그보다 오래된 소식은 [기타]로 묶는다.
+// 해가 바뀌면 가장 오래된 연도가 저절로 [기타]로 넘어간다.
+const NEWS_RECENT_YEARS = 5;
+const OTHER_GROUP = 'other';
+
+const newsYearOf = (item: NewsItem) => Number(item.date.slice(0, 4));
+// 최근 5년의 첫 해. 2026년이면 2022년이 경계가 된다.
+const oldestRecentYear = new Date().getFullYear() - (NEWS_RECENT_YEARS - 1);
+const newsGroupOf = (item: NewsItem) => {
+  const year = newsYearOf(item);
+  return Number.isFinite(year) && year >= oldestRecentYear ? String(year) : OTHER_GROUP;
+};
+
+// 소식이 하나도 없는 연도는 버튼을 만들지 않는다.
+const newsGroups = computed(() => {
+  const years = [...new Set(news.map(newsYearOf))]
+    .filter(year => year >= oldestRecentYear)
+    .sort((a, b) => b - a);
+
+  const groups = [
+    { id: 'all', name: '전체', count: news.length },
+    ...years.map(year => ({
+      id: String(year),
+      name: `${year}년`,
+      count: news.filter(item => newsGroupOf(item) === String(year)).length
+    }))
+  ];
+
+  const otherCount = news.filter(item => newsGroupOf(item) === OTHER_GROUP).length;
+  if (otherCount) groups.push({ id: OTHER_GROUP, name: '기타', count: otherCount });
+
+  return groups;
+});
+
+const activeNewsGroup = ref('all');
+
+const filteredNews = computed(() =>
+  activeNewsGroup.value === 'all'
+    ? news
+    : news.filter(item => newsGroupOf(item) === activeNewsGroup.value)
+);
+
 // 소식 상세 보기 — 주소는 #resources-sub/news/<번호> 형태를 쓴다.
 const getNewsIdFromHash = (): number | null => {
   const parts = window.location.hash.split('/');
@@ -876,6 +936,65 @@ onUnmounted(() => {
   .news-detail-title {
     font-size: 1.25rem;
   }
+}
+
+/* News Year Filter */
+.news-year-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.year-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.year-chip:hover {
+  border-color: var(--border-color-hover);
+  color: var(--primary-color);
+}
+
+.year-chip.active {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: var(--white);
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.year-chip-count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: rgba(6, 91, 137, 0.1);
+  color: var(--primary-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.year-chip.active .year-chip-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--white);
+}
+
+.news-empty {
+  padding: 60px 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 /* News Grid */
