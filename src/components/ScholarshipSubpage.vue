@@ -37,31 +37,6 @@
                 </p>
               </div>
 
-              <!-- Historical Photos Grid -->
-              <div class="perf-photos-grid">
-                <div class="perf-photo-card" @click="openImageModal(historyPhoto1, '제28기 장학증서 수여식')">
-                  <div class="photo-img-wrapper">
-                    <img :src="historyPhoto1" alt="제28기 장학증서 수여식" class="perf-photo-img" />
-                    <div class="photo-zoom-badge">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                      <span>확대보기</span>
-                    </div>
-                  </div>
-                  <div class="photo-caption">제28기 장학증서 수여식</div>
-                </div>
-
-                <div class="perf-photo-card" @click="openImageModal(historyPhoto2, '제1기 장학증서 수여식 (1979.3.17)')">
-                  <div class="photo-img-wrapper">
-                    <img :src="historyPhoto2" alt="제1기 장학증서 수여식 (1979.3.17)" class="perf-photo-img" />
-                    <div class="photo-zoom-badge">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                      <span>확대보기</span>
-                    </div>
-                  </div>
-                  <div class="photo-caption">제1기 장학증서 수여식 (1979.3.17)</div>
-                </div>
-              </div>
-
               <div class="perf-section-divider"></div>
 
               <!-- Table Section -->
@@ -136,32 +111,11 @@
 
       </div>
     </div>
-
-    <!-- Image Modal / Lightbox -->
-    <Teleport to="body">
-      <Transition name="modal-fade">
-        <div v-if="previewImage" class="image-modal-overlay" @click.self="closeImageModal">
-          <div class="image-modal-content">
-            <button class="image-modal-close" @click="closeImageModal" aria-label="닫기">
-              &times;
-            </button>
-            <div class="image-modal-body">
-              <img :src="previewImage.src" :alt="previewImage.title" class="enlarged-image" />
-            </div>
-            <div class="image-modal-caption">
-              {{ previewImage.title }}
-            </div>
-          </div>
-        </div>
-      </Transition>
-    </Teleport>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
-import historyPhoto1 from '../assets/history_photo1.jpg';
-import historyPhoto2 from '../assets/history_photo2.jpg';
 import { awardRows } from '../data/awards';
 
 defineEmits(['back']);
@@ -170,22 +124,6 @@ const tabs = [
   { id: 'performance', name: '사업실적' },
   { id: 'awards', name: '선발인원 및 지급 현황' }
 ];
-
-const previewImage = ref<{ src: string; title: string } | null>(null);
-
-const openImageModal = (src: string, title: string) => {
-  previewImage.value = { src, title };
-  document.body.style.overflow = 'hidden';
-};
-
-const closeImageModal = () => {
-  previewImage.value = null;
-  document.body.style.overflow = '';
-};
-
-const handleKeyDown = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && previewImage.value) closeImageModal();
-};
 
 const getTabFromHash = (): string => {
   const hash = window.location.hash;
@@ -212,13 +150,10 @@ const setActiveTab = (tabId: string) => {
 onMounted(() => {
   updateTabFromHash();
   window.addEventListener('hashchange', updateTabFromHash);
-  window.addEventListener('keydown', handleKeyDown);
 });
 
 onUnmounted(() => {
   window.removeEventListener('hashchange', updateTabFromHash);
-  window.removeEventListener('keydown', handleKeyDown);
-  document.body.style.overflow = '';
 });
 </script>
 
@@ -446,80 +381,6 @@ onUnmounted(() => {
   word-break: keep-all;
 }
 
-.perf-photos-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  width: 100%;
-  margin-bottom: 35px;
-}
-
-.perf-photo-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: #ffffff;
-  border: 1px solid var(--border-color, #e2e8f0);
-  border-radius: 10px;
-  padding: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
-  cursor: pointer;
-}
-
-.perf-photo-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(6, 91, 137, 0.12);
-}
-
-.photo-img-wrapper {
-  width: 100%;
-  height: 240px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: #f1f5f9;
-  position: relative;
-}
-
-.perf-photo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.perf-photo-card:hover .perf-photo-img {
-  transform: scale(1.03);
-}
-
-.photo-zoom-badge {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  background: rgba(15, 23, 42, 0.75);
-  color: #ffffff;
-  padding: 6px 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  opacity: 0;
-  transition: opacity var(--transition-normal);
-  font-size: 0.88rem;
-  font-weight: 600;
-  border-radius: 6px;
-}
-
-.perf-photo-card:hover .photo-zoom-badge {
-  opacity: 1;
-}
-
-.photo-caption {
-  margin-top: 10px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-secondary, #475569);
-}
-
 .perf-section-divider {
   width: 100%;
   height: 1px;
@@ -691,103 +552,6 @@ onUnmounted(() => {
   color: var(--text-primary);
 }
 
-/* Image Modal / Lightbox */
-.image-modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(12, 21, 36, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.image-modal-content {
-  position: relative;
-  max-width: 90vw;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: rgba(15, 23, 42, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 14px;
-  padding: 20px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-}
-
-.image-modal-close {
-  position: absolute;
-  top: -16px;
-  right: -16px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #0f172a;
-  border: none;
-  font-size: 1.8rem;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
-  z-index: 2010;
-}
-
-.image-modal-close:hover {
-  transform: scale(1.1);
-  background: var(--primary-color);
-  color: #ffffff;
-}
-
-.image-modal-body {
-  max-width: 100%;
-  max-height: calc(85vh - 60px);
-  overflow: hidden;
-  border-radius: 8px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.enlarged-image {
-  max-width: 100%;
-  max-height: calc(85vh - 60px);
-  object-fit: contain;
-  border-radius: 6px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-}
-
-.image-modal-caption {
-  margin-top: 14px;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-
-/* Modal Fade Animation */
-.modal-fade-enter-active,
-.modal-fade-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.modal-fade-enter-from,
-.modal-fade-leave-to {
-  opacity: 0;
-  transform: scale(0.96);
-}
-
 /* Guide Wrapper */
 .guide-wrapper {
   max-width: 960px;
@@ -881,7 +645,5 @@ onUnmounted(() => {
   .process-steps { flex-direction: column; }
   .step-arrow { transform: rotate(90deg); margin: 8px 0; }
   .perf-main-card { padding: 28px 18px; }
-  .perf-photos-grid { grid-template-columns: 1fr; gap: 18px; }
-  .photo-img-wrapper { height: 200px; }
 }
 </style>
