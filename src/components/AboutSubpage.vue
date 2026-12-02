@@ -487,7 +487,7 @@ const donorCompanies: DonorCompany[] = [
   }
 ];
 
-// 오래된 연도부터 위에서 아래로 내려간다. 한 해 안에서는 월 순서대로 쌓는다.
+// 최신 연도부터 위에서 아래로 내려간다. 한 해 안에서도 늦은 달이 위에 온다.
 // milestone: 값을 넣으면 세로선 왼쪽에 연도가 크게 나온다. 그 글자가 연도 밑의 설명이 된다.
 // circle: 거기에 파란 원까지 두르고 싶을 때만 true로 둔다.
 interface HistoryEvent {
@@ -505,150 +505,150 @@ interface HistoryEntry {
 
 const historyData: HistoryEntry[] = [
   {
-    year: '1979',
-    milestone: '첫 장학생 선발',
+    year: '2026',
+    milestone: '누적 400억원',
     circle: true,
-    events: [{ title: '제1기 신라장학생 선발' }]
-  },
-  { year: '1988', events: [{ title: '누적 장학금 10억원' }] },
-  { year: '1998', events: [{ title: '누적 장학금 50억원' }] },
-  {
-    year: '2005',
-    milestone: '누적 100억원',
-    events: [{ title: '누적 장학금 100억원' }]
-  },
-  { year: '2010', events: [{ month: '02', title: '제32기 신라장학생 선발' }] },
-  {
-    year: '2011',
     events: [
-      { month: '02', title: '제33기 신라장학생 선발' },
-      { month: '09', title: '사회 취약계층 청소년 장학금 지원' },
-      { month: '12', title: '학업장려 장학금 지원' }
+      { month: '06', title: '농촌지역 중고등학생 장학금 지원' },
+      { month: '03', title: '누적 장학금 400억원' },
+      { month: '02', title: '제48기 신라장학생 선발' }
     ]
   },
   {
-    year: '2012',
+    year: '2025',
     events: [
-      { month: '02', title: '제34기 신라장학생 선발' },
-      { month: '03', title: '사회 취약계층 청소년 장학금 지원' },
-      { month: '07', title: '학업장려 장학금 지원' }
+      { month: '12', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '12', title: '학업장려 장학금 지원' },
+      { month: '09', title: '농촌지역 중고등학생 장학금 지원' },
+      { month: '02', title: '제47기 신라장학생 선발' }
     ]
   },
   {
-    year: '2013',
+    year: '2024',
     events: [
-      { month: '02', title: '제35기 신라장학생 선발' },
-      { month: '03', title: '사회 취약계층 청소년 장학금 지원' },
-      { month: '12', title: '학업장려 장학금 지원' }
+      { month: '12', title: '학업장려 장학금 지원' },
+      { month: '02', title: '제46기 신라장학생 선발' }
     ]
   },
   {
-    year: '2014',
+    year: '2023',
     events: [
-      { month: '02', title: '제36기 신라장학생 선발' },
-      { month: '05', title: '사회 취약계층 청소년 장학금 지원' },
-      { month: '12', title: '학업장려 장학금 지원' }
+      { month: '12', title: '학업장려 장학금 지원' },
+      { month: '02', title: '제45기 신라장학생 선발' }
     ]
   },
   {
-    year: '2015',
-    milestone: '누적 200억원',
+    year: '2022',
     events: [
-      { month: '02', title: '제37기 신라장학생 선발' },
-      { month: '03', title: '누적 장학금 200억원' },
-      { month: '06', title: '사회 취약계층 청소년 장학금 지원' }
-    ]
-  },
-  {
-    year: '2016',
-    events: [
-      { month: '02', title: '제38기 신라장학생 선발' },
-      { month: '04', title: '학업장려 장학금 지원' },
-      { month: '09', title: '사회 취약계층 청소년 장학금 지원' }
-    ]
-  },
-  {
-    year: '2017',
-    events: [
-      { month: '02', title: '제39기 신라장학생 선발' },
-      { month: '05', title: '사회 취약계층 청소년 장학금 지원' },
-      { month: '12', title: '학업장려 장학금 지원' }
-    ]
-  },
-  {
-    year: '2018',
-    events: [
-      { month: '02', title: '제40기 신라장학생 선발' },
-      { month: '05', title: '사회 취약계층 청소년 장학금 지원' },
-      { month: '12', title: '학업장려 장학금 지원' }
-    ]
-  },
-  {
-    year: '2019',
-    events: [
-      { month: '02', title: '제41기 신라장학생 선발' },
-      { month: '07', title: '사회 취약계층 청소년 장학금 지원' },
-      { month: '12', title: '학업장려 장학금 지원' }
-    ]
-  },
-  {
-    year: '2020',
-    events: [
-      { month: '02', title: '제42기 신라장학생 선발' },
-      { month: '10', title: '학업장려 장학금 지원' },
-      { month: '12', title: '사회 취약계층 청소년 장학금 지원' }
+      { month: '12', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '11', title: '학업장려 장학금 지원' },
+      { month: '02', title: '제44기 신라장학생 선발' }
     ]
   },
   {
     year: '2021',
     milestone: '누적 300억원',
     events: [
-      { month: '02', title: '제43기 신라장학생 선발' },
-      { month: '03', title: '누적 장학금 300억원' },
+      { month: '10', title: '학업장려 장학금 지원' },
       { month: '08', title: '사회 취약계층 청소년 장학금 지원' },
-      { month: '10', title: '학업장려 장학금 지원' }
+      { month: '03', title: '누적 장학금 300억원' },
+      { month: '02', title: '제43기 신라장학생 선발' }
     ]
   },
   {
-    year: '2022',
+    year: '2020',
     events: [
-      { month: '02', title: '제44기 신라장학생 선발' },
-      { month: '11', title: '학업장려 장학금 지원' },
-      { month: '12', title: '사회 취약계층 청소년 장학금 지원' }
+      { month: '12', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '10', title: '학업장려 장학금 지원' },
+      { month: '02', title: '제42기 신라장학생 선발' }
     ]
   },
   {
-    year: '2023',
+    year: '2019',
     events: [
-      { month: '02', title: '제45기 신라장학생 선발' },
-      { month: '12', title: '학업장려 장학금 지원' }
-    ]
-  },
-  {
-    year: '2024',
-    events: [
-      { month: '02', title: '제46기 신라장학생 선발' },
-      { month: '12', title: '학업장려 장학금 지원' }
-    ]
-  },
-  {
-    year: '2025',
-    events: [
-      { month: '02', title: '제47기 신라장학생 선발' },
-      { month: '09', title: '농촌지역 중고등학생 장학금 지원' },
       { month: '12', title: '학업장려 장학금 지원' },
-      { month: '12', title: '사회 취약계층 청소년 장학금 지원' }
+      { month: '07', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '02', title: '제41기 신라장학생 선발' }
     ]
   },
   {
-    year: '2026',
-    milestone: '누적 400억원',
-    circle: true,
+    year: '2018',
     events: [
-      { month: '02', title: '제48기 신라장학생 선발' },
-      { month: '03', title: '누적 장학금 400억원' },
-      { month: '06', title: '농촌지역 중고등학생 장학금 지원' }
+      { month: '12', title: '학업장려 장학금 지원' },
+      { month: '05', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '02', title: '제40기 신라장학생 선발' }
     ]
+  },
+  {
+    year: '2017',
+    events: [
+      { month: '12', title: '학업장려 장학금 지원' },
+      { month: '05', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '02', title: '제39기 신라장학생 선발' }
+    ]
+  },
+  {
+    year: '2016',
+    events: [
+      { month: '09', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '04', title: '학업장려 장학금 지원' },
+      { month: '02', title: '제38기 신라장학생 선발' }
+    ]
+  },
+  {
+    year: '2015',
+    milestone: '누적 200억원',
+    events: [
+      { month: '06', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '03', title: '누적 장학금 200억원' },
+      { month: '02', title: '제37기 신라장학생 선발' }
+    ]
+  },
+  {
+    year: '2014',
+    events: [
+      { month: '12', title: '학업장려 장학금 지원' },
+      { month: '05', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '02', title: '제36기 신라장학생 선발' }
+    ]
+  },
+  {
+    year: '2013',
+    events: [
+      { month: '12', title: '학업장려 장학금 지원' },
+      { month: '03', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '02', title: '제35기 신라장학생 선발' }
+    ]
+  },
+  {
+    year: '2012',
+    events: [
+      { month: '07', title: '학업장려 장학금 지원' },
+      { month: '03', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '02', title: '제34기 신라장학생 선발' }
+    ]
+  },
+  {
+    year: '2011',
+    events: [
+      { month: '12', title: '학업장려 장학금 지원' },
+      { month: '09', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '02', title: '제33기 신라장학생 선발' }
+    ]
+  },
+  { year: '2010', events: [{ month: '02', title: '제32기 신라장학생 선발' }] },
+  {
+    year: '2005',
+    milestone: '누적 100억원',
+    events: [{ title: '누적 장학금 100억원' }]
+  },
+  { year: '1998', events: [{ title: '누적 장학금 50억원' }] },
+  { year: '1988', events: [{ title: '누적 장학금 10억원' }] },
+  {
+    year: '1979',
+    milestone: '첫 장학생 선발',
+    circle: true,
+    events: [{ title: '제1기 신라장학생 선발' }]
   }
 ];
 
@@ -666,9 +666,9 @@ interface HistoryPhoto {
 }
 
 const historyPhotos: HistoryPhoto[] = [
-  { src: historyPhoto2, alt: '제1기 장학증서 수여식 (1979. 3. 17)', top: '7%', right: '24px', size: '270px' },
-  { src: news46thPhoto2, alt: '제46기 장학증서 수여식 (2024. 8. 31)', top: '36%', right: '175px', size: '165px', blob: true },
-  { src: news47thPhoto4, alt: '제47기 장학생 오리엔테이션 (2025. 8. 30)', top: '73%', right: '16px', size: '275px' }
+  { src: news47thPhoto4, alt: '제47기 장학생 오리엔테이션 (2025. 8. 30)', top: '7%', right: '16px', size: '275px' },
+  { src: news46thPhoto2, alt: '제46기 장학증서 수여식 (2024. 8. 31)', top: '36%', right: '70px', size: '165px', blob: true },
+  { src: historyPhoto2, alt: '제1기 장학증서 수여식 (1979. 3. 17)', top: '73%', right: '24px', size: '270px' }
 ];
 interface BoardMember {
   role: string;
