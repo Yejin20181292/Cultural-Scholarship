@@ -4,7 +4,10 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="#" class="logo" @click.prevent="handleNavClick('home')">
-            <img src="../assets/logo.png" alt="재단법인 신라문화장학재단" class="logo-img" />
+            <span class="logo-stack">
+              <img :src="logoKo" alt="재단법인 신라문화장학재단" class="logo-img" :class="{ 'is-hidden': showEnglishLogo }" />
+              <img :src="logoEn" alt="" aria-hidden="true" class="logo-img" :class="{ 'is-hidden': !showEnglishLogo }" />
+            </span>
           </a>
           <p class="brand-credo">
             신라문화장학재단은 꿈과 열정을 가진 인재들이 경제적 어려움 없이 무한한 잠재력을 발휘하여
@@ -116,10 +119,14 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import type { ViewType } from '../App.vue';
 import { isCommunityEnabled } from '../composables/useFeatureFlags';
+import { useLogoSwap } from '../composables/useLogoSwap';
 
 const emit = defineEmits<{
   (e: 'navigate', view: ViewType, subTab?: string): void;
 }>();
+
+// 로고는 30초마다 한글판 ↔ 영문판으로 바뀐다. 헤더와 같은 타이머를 공유한다.
+const { logoKo, logoEn, showEnglishLogo } = useLogoSwap();
 
 const handleNavClick = (view: ViewType, subTab?: string) => {
   emit('navigate', view, subTab);
@@ -192,10 +199,24 @@ onUnmounted(() => {
   transform: scale(1.02);
 }
 
+/* 한글판·영문판 로고를 같은 그리드 칸에 겹쳐 두고 opacity로 바꾼다. */
+.logo-stack {
+  display: grid;
+}
+
+.logo-stack > .logo-img {
+  grid-area: 1 / 1;
+}
+
 .logo-img {
   height: 52px;
   width: auto;
   display: block;
+  transition: opacity 0.6s ease;
+}
+
+.logo-img.is-hidden {
+  opacity: 0;
 }
 
 .brand-credo {

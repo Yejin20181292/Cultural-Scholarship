@@ -2,7 +2,10 @@
   <header class="header" :class="{ 'scrolled': isScrolled }">
     <div class="container header-container">
       <a href="#" class="logo" @click.prevent="handleNavClick('home')">
-        <img src="../assets/logo.png" alt="재단법인 신라문화장학재단" class="logo-img" />
+        <span class="logo-stack">
+          <img :src="logoKo" alt="재단법인 신라문화장학재단" class="logo-img" :class="{ 'is-hidden': showEnglishLogo }" />
+          <img :src="logoEn" alt="" aria-hidden="true" class="logo-img" :class="{ 'is-hidden': !showEnglishLogo }" />
+        </span>
       </a>
 
       <!-- Desktop Navigation -->
@@ -361,6 +364,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useAuth, isAuthEnabled } from '../composables/useAuth';
 import { isCommunityEnabled } from '../composables/useFeatureFlags';
+import { useLogoSwap } from '../composables/useLogoSwap';
 import type { ViewType } from '../App.vue';
 
 const props = defineProps<{
@@ -372,6 +376,9 @@ const emit = defineEmits<{
 }>();
 
 const { user, openAuthModal, openMyPageModal, logout } = useAuth();
+
+// 로고는 30초마다 한글판 ↔ 영문판으로 바뀐다. 푸터와 같은 타이머를 공유한다.
+const { logoKo, logoEn, showEnglishLogo } = useLogoSwap();
 
 // 재단소식과 자료실은 같은 화면(resources-sub)을 쓴다.
 // currentView 만으로는 둘 중 어느 메뉴가 선택된 상태인지 구분할 수 없어
@@ -501,11 +508,25 @@ onUnmounted(() => {
   transform: scale(1.02);
 }
 
+/* 한글판·영문판 로고를 같은 그리드 칸에 겹쳐 두고 opacity로 바꾼다.
+   두 이미지가 같은 크기라 겹쳐도 주변 배치가 흔들리지 않는다. */
+.logo-stack {
+  display: grid;
+}
+
+.logo-stack > .logo-img {
+  grid-area: 1 / 1;
+}
+
 .logo-img {
   height: 52px;
   width: auto;
   display: block;
-  transition: height var(--transition-normal);
+  transition: height var(--transition-normal), opacity 0.6s ease;
+}
+
+.logo-img.is-hidden {
+  opacity: 0;
 }
 
 .header.scrolled .logo-img {
