@@ -108,7 +108,7 @@
             <div class="timeline-header">
               <span class="timeline-subtitle">FOUNDATION HISTORY</span>
               <h2 class="timeline-title title-serif">신라문화장학재단 발자취</h2>
-              <p class="timeline-desc">1978년 설립 이래 인재 육성과 학생들의 발전을 위해 걸어온 47년간의 역사입니다.</p>
+              <p class="timeline-desc">1978년 설립 이래 인재 육성과 학생들의 발전을 위해 걸어온 48년간의 역사입니다.</p>
             </div>
 
             <div class="timeline-rail" ref="railRef">
@@ -135,8 +135,12 @@
                 <!-- 세로선 오른쪽: 모든 연도의 내용 -->
                 <div class="tl-body">
                   <span class="tl-year">{{ item.year }}</span>
-                  <h4 class="tl-title">{{ item.title }}</h4>
-                  <p v-if="item.desc" class="tl-desc">{{ item.desc }}</p>
+                  <ul class="tl-events">
+                    <li v-for="(ev, j) in item.events" :key="j" class="tl-event">
+                      <span class="tl-month">{{ ev.month ? ev.month + '월' : '' }}</span>
+                      <span class="tl-event-title">{{ ev.title }}</span>
+                    </li>
+                  </ul>
                 </div>
 
               </div>
@@ -483,30 +487,169 @@ const donorCompanies: DonorCompany[] = [
   }
 ];
 
-// 오래된 연도부터 위에서 아래로 내려간다.
+// 오래된 연도부터 위에서 아래로 내려간다. 한 해 안에서는 월 순서대로 쌓는다.
 // milestone: 값을 넣으면 세로선 왼쪽에 연도가 크게 나온다. 그 글자가 연도 밑의 설명이 된다.
 // circle: 거기에 파란 원까지 두르고 싶을 때만 true로 둔다.
+interface HistoryEvent {
+  // 두 자리 월. 월이 기록되지 않은 항목은 비워 둔다.
+  month?: string;
+  title: string;
+}
+
 interface HistoryEntry {
   year: string;
-  title: string;
-  desc?: string;
+  events: HistoryEvent[];
   milestone?: string;
   circle?: boolean;
 }
 
 const historyData: HistoryEntry[] = [
-  { year: '1978', title: '(재)신라문화장학재단 설립', desc: '1978. 03. 11', milestone: '재단 설립', circle: true },
-  { year: '1988', title: '총자산 50억원 달성' },
-  { year: '1994', title: '출연재산 50억원 달성' },
-  { year: '1997', title: '총자산 100억원 달성, 출연재산 100억원 달성', milestone: '자산 100억원' },
-  { year: '2007', title: '총자산 200억원 달성' },
-  { year: '2008', title: '출연재산 200억원 달성' },
-  { year: '2011', title: '총자산 300억원 달성, 출연재산 300억원 달성' },
-  { year: '2013', title: '총자산 400억원 달성' },
-  { year: '2015', title: '총자산 500억원 달성, 출연재산 400억원 달성' },
-  { year: '2018', title: '총자산 600억원 달성, 출연재산 500억원 달성', milestone: '자산 600억원' },
-  { year: '2024', title: '제46기 장학생 장학증서 수여식', desc: '2024. 08. 31 ~ 09. 01 · 서울올림픽파크텔' },
-  { year: '2025', title: '제47기 장학생 장학증서 수여식', desc: '2025. 08. 30 · 서울올림픽파크텔' }
+  {
+    year: '1979',
+    milestone: '첫 장학생 선발',
+    circle: true,
+    events: [{ title: '제1기 신라장학생 선발' }]
+  },
+  { year: '1988', events: [{ title: '누적 장학금 10억원' }] },
+  { year: '1998', events: [{ title: '누적 장학금 50억원' }] },
+  {
+    year: '2005',
+    milestone: '누적 100억원',
+    events: [{ title: '누적 장학금 100억원' }]
+  },
+  { year: '2010', events: [{ month: '02', title: '제32기 신라장학생 선발' }] },
+  {
+    year: '2011',
+    events: [
+      { month: '02', title: '제33기 신라장학생 선발' },
+      { month: '09', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '12', title: '학업장려 장학금 지원' }
+    ]
+  },
+  {
+    year: '2012',
+    events: [
+      { month: '02', title: '제34기 신라장학생 선발' },
+      { month: '03', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '07', title: '학업장려 장학금 지원' }
+    ]
+  },
+  {
+    year: '2013',
+    events: [
+      { month: '02', title: '제35기 신라장학생 선발' },
+      { month: '03', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '12', title: '학업장려 장학금 지원' }
+    ]
+  },
+  {
+    year: '2014',
+    events: [
+      { month: '02', title: '제36기 신라장학생 선발' },
+      { month: '05', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '12', title: '학업장려 장학금 지원' }
+    ]
+  },
+  {
+    year: '2015',
+    milestone: '누적 200억원',
+    events: [
+      { month: '02', title: '제37기 신라장학생 선발' },
+      { month: '03', title: '누적 장학금 200억원' },
+      { month: '06', title: '사회 취약계층 청소년 장학금 지원' }
+    ]
+  },
+  {
+    year: '2016',
+    events: [
+      { month: '02', title: '제38기 신라장학생 선발' },
+      { month: '04', title: '학업장려 장학금 지원' },
+      { month: '09', title: '사회 취약계층 청소년 장학금 지원' }
+    ]
+  },
+  {
+    year: '2017',
+    events: [
+      { month: '02', title: '제39기 신라장학생 선발' },
+      { month: '05', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '12', title: '학업장려 장학금 지원' }
+    ]
+  },
+  {
+    year: '2018',
+    events: [
+      { month: '02', title: '제40기 신라장학생 선발' },
+      { month: '05', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '12', title: '학업장려 장학금 지원' }
+    ]
+  },
+  {
+    year: '2019',
+    events: [
+      { month: '02', title: '제41기 신라장학생 선발' },
+      { month: '07', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '12', title: '학업장려 장학금 지원' }
+    ]
+  },
+  {
+    year: '2020',
+    events: [
+      { month: '02', title: '제42기 신라장학생 선발' },
+      { month: '10', title: '학업장려 장학금 지원' },
+      { month: '12', title: '사회 취약계층 청소년 장학금 지원' }
+    ]
+  },
+  {
+    year: '2021',
+    milestone: '누적 300억원',
+    events: [
+      { month: '02', title: '제43기 신라장학생 선발' },
+      { month: '03', title: '누적 장학금 300억원' },
+      { month: '08', title: '사회 취약계층 청소년 장학금 지원' },
+      { month: '10', title: '학업장려 장학금 지원' }
+    ]
+  },
+  {
+    year: '2022',
+    events: [
+      { month: '02', title: '제44기 신라장학생 선발' },
+      { month: '11', title: '학업장려 장학금 지원' },
+      { month: '12', title: '사회 취약계층 청소년 장학금 지원' }
+    ]
+  },
+  {
+    year: '2023',
+    events: [
+      { month: '02', title: '제45기 신라장학생 선발' },
+      { month: '12', title: '학업장려 장학금 지원' }
+    ]
+  },
+  {
+    year: '2024',
+    events: [
+      { month: '02', title: '제46기 신라장학생 선발' },
+      { month: '12', title: '학업장려 장학금 지원' }
+    ]
+  },
+  {
+    year: '2025',
+    events: [
+      { month: '02', title: '제47기 신라장학생 선발' },
+      { month: '09', title: '농촌지역 중고등학생 장학금 지원' },
+      { month: '12', title: '학업장려 장학금 지원' },
+      { month: '12', title: '사회 취약계층 청소년 장학금 지원' }
+    ]
+  },
+  {
+    year: '2026',
+    milestone: '누적 400억원',
+    circle: true,
+    events: [
+      { month: '02', title: '제48기 신라장학생 선발' },
+      { month: '03', title: '누적 장학금 400억원' },
+      { month: '06', title: '농촌지역 중고등학생 장학금 지원' }
+    ]
+  }
 ];
 
 // 연표 오른쪽 여백에 자유롭게 띄우는 사진들.
@@ -1167,19 +1310,36 @@ watch(activeTab, (newTab) => {
   color: var(--primary-color, #065b89);
 }
 
-.tl-title {
+/* 한 해 안의 항목들. 월을 고정 폭으로 둬서 제목 시작점이 세로로 맞는다. */
+.tl-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tl-event {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+}
+
+.tl-month {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primary-color, #065b89);
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.tl-event-title {
   font-size: 0.95rem;
   font-weight: 400;
   line-height: 1.6;
   color: var(--text-secondary);
-}
-
-.tl-desc {
-  margin-top: 5px;
-  font-size: 0.85rem;
-  font-weight: 300;
-  color: var(--text-secondary);
-  opacity: 0.8;
 }
 
 /* ----- 오른쪽 여백에 자유롭게 떠 있는 사진들 ----- */
@@ -1283,6 +1443,11 @@ watch(activeTab, (newTab) => {
     font-size: 1.2rem;
   }
 
+  .tl-event {
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
   /* 좁은 화면에서는 자유 배치를 풀고 연표 아래에 가로로 늘어놓는다. */
   .tl-photo-layer {
     position: static;
@@ -1294,7 +1459,11 @@ watch(activeTab, (newTab) => {
   }
 
   .tl-free-photo {
-    position: static;
+    /* static으로 두면 뒤에 깔리는 파란 원(.tl-photo-blob)이 사진이 아니라
+       연표 전체를 기준으로 커져 화면을 덮는다. relative로 두고 좌표만 푼다. */
+    position: relative;
+    top: auto;
+    right: auto;
     width: 110px;
     height: 110px;
   }
