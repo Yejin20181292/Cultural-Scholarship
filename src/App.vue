@@ -20,12 +20,18 @@ export type ViewType = 'home' | 'about-sub' | 'scholarship-sub' | 'community-sub
 // 옛 주소를 지금 주소로 바꿔준다.
 // #notice-sub/notice → #resources-sub/notice, #notice-sub/detail/3 → #resources-sub/notice/3
 // 장학생 준수사항이 재단사업에서 재단소식으로 옮겨가기 전 주소: #scholarship-sub/rules → #resources-sub/rules
+// 자산현황과 출연내역을 [재단 현황] 한 탭으로 합치기 전 주소: #about-sub/donors → #about-sub/assets
 const normalizeLegacyHash = () => {
   const hash = window.location.hash;
   const base = `${window.location.pathname}${window.location.search}`;
 
   if (hash.startsWith('#scholarship-sub/rules')) {
     window.location.replace(`${base}#resources-sub/rules`);
+    return;
+  }
+
+  if (hash.startsWith('#about-sub/donors')) {
+    window.location.replace(`${base}#about-sub/assets`);
     return;
   }
 

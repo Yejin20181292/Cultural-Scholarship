@@ -161,9 +161,9 @@
           </div>
         </div>
 
-        <!-- 4. 자산현황 -->
+        <!-- 4. 재단 현황 (자산현황 + 출연내역) -->
         <div v-if="activeTab === 'assets'" class="tab-pane reveal active">
-          <div class="people-wrapper glass-card">
+          <div class="people-wrapper assets-wrapper glass-card">
             <div class="people-header">
               <span class="people-subtitle">FOUNDATION ASSETS</span>
               <h2 class="people-title title-serif">자산현황</h2>
@@ -185,10 +185,8 @@
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- 5. 출연내역 (Donors & Contributors) -->
-        <div v-if="activeTab === 'donors'" class="tab-pane reveal active">
+          <!-- 출연내역 -->
           <div class="donors-wrapper glass-card">
             <div class="donors-header">
               <span class="donors-subtitle">CONTRIBUTORS &amp; PARTNERS</span>
@@ -421,8 +419,7 @@ const tabs = [
   { id: 'greetings', name: '이사장 인사말' },
   { id: 'founding', name: '설립취지' },
   { id: 'history', name: '연혁' },
-  { id: 'assets', name: '자산현황' },
-  { id: 'donors', name: '출연내역' },
+  { id: 'assets', name: '재단 현황' },
   { id: 'people', name: '함께하는 사람들' },
   { id: 'contact', name: '오시는 길' }
 ];
@@ -2032,6 +2029,16 @@ watch(activeTab, (newTab) => {
   margin: 0 auto 40px;
   padding: 45px 50px;
   text-align: left;
+}
+
+/* 재단 현황 탭 — 자산현황 카드를 아래 출연내역 카드와 같은 폭으로 맞춘다. */
+.assets-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.assets-wrapper + .donors-wrapper {
+  margin-top: 35px;
 }
 
 .donors-header {
