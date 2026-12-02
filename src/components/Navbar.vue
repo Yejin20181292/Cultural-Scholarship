@@ -502,9 +502,14 @@ onUnmounted(() => {
 }
 
 .logo-img {
-  height: 40px;
+  height: 52px;
   width: auto;
   display: block;
+  transition: height var(--transition-normal);
+}
+
+.header.scrolled .logo-img {
+  height: 44px;
 }
 
 .nav-desktop {
@@ -1047,6 +1052,11 @@ onUnmounted(() => {
 @media (max-width: 768px) {
   .nav-desktop {
     display: none;
+  }
+
+  .logo-img,
+  .header.scrolled .logo-img {
+    height: 42px;
   }
   
   .mobile-toggle {

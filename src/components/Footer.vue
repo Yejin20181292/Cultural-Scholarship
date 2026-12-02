@@ -193,7 +193,7 @@ onUnmounted(() => {
 }
 
 .logo-img {
-  height: 40px;
+  height: 52px;
   width: auto;
   display: block;
 }
