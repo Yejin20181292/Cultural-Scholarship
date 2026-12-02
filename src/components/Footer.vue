@@ -196,8 +196,6 @@ onUnmounted(() => {
   height: 52px;
   width: auto;
   display: block;
-  /* 어두운 푸터 배경에서 읽히도록 로고를 흰색으로 반전한다. */
-  filter: brightness(0) invert(1);
 }
 
 .brand-credo {
