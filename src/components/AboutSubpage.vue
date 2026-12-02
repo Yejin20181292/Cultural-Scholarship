@@ -1127,7 +1127,8 @@ watch(activeTab, (newTab) => {
 
 /* 2. History Timeline (연혁) */
 .history-timeline-wrapper {
-  max-width: 900px;
+  /* 연혁 카드는 본문 영역 전체 폭을 쓴다. */
+  width: 100%;
   margin: 0 auto 40px;
   padding: 45px 50px;
   text-align: left;
