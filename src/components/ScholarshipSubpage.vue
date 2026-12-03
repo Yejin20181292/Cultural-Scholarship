@@ -28,15 +28,9 @@
       <div class="tab-view-content">
         <!-- 1. 장학사업 Tab -->
         <div v-if="activeTab === 'performance'" class="tab-pane reveal active">
-          <!-- 가운데 두 줄 문구 -->
+          <!-- 사진 위 문구 -->
           <div class="grant-intro">
-            <p>
-              신라문화장학재단은 가정형편 때문에 배움을 멈추는 학생이 없도록
-              <strong>장학금</strong>을 지원합니다.
-            </p>
-            <p>
-              지금까지 약 <strong>5,390명</strong>의 학생이 재단의 장학생으로 학업을 이어갔습니다.
-            </p>
+            <p>더 나은 미래를 위하여 신라문화장학재단이 함께 합니다.</p>
           </div>
 
           <!-- 사진 세 장씩 넘겨 보는 묶음 -->
@@ -51,16 +45,18 @@
               <span aria-hidden="true">&#8249;</span>
             </button>
 
-            <Transition name="grant-fade">
-              <div class="grant-photos" :key="grantPage">
-                <figure v-for="photo in visibleGrantPhotos" :key="photo.src" class="grant-photo">
-                  <span class="grant-photo-frame">
-                    <img :src="photo.src" :alt="photo.caption" />
-                  </span>
-                  <figcaption>{{ photo.caption }}</figcaption>
-                </figure>
-              </div>
-            </Transition>
+            <div class="grant-stage">
+              <Transition name="grant-fade">
+                <div class="grant-photos" :key="grantPage">
+                  <figure v-for="photo in visibleGrantPhotos" :key="photo.src" class="grant-photo">
+                    <span class="grant-photo-frame">
+                      <img :src="photo.src" :alt="photo.caption" />
+                    </span>
+                    <figcaption>{{ photo.caption }}</figcaption>
+                  </figure>
+                </div>
+              </Transition>
+            </div>
 
             <button
               v-if="grantPageCount > 1"
@@ -200,6 +196,16 @@ onUnmounted(() => {
 .grant-gallery {
   position: relative;
   padding: 0 52px;
+}
+
+/* 넘기는 동안 이전 묶음과 새 묶음이 같은 칸에 겹치게 한다.
+   위아래로 쌓이면 묶음 높이가 잠깐 두 배가 되어 아래 내용이 출렁인다. */
+.grant-stage {
+  display: grid;
+}
+
+.grant-stage > .grant-photos {
+  grid-area: 1 / 1;
 }
 
 .grant-photos {
