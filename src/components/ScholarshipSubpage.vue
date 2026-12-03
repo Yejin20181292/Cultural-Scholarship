@@ -28,59 +28,9 @@
       <div class="tab-view-content">
         <!-- 1. 장학사업 Tab -->
         <div v-if="activeTab === 'performance'" class="tab-pane reveal active">
-          <!-- 사진 위 문구 -->
-          <div class="grant-intro">
+          <ProgramGallery :photos="grantPhotos">
             <p>더 나은 미래를 위하여 <strong>신라문화장학재단</strong>이 함께 합니다.</p>
-          </div>
-
-          <!-- 사진 세 장씩 넘겨 보는 묶음 -->
-          <div class="grant-gallery">
-            <button
-              v-if="grantPageCount > 1"
-              type="button"
-              class="grant-nav prev"
-              @click="stepGrantPage(-1)"
-              aria-label="이전 사진 보기"
-            >
-              <span aria-hidden="true">&#8249;</span>
-            </button>
-
-            <div class="grant-stage">
-              <Transition name="grant-fade">
-                <div class="grant-photos" :key="grantPage">
-                  <figure v-for="photo in visibleGrantPhotos" :key="photo.src" class="grant-photo">
-                    <span class="grant-photo-frame">
-                      <img :src="photo.src" :alt="photo.caption" />
-                    </span>
-                    <figcaption>{{ photo.caption }}</figcaption>
-                  </figure>
-                </div>
-              </Transition>
-            </div>
-
-            <button
-              v-if="grantPageCount > 1"
-              type="button"
-              class="grant-nav next"
-              @click="stepGrantPage(1)"
-              aria-label="다음 사진 보기"
-            >
-              <span aria-hidden="true">&#8250;</span>
-            </button>
-
-            <div v-if="grantPageCount > 1" class="grant-dots">
-              <button
-                v-for="n in grantPageCount"
-                :key="n"
-                type="button"
-                class="grant-dot"
-                :class="{ active: n - 1 === grantPage }"
-                :aria-label="`${n}번째 사진 묶음 보기`"
-                :aria-current="n - 1 === grantPage"
-                @click="grantPage = n - 1"
-              ></button>
-            </div>
-          </div>
+          </ProgramGallery>
 
           <!-- 장학사업 종류별 안내 -->
           <ul class="grant-programs">
@@ -112,6 +62,11 @@
 
         <!-- 2. 학술연구지원사업 Tab -->
         <div v-if="activeTab === 'awards'" class="tab-pane reveal active">
+          <ProgramGallery :photos="researchPhotos">
+            <p>더 나은 미래를 위하여 <strong>신라문화장학재단</strong>이 함께 합니다.</p>
+          </ProgramGallery>
+
+          <!-- 사업 종류별 안내가 들어올 자리 -->
           <p class="tab-empty">준비 중입니다.</p>
         </div>
 
@@ -121,7 +76,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
+import ProgramGallery, { type ProgramPhoto } from './ProgramGallery.vue';
 import news47thCeremony from '../assets/news_47th_ceremony.jpg';
 import news46thCeremony from '../assets/news_46th_ceremony.jpg';
 import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
@@ -136,16 +92,9 @@ const tabs = [
   { id: 'awards', name: '학술연구지원사업' }
 ];
 
-// ----- 장학사업 탭의 사진 -----
-// 한 번에 세 장씩 보여주고 화살표로 다음 묶음을 넘긴다.
-interface GrantPhoto {
-  src: string;
-  caption: string;
-}
-
-const GRANT_PER_PAGE = 3;
-
-const grantPhotos: GrantPhoto[] = [
+// ----- 재단사업 탭의 사진 -----
+// 한 번에 세 장씩 보여주고 화살표로 다음 묶음을 넘긴다. 넘기는 동작은 ProgramGallery가 맡는다.
+const grantPhotos: ProgramPhoto[] = [
   { src: news47thCeremony, caption: '제47기 장학증서 수여식 (2025. 8. 30)' },
   { src: news46thCeremony, caption: '제46기 장학증서 수여식 (2024. 8. 31)' },
   { src: newsRuralScholarship2026, caption: '2026년 농촌지역 청소년 장학금 전달식 (2026. 6. 18)' },
@@ -153,6 +102,10 @@ const grantPhotos: GrantPhoto[] = [
   { src: news47thPhoto1, caption: '제47기 신라장학생 오리엔테이션 (2025. 8. 30)' },
   { src: news46thPhoto4, caption: '제46기 신라장학생 오리엔테이션 (2024. 8. 31)' }
 ];
+
+// 학술연구지원사업 사진은 아직 따로 없어 장학사업과 같은 것을 쓴다.
+// 사진을 받으면 이 목록만 바꾸면 된다.
+const researchPhotos: ProgramPhoto[] = grantPhotos;
 
 // ----- 장학사업의 종류 -----
 // lines: 설명 문구. 줄 수는 사업마다 다르다.
@@ -190,16 +143,6 @@ const toggleProgram = (i: number) => {
   openProgram.value = openProgram.value === i ? null : i;
 };
 
-const grantPage = ref(0);
-const grantPageCount = computed(() => Math.ceil(grantPhotos.length / GRANT_PER_PAGE));
-const visibleGrantPhotos = computed(() =>
-  grantPhotos.slice(grantPage.value * GRANT_PER_PAGE, (grantPage.value + 1) * GRANT_PER_PAGE)
-);
-
-const stepGrantPage = (delta: number) => {
-  grantPage.value = (grantPage.value + delta + grantPageCount.value) % grantPageCount.value;
-};
-
 const getTabFromHash = (): string => {
   const hash = window.location.hash;
   if (hash.startsWith('#scholarship-sub')) {
@@ -233,177 +176,6 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* ===== 장학사업 탭 ===== */
-/* 가운데 두 줄 문구 */
-.grant-intro {
-  text-align: center;
-  margin-bottom: 52px;
-}
-
-.grant-intro p {
-  margin: 0 0 8px;
-  font-size: 1.45rem;
-  line-height: 1.8;
-  font-weight: 300;
-  color: var(--text-secondary);
-  /* 좁은 화면에서 낱말 중간이 끊기지 않게 한다 */
-  word-break: keep-all;
-}
-
-.grant-intro strong {
-  color: var(--primary-color);
-  font-weight: 700;
-}
-
-/* 사진 묶음. 좌우 여백 안쪽에 화살표가 들어간다. */
-.grant-gallery {
-  position: relative;
-  padding: 0 52px;
-}
-
-/* 넘기는 동안 이전 묶음과 새 묶음이 같은 칸에 겹치게 한다.
-   위아래로 쌓이면 묶음 높이가 잠깐 두 배가 되어 아래 내용이 출렁인다. */
-.grant-stage {
-  display: grid;
-}
-
-.grant-stage > .grant-photos {
-  grid-area: 1 / 1;
-}
-
-.grant-photos {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.grant-photo {
-  margin: 0;
-}
-
-.grant-photo-frame {
-  display: block;
-  aspect-ratio: 4 / 3;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #e9eef3;
-}
-
-.grant-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.grant-photo figcaption {
-  margin-top: 12px;
-  text-align: center;
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-  word-break: keep-all;
-}
-
-/* 사진 바깥 여백에 놓이는 화살표 */
-.grant-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 2rem;
-  line-height: 1;
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity var(--transition-fast), color var(--transition-fast);
-}
-
-.grant-nav:hover {
-  opacity: 1;
-  color: var(--primary-color);
-}
-
-/* 글꼴 기준선 때문에 아래로 처지는 화살표를 올려 맞춘다 */
-.grant-nav > span {
-  display: block;
-  transform: translateY(-0.15em);
-}
-
-.grant-nav.prev {
-  left: 0;
-}
-
-.grant-nav.next {
-  right: 0;
-}
-
-.grant-dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 26px;
-}
-
-.grant-dot {
-  width: 9px;
-  height: 9px;
-  padding: 0;
-  border: 1px solid var(--primary-color);
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-  opacity: 0.5;
-  transition: opacity var(--transition-fast), background var(--transition-fast);
-}
-
-.grant-dot.active {
-  background: var(--primary-color);
-  opacity: 1;
-}
-
-.grant-fade-enter-active,
-.grant-fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-
-.grant-fade-enter-from,
-.grant-fade-leave-to {
-  opacity: 0;
-}
-
-/* 좁은 화면에서는 사진을 한 줄에 하나씩 쌓는다 */
-@media (max-width: 768px) {
-  .grant-intro {
-    margin-bottom: 36px;
-  }
-
-  .grant-intro p {
-    font-size: 1.15rem;
-    line-height: 1.75;
-  }
-
-  .grant-gallery {
-    padding: 0 34px;
-  }
-
-  .grant-photos {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-
-  .grant-nav {
-    top: 120px;
-  }
-}
-
 /* ----- 장학사업 종류별 안내 ----- */
 .grant-programs {
   list-style: none;
