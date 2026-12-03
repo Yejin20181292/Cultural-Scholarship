@@ -85,7 +85,9 @@
           <!-- 장학사업 종류별 안내 -->
           <ul class="grant-programs">
             <li v-for="(program, i) in grantPrograms" :key="program.title" class="grant-program">
-              <h3 class="grant-program-title">{{ program.title }}</h3>
+              <h3 class="grant-program-title">
+                <span class="grant-program-mark">{{ program.title }}</span>
+              </h3>
 
               <p v-for="(line, j) in program.lines" :key="j" class="grant-program-line">
                 {{ line }}
@@ -425,6 +427,19 @@ onUnmounted(() => {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--primary-color);
+}
+
+/* 형광펜으로 그은 듯한 밑줄.
+   inline이라 줄이 바뀌어도 글자 길이에 맞춰 칠해진다.
+   아래 55%만 칠해 글자 위쪽은 덮지 않는다. */
+.grant-program-mark {
+  display: inline;
+  padding: 0 3px;
+  margin: 0 -3px;
+  background-image: linear-gradient(transparent 55%, rgba(255, 222, 77, 0.65) 55%);
+  background-repeat: no-repeat;
+  /* 줄 간격이 좁아 띠가 윗줄에 닿는 것을 막는다 */
+  line-height: 1.6;
 }
 
 .grant-program-line {
