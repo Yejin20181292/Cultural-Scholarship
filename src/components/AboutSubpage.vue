@@ -1364,6 +1364,14 @@ watch(activeTab, (newTab) => {
   color: #fff;
 }
 
+/* ‹ › 글자는 글꼴 기준선 때문에 상자 한가운데보다 약 0.15em 아래에 그려진다.
+   그대로 두면 마우스를 올렸을 때 생기는 원이 화살표보다 위로 쏠려 보여 글자를 올려 맞춘다. */
+.era-nav > span,
+.era-slide-nav > span {
+  display: block;
+  transform: translateY(-0.15em);
+}
+
 .era-nav.prev {
   left: 24px;
 }
