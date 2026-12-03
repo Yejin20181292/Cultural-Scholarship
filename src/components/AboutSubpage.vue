@@ -775,8 +775,8 @@ const eras: Era[] = [
     to: 2009,
     hero: historyPhoto2,
     // 세로로 긴 사진이라 넓은 배너에서는 많이 잘린다.
-    // 연단에 선 이사장이 가운데 오도록 맞춘다. 위쪽 현수막 글자는 일부 잘린다.
-    heroPosition: 'center 35%',
+    // 값을 줄일수록 사진이 아래로 내려간다. 이사장 얼굴이 가운데 글자 밑으로 오도록 맞춘 값.
+    heroPosition: 'center 18%',
     photos: [
       { src: historyPhoto1, caption: '제28기 장학증서 수여식 (2005. 5. 20)' },
       { src: historyPhoto2, caption: '제1기 장학증서 수여식 (1979. 3. 17)' }
@@ -1316,11 +1316,10 @@ watch(activeTab, (newTab) => {
 }
 
 .era-hero-title {
-  /* 두 제목이 겹쳐 페이드되도록 띄워서 고정한다. 화살표와 겹치지 않게 좌우 여백을 둔다.
-     가운데(50%)에 두면 1979년 배너에서 이사장 얼굴을 가려 아래로 내렸다. */
+  /* 두 제목이 겹쳐 페이드되도록 띄워서 가운데 고정한다. 화살표와 겹치지 않게 좌우 여백을 둔다. */
   position: absolute;
   left: 50%;
-  top: 76%;
+  top: 50%;
   transform: translate(-50%, -50%);
   width: 100%;
   padding: 0 90px;
