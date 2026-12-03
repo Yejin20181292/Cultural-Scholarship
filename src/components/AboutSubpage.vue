@@ -748,13 +748,14 @@ const eras: Era[] = [
     from: 2020,
     to: 9999,
     hero: news47thPhoto4,
+    // 연표와 같이 최신순으로 둔다.
     photos: [
-      { src: news46thPhoto4, caption: '제46기 신라장학생 오리엔테이션 (2024. 8. 31)' },
-      { src: news46thPhoto2, caption: '제46기 장학증서 수여식 (2024. 8. 31)' },
-      { src: news47thPhoto1, caption: '제47기 신라장학생 오리엔테이션 (2025. 8. 30)' },
-      { src: news47thPhoto3, caption: '제47기 장학증서 수여식 (2025. 8. 30)' },
+      { src: newsRuralScholarship2026, caption: '2026년 농촌지역 청소년 장학금 전달식 (2026. 6. 18)' },
       { src: newsRuralPhoto1, caption: '2025년 농촌지역 청소년 장학금 전달식 (2025. 9. 8)' },
-      { src: newsRuralScholarship2026, caption: '2026년 농촌지역 청소년 장학금 전달식 (2026. 6. 18)' }
+      { src: news47thPhoto3, caption: '제47기 장학증서 수여식 (2025. 8. 30)' },
+      { src: news47thPhoto1, caption: '제47기 신라장학생 오리엔테이션 (2025. 8. 30)' },
+      { src: news46thPhoto2, caption: '제46기 장학증서 수여식 (2024. 8. 31)' },
+      { src: news46thPhoto4, caption: '제46기 신라장학생 오리엔테이션 (2024. 8. 31)' }
     ]
   },
   {
