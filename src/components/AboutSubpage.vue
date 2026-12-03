@@ -1327,6 +1327,7 @@ watch(activeTab, (newTab) => {
   z-index: 1;
   margin: 0;
   color: #fff;
+  font-family: 'SUIT Variable', sans-serif;
   font-size: clamp(2rem, 4.6vw, 4.6rem);
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -1394,7 +1395,7 @@ watch(activeTab, (newTab) => {
   border-bottom: 3px solid transparent;
   background: transparent;
   color: var(--text-secondary);
-  font-family: inherit;
+  font-family: 'SUIT Variable', sans-serif;
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
