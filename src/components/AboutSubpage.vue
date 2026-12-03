@@ -1328,8 +1328,10 @@ watch(activeTab, (newTab) => {
   margin: 0;
   color: #fff;
   font-family: 'SUIT Variable', sans-serif;
-  font-size: clamp(2rem, 4.6vw, 4.6rem);
-  font-weight: 700;
+  /* 화면 폭을 따라 커지되 너무 작거나 커지지 않게 아래위를 묶는다 */
+  font-size: clamp(2.4rem, 5.8vw, 5.8rem);
+  /* SUIT은 가변 글꼴이라 100~900 사이 아무 값이나 쓸 수 있다 */
+  font-weight: 800;
   letter-spacing: 0.01em;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
 }
