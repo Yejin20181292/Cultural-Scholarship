@@ -23,6 +23,135 @@
           </button>
         </div>
       </div>
+    </div>
+
+    <!-- 3. 연혁 (History)
+         배너·기간탭·연표를 화면 끝까지 펼치려고 .container 밖에 둔다.
+         100vw로 비집고 나오면 세로 스크롤바 폭만큼 넘쳐 가로 스크롤이 생긴다. -->
+    <div v-if="activeTab === 'history'" class="tab-pane reveal active">
+      <div class="history-page">
+        <!-- 기간 배너. 좌우 화살표로도 기간을 넘긴다. -->
+        <div class="era-hero">
+          <Transition name="era-fade">
+            <span
+              :key="currentEra.id"
+              class="era-hero-photo"
+              :style="{ backgroundImage: `url(${currentEra.hero})` }"
+              aria-hidden="true"
+            ></span>
+          </Transition>
+          <span class="era-hero-veil" aria-hidden="true"></span>
+
+          <button type="button" class="era-nav prev" @click="stepEra(-1)" aria-label="이전 기간 보기">
+            <span aria-hidden="true">&#8249;</span>
+          </button>
+
+          <Transition name="era-fade">
+            <h2 :key="currentEra.id" class="era-hero-title">{{ currentEra.label }}</h2>
+          </Transition>
+
+          <button type="button" class="era-nav next" @click="stepEra(1)" aria-label="다음 기간 보기">
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+        </div>
+
+        <!-- 기간 탭 -->
+        <div class="era-tabs" role="tablist" aria-label="연혁 기간">
+          <button
+            v-for="era in eras"
+            :key="era.id"
+            type="button"
+            role="tab"
+            class="era-tab"
+            :class="{ active: era.id === activeEraId }"
+            :aria-selected="era.id === activeEraId"
+            @click="setEra(era.id)"
+          >
+            {{ era.label }}
+          </button>
+        </div>
+
+        <!-- 사진 슬라이더 + 연표 -->
+        <div class="era-body">
+          <div class="era-photo-col">
+            <div v-if="currentPhoto" class="era-slider">
+              <div class="era-slide-frame">
+                <Transition name="era-fade">
+                  <img
+                    :key="currentPhoto.src"
+                    :src="currentPhoto.src"
+                    :alt="currentPhoto.caption"
+                    class="era-slide-img"
+                  />
+                </Transition>
+
+                <template v-if="currentEra.photos.length > 1">
+                  <button type="button" class="era-slide-nav prev" @click="stepPhoto(-1)" aria-label="이전 사진">
+                    <span aria-hidden="true">&#8249;</span>
+                  </button>
+                  <button type="button" class="era-slide-nav next" @click="stepPhoto(1)" aria-label="다음 사진">
+                    <span aria-hidden="true">&#8250;</span>
+                  </button>
+
+                  <div class="era-slide-dots">
+                    <button
+                      v-for="(photo, i) in currentEra.photos"
+                      :key="photo.src"
+                      type="button"
+                      class="era-dot"
+                      :class="{ active: i === photoIndex }"
+                      :aria-label="`${i + 1}번째 사진 보기`"
+                      :aria-current="i === photoIndex"
+                      @click="photoIndex = i"
+                    ></button>
+                  </div>
+                </template>
+              </div>
+              <p class="era-slide-caption">{{ currentPhoto.caption }}</p>
+            </div>
+
+            <!-- 사진이 아직 없는 기간 -->
+            <p v-else class="era-photo-empty">이 기간의 사진은 준비 중입니다.</p>
+          </div>
+
+          <div class="timeline-rail" ref="railRef">
+            <!-- 스크롤을 내린 만큼 세로선이 파랗게 차오른다 -->
+            <span class="tl-progress" :style="{ height: `${progressPx}px` }" aria-hidden="true"></span>
+
+            <div
+              v-for="(item, i) in eraEntries"
+              :key="item.year"
+              class="tl-row"
+              :class="{ 'is-milestone': item.milestone, 'has-circle': item.circle, 'is-filled': i <= activeIndex }"
+            >
+              <!-- 세로선 왼쪽: 주요 연도. circle이 있는 연도만 파란 원 안에 넣는다 -->
+              <div class="tl-gutter">
+                <template v-if="item.milestone">
+                  <span v-if="item.circle" class="tl-blob" aria-hidden="true"></span>
+                  <span class="tl-big-year title-serif">{{ item.year }}</span>
+                  <span class="tl-big-note">{{ item.milestone }}</span>
+                </template>
+              </div>
+
+              <span class="tl-dot" aria-hidden="true"></span>
+
+              <!-- 세로선 오른쪽: 모든 연도의 내용 -->
+              <div class="tl-body">
+                <span class="tl-year">{{ item.year }}</span>
+                <ul class="tl-events">
+                  <li v-for="(ev, j) in item.events" :key="j" class="tl-event">
+                    <span class="tl-month">{{ ev.month ? ev.month + '월' : '' }}</span>
+                    <span class="tl-event-title">{{ ev.title }}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
 
       <!-- Tab Content Area -->
       <div class="tab-view-content">
@@ -98,69 +227,6 @@
             </div>
             <div class="greetings-portrait-wrapper">
               <img src="../assets/founder_portrait.jpg" alt="신라문화장학재단 이사장" class="founder-portrait-img" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. 연혁 (History) -->
-        <div v-if="activeTab === 'history'" class="tab-pane reveal active">
-          <div class="history-timeline-wrapper glass-card">
-            <div class="timeline-header">
-              <span class="timeline-subtitle">FOUNDATION HISTORY</span>
-              <h2 class="timeline-title title-serif">신라문화장학재단 발자취</h2>
-              <p class="timeline-desc">1978년 설립 이래 인재 육성과 학생들의 발전을 위해 걸어온 48년간의 역사입니다.</p>
-            </div>
-
-            <div class="timeline-rail" ref="railRef">
-              <!-- 스크롤을 내린 만큼 세로선이 파랗게 차오른다 -->
-              <span class="tl-progress" :style="{ height: `${progressPx}px` }" aria-hidden="true"></span>
-
-              <div
-                v-for="(item, i) in historyData"
-                :key="item.year"
-                class="tl-row"
-                :class="{ 'is-milestone': item.milestone, 'has-circle': item.circle, 'is-filled': i <= activeIndex }"
-              >
-                <!-- 세로선 왼쪽: 주요 연도. circle이 있는 연도만 파란 원 안에 넣는다 -->
-                <div class="tl-gutter">
-                  <template v-if="item.milestone">
-                    <span v-if="item.circle" class="tl-blob" aria-hidden="true"></span>
-                    <span class="tl-big-year title-serif">{{ item.year }}</span>
-                    <span class="tl-big-note">{{ item.milestone }}</span>
-                  </template>
-                </div>
-
-                <span class="tl-dot" aria-hidden="true"></span>
-
-                <!-- 세로선 오른쪽: 모든 연도의 내용 -->
-                <div class="tl-body">
-                  <span class="tl-year">{{ item.year }}</span>
-                  <ul class="tl-events">
-                    <li v-for="(ev, j) in item.events" :key="j" class="tl-event">
-                      <span class="tl-month">{{ ev.month ? ev.month + '월' : '' }}</span>
-                      <span class="tl-event-title">{{ ev.title }}</span>
-                    </li>
-                  </ul>
-                </div>
-
-              </div>
-
-              <!-- 연도에 묶이지 않고 오른쪽 여백에 자유롭게 떠 있는 사진들 -->
-              <div class="tl-photo-layer">
-                <figure
-                  v-for="(p, i) in historyPhotos"
-                  :key="i"
-                  class="tl-free-photo"
-                  :style="{ '--top': p.top, '--right': p.right, '--size': p.size }"
-                >
-                  <span v-if="p.blob" class="tl-photo-blob" aria-hidden="true"></span>
-                  <span class="tl-photo-circle">
-                    <img :src="p.src" :alt="p.alt" />
-                  </span>
-                </figure>
-              </div>
-
-              <span class="tl-dots-deco" aria-hidden="true"></span>
             </div>
           </div>
         </div>
@@ -388,11 +454,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue';
+import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import historyPhoto1 from '../assets/history_photo1.jpg';
 import historyPhoto2 from '../assets/history_photo2.jpg';
-import news46thPhoto2 from '../assets/news_46th_photo2.jpg';
 import news47thPhoto4 from '../assets/news_47th_photo4.jpg';
+import news47thCeremony from '../assets/news_47th_ceremony.jpg';
+import news46thCeremony from '../assets/news_46th_ceremony.jpg';
+import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
+import scholarshipBanner from '../assets/scholarship_banner.jpg';
 import logoEmblem from '../assets/logo_emblem.png';
 import logoWonil from '../assets/logo_wonil.png';
 import logoSillaSG from '../assets/logo_sillasg.png';
@@ -652,24 +721,89 @@ const historyData: HistoryEntry[] = [
   }
 ];
 
-// 연표 오른쪽 여백에 자유롭게 띄우는 사진들.
-// top은 연표 전체 높이에 대한 비율이라 연도를 늘리거나 줄여도 위치가 같이 따라간다.
-// right와 size는 px로 직접 조절한다. 좁은 화면에서는 이 값들이 무시되고 아래에 가로로 늘어선다.
-// blob: true로 두면 사진 오른쪽 위에 브랜드 색 원이 겹쳐 깔린다.
-interface HistoryPhoto {
+// ----- 연혁: 기간 구분 -----
+// 연표가 21개 연도로 길어 세 기간으로 나눠 보여준다.
+// 배너 사진, 왼쪽 사진 슬라이더, 연표가 모두 선택된 기간을 따라 바뀐다.
+interface EraPhoto {
   src: string;
-  alt: string;
-  top: string;
-  right: string;
-  size: string;
-  blob?: boolean;
+  caption: string;
 }
 
-const historyPhotos: HistoryPhoto[] = [
-  { src: news47thPhoto4, alt: '제47기 장학생 오리엔테이션 (2025. 8. 30)', top: '7%', right: '16px', size: '275px' },
-  { src: news46thPhoto2, alt: '제46기 장학증서 수여식 (2024. 8. 31)', top: '36%', right: '70px', size: '165px', blob: true },
-  { src: historyPhoto2, alt: '제1기 장학증서 수여식 (1979. 3. 17)', top: '73%', right: '24px', size: '270px' }
+interface Era {
+  id: string;
+  label: string;
+  // 포함 범위. '현재' 쪽은 해가 바뀌어도 걸리도록 넉넉히 둔다.
+  from: number;
+  to: number;
+  hero: string;
+  photos: EraPhoto[];
+}
+
+const eras: Era[] = [
+  {
+    id: 'now',
+    label: '현재~2020',
+    from: 2020,
+    to: 9999,
+    hero: news47thPhoto4,
+    photos: [
+      { src: newsRuralScholarship2026, caption: '2026년 농촌지역 청소년 장학금 전달식' },
+      { src: news47thPhoto4, caption: '제47기 신라장학생 오리엔테이션 (2025. 8. 30)' },
+      { src: news47thCeremony, caption: '제47기 장학증서 수여식 (2025. 8. 30)' },
+      { src: news46thCeremony, caption: '제46기 장학증서 수여식 (2024. 8. 31)' }
+    ]
+  },
+  {
+    id: 'y2010s',
+    label: '2019~2010',
+    from: 2010,
+    to: 2019,
+    // 이 기간의 사진이 아직 없어 배너는 중립적인 이미지를 쓴다.
+    hero: scholarshipBanner,
+    photos: []
+  },
+  {
+    id: 'early',
+    label: '2009~1979',
+    from: 0,
+    to: 2009,
+    hero: historyPhoto1,
+    photos: [
+      { src: historyPhoto1, caption: '제28기 장학증서 수여식 (2005. 5. 20)' },
+      { src: historyPhoto2, caption: '제1기 장학증서 수여식 (1979. 3. 17)' }
+    ]
+  }
 ];
+
+const activeEraId = ref(eras[0].id);
+const photoIndex = ref(0);
+
+const currentEra = computed(() => eras.find(e => e.id === activeEraId.value) ?? eras[0]);
+const currentPhoto = computed<EraPhoto | null>(() => currentEra.value.photos[photoIndex.value] ?? null);
+
+const eraEntries = computed(() =>
+  historyData.filter(item => {
+    const year = Number(item.year);
+    return year >= currentEra.value.from && year <= currentEra.value.to;
+  })
+);
+
+const setEra = (id: string) => {
+  if (id === activeEraId.value) return;
+  activeEraId.value = id;
+  photoIndex.value = 0;
+};
+
+const stepEra = (delta: number) => {
+  const i = eras.findIndex(e => e.id === activeEraId.value);
+  setEra(eras[(i + delta + eras.length) % eras.length].id);
+};
+
+const stepPhoto = (delta: number) => {
+  const total = currentEra.value.photos.length;
+  if (total === 0) return;
+  photoIndex.value = (photoIndex.value + delta + total) % total;
+};
 interface BoardMember {
   role: string;
   name: string;
@@ -871,6 +1005,12 @@ const stopTimeline = () => {
   activeIndex.value = 0;
   progressPx.value = 0;
 };
+
+watch(activeEraId, () => {
+  if (activeTab.value !== 'history') return;
+  stopTimeline();
+  startTimeline();
+});
 
 watch(activeTab, (newTab) => {
   if (newTab === 'contact') {
@@ -1126,41 +1266,249 @@ watch(activeTab, (newTab) => {
 }
 
 /* 2. History Timeline (연혁) */
-.history-timeline-wrapper {
-  /* 연혁 카드는 본문 영역 전체 폭을 쓴다. */
+
+/* 연혁 화면은 배너·기간탭·연표를 화면 끝까지 펼친다.
+   템플릿에서 .container 바깥에 두었으므로 그냥 100%면 화면 폭이 된다. */
+.history-page {
   width: 100%;
-  margin: 0 auto 40px;
-  padding: 45px 50px;
+  margin-bottom: 40px;
   text-align: left;
-  /* 오른쪽 아래 장식이 카드 바깥으로 삐져나가지 않고 둥근 모서리를 따라 잘리게 한다. */
+}
+
+/* ----- 기간 배너 ----- */
+.era-hero {
+  position: relative;
+  /* 화면 폭에 따라 높이가 같이 늘어난다 */
+  height: clamp(320px, 34vw, 560px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  background: #0c1524;
 }
 
-.timeline-header {
+.era-hero-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* 흰 글자가 어떤 사진 위에서도 읽히도록 덮는 막 */
+.era-hero-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 18, 32, 0.5) 0%,
+    rgba(5, 18, 32, 0.32) 50%,
+    rgba(5, 18, 32, 0.55) 100%
+  );
+}
+
+.era-hero-title {
+  /* 두 제목이 겹쳐 페이드되도록 띄워서 가운데 고정한다. 화살표와 겹치지 않게 좌우 여백을 둔다. */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  padding: 0 90px;
   text-align: center;
-  /* 첫 연도의 큰 원이 위로 솟아 있어 여백을 넉넉히 둔다. */
-  margin-bottom: 95px;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 4.6vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
 }
 
-.timeline-subtitle {
+.era-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 2.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.era-nav:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.era-nav.prev {
+  left: 24px;
+}
+
+.era-nav.next {
+  right: 24px;
+}
+
+/* ----- 기간 탭 ----- */
+.era-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #fff;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.era-tab {
+  padding: 22px 10px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.era-tab:hover {
   color: var(--primary-color);
-  font-size: 0.85rem;
+}
+
+.era-tab.active {
+  color: var(--primary-color);
   font-weight: 700;
-  letter-spacing: 0.2em;
-  margin-bottom: 10px;
+  border-bottom-color: var(--primary-color);
+}
+
+/* ----- 사진 슬라이더 + 연표 -----
+   흰 띠는 화면 끝까지 가되, 안쪽 내용은 사이트 본문 폭(1200px - 좌우 24px)에 맞춰 가운데 정렬한다. */
+.era-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: start;
+  background: #fff;
+  padding: 70px max(24px, calc(50% - var(--max-width) / 2 + 24px)) 80px;
+}
+
+/* 연표를 내리는 동안 사진이 따라 내려오며 왼쪽을 채운다. */
+.era-photo-col {
+  position: sticky;
+  top: 110px;
+}
+
+.era-slide-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #e9eef3;
+}
+
+.era-slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
-.timeline-title {
-  font-size: 2.2rem;
-  color: var(--text-primary);
-  margin-bottom: 12px;
+.era-slide-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(12, 21, 36, 0.35);
+  color: #fff;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition-fast);
 }
 
-.timeline-desc {
+.era-slide-nav:hover {
+  background: rgba(12, 21, 36, 0.65);
+}
+
+.era-slide-nav.prev {
+  left: 10px;
+}
+
+.era-slide-nav.next {
+  right: 10px;
+}
+
+.era-slide-dots {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.era-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.era-dot.active {
+  background: #fff;
+}
+
+.era-slide-caption {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
   color: var(--text-secondary);
-  font-size: 1rem;
-  font-weight: 300;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.era-photo-empty {
+  margin: 0;
+  padding: 70px 20px;
+  border: 1px dashed var(--border-color);
+  border-radius: 4px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+/* 배너 사진·제목·슬라이더 사진이 바뀔 때의 페이드 */
+.era-fade-enter-active,
+.era-fade-leave-active {
+  transition: opacity 0.35s ease;
+}
+
+.era-fade-enter-from,
+.era-fade-leave-to {
+  opacity: 0;
 }
 
 /* 세로선 한 줄을 따라 내려가는 연표.
@@ -1186,8 +1534,7 @@ watch(activeTab, (newTab) => {
   /* 뒤쪽 점 무늬보다 위에 둬서 글자가 묻히지 않게 한다. */
   z-index: 1;
   display: grid;
-  /* 가운데 칸의 너비를 묶어 두면 오른쪽 사진이 카드 끝까지 밀려나지 않는다. */
-  grid-template-columns: 180px minmax(0, 340px) auto;
+  grid-template-columns: 180px minmax(0, 1fr);
   column-gap: 30px;
   align-items: start;
   padding-bottom: 46px;
@@ -1343,78 +1690,54 @@ watch(activeTab, (newTab) => {
   color: var(--text-secondary);
 }
 
-/* ----- 오른쪽 여백에 자유롭게 떠 있는 사진들 ----- */
-.tl-photo-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
+@media (max-width: 992px) {
+  /* 좁아지면 사진을 연표 위로 올려 한 줄로 쌓는다. 따라 내려오는 효과도 푼다. */
+  .era-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
 
-.tl-free-photo {
-  position: absolute;
-  top: var(--top);
-  right: var(--right);
-  width: var(--size);
-  height: var(--size);
-  margin: 0;
-  pointer-events: auto;
-}
-
-/* 사진을 둥글게 잘라내는 틀. 뒤에 깔리는 원이 잘리지 않도록 figure가 아니라 여기서 자른다. */
-.tl-photo-circle {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-}
-
-/* 사진 오른쪽 위로 비켜 깔리는 브랜드 색 원 */
-.tl-photo-blob {
-  position: absolute;
-  z-index: 0;
-  top: -30%;
-  right: -58%;
-  width: 136%;
-  height: 136%;
-  border-radius: 50%;
-  background: var(--primary-color, #065b89);
-}
-
-.tl-free-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* 참고 디자인처럼 흑백으로 두고, 마우스를 올리면 원래 색으로 돌아온다. */
-  filter: grayscale(100%);
-  transition: filter var(--transition-normal);
-}
-
-.tl-free-photo:hover img {
-  filter: grayscale(0);
-}
-
-/* ----- 오른쪽 아래 점 장식 ----- */
-.tl-dots-deco {
-  position: absolute;
-  /* 카드 안쪽 여백(좌우 50px, 아래 45px)만큼 밖으로 빼서 카드 모서리에 딱 붙인다. */
-  right: -50px;
-  bottom: -45px;
-  width: 400px;
-  height: 400px;
-  z-index: 0;
-  /* 100%면 곡선이 오른쪽 위 꼭짓점에서 왼쪽 아래 꼭짓점까지 이어져, 상자 전체를 가로지르는 사분원이 된다. */
-  border-top-left-radius: 100%;
-  background: #dae7ed;
-  pointer-events: none;
+  .era-photo-col {
+    position: static;
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+  }
 }
 
 @media (max-width: 768px) {
-  /* 좌우 여백 50px를 그대로 두면 좁은 화면에서 글이 넘친다. */
-  .history-timeline-wrapper {
-    padding: 28px 18px;
+  .era-hero {
+    height: 230px;
+  }
+
+  .era-hero-title {
+    font-size: 2rem;
+  }
+
+  .era-nav {
+    width: 44px;
+    height: 44px;
+    font-size: 2rem;
+  }
+
+  .era-nav.prev {
+    left: 4px;
+  }
+
+  .era-nav.next {
+    right: 4px;
+  }
+
+  .era-tab {
+    padding: 16px 6px;
+    font-size: 0.88rem;
+  }
+
+  .era-body {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   .timeline-rail::before,
@@ -1447,30 +1770,6 @@ watch(activeTab, (newTab) => {
   .tl-event {
     grid-template-columns: 34px minmax(0, 1fr);
     column-gap: 8px;
-  }
-
-  /* 좁은 화면에서는 자유 배치를 풀고 연표 아래에 가로로 늘어놓는다. */
-  .tl-photo-layer {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 26px;
-  }
-
-  .tl-free-photo {
-    /* static으로 두면 뒤에 깔리는 파란 원(.tl-photo-blob)이 사진이 아니라
-       연표 전체를 기준으로 커져 화면을 덮는다. relative로 두고 좌표만 푼다. */
-    position: relative;
-    top: auto;
-    right: auto;
-    width: 110px;
-    height: 110px;
-  }
-
-  .tl-dots-deco {
-    display: none;
   }
 }
 
