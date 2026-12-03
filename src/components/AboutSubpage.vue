@@ -458,8 +458,11 @@ import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import historyPhoto1 from '../assets/history_photo1.jpg';
 import historyPhoto2 from '../assets/history_photo2.jpg';
 import news47thPhoto4 from '../assets/news_47th_photo4.jpg';
-import news47thCeremony from '../assets/news_47th_ceremony.jpg';
-import news46thCeremony from '../assets/news_46th_ceremony.jpg';
+import news46thPhoto4 from '../assets/news_46th_photo4.jpg';
+import news46thPhoto2 from '../assets/news_46th_photo2.jpg';
+import news47thPhoto1 from '../assets/news_47th_photo1.jpg';
+import news47thPhoto3 from '../assets/news_47th_photo3.jpg';
+import newsRuralPhoto1 from '../assets/news_rural_photo1.jpg';
 import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
 import scholarshipBanner from '../assets/scholarship_banner.jpg';
 import logoEmblem from '../assets/logo_emblem.png';
@@ -746,10 +749,12 @@ const eras: Era[] = [
     to: 9999,
     hero: news47thPhoto4,
     photos: [
-      { src: newsRuralScholarship2026, caption: '2026년 농촌지역 청소년 장학금 전달식' },
-      { src: news47thPhoto4, caption: '제47기 신라장학생 오리엔테이션 (2025. 8. 30)' },
-      { src: news47thCeremony, caption: '제47기 장학증서 수여식 (2025. 8. 30)' },
-      { src: news46thCeremony, caption: '제46기 장학증서 수여식 (2024. 8. 31)' }
+      { src: news46thPhoto4, caption: '제46기 신라장학생 오리엔테이션 (2024. 8. 31)' },
+      { src: news46thPhoto2, caption: '제46기 장학증서 수여식 (2024. 8. 31)' },
+      { src: news47thPhoto1, caption: '제47기 신라장학생 오리엔테이션 (2025. 8. 30)' },
+      { src: news47thPhoto3, caption: '제47기 장학증서 수여식 (2025. 8. 30)' },
+      { src: newsRuralPhoto1, caption: '2025년 농촌지역 청소년 장학금 전달식 (2025. 9. 8)' },
+      { src: newsRuralScholarship2026, caption: '2026년 농촌지역 청소년 장학금 전달식 (2026. 6. 18)' }
     ]
   },
   {
@@ -1434,17 +1439,19 @@ watch(activeTab, (newTab) => {
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgba(12, 21, 36, 0.35);
+  background: transparent;
   color: #fff;
   font-size: 1.7rem;
   line-height: 1;
   cursor: pointer;
-  transition: background var(--transition-fast);
+  /* 배경 없이 사진 위에 바로 얹히므로, 밝은 사진에서도 보이도록 그림자를 준다. */
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  transition: opacity var(--transition-fast);
+  opacity: 0.85;
 }
 
 .era-slide-nav:hover {
-  background: rgba(12, 21, 36, 0.65);
+  opacity: 1;
 }
 
 .era-slide-nav.prev {
