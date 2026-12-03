@@ -242,8 +242,8 @@ onUnmounted(() => {
 
 .grant-intro p {
   margin: 0 0 8px;
-  font-size: 1.12rem;
-  line-height: 1.9;
+  font-size: 1.45rem;
+  line-height: 1.8;
   font-weight: 300;
   color: var(--text-secondary);
   /* 좁은 화면에서 낱말 중간이 끊기지 않게 한다 */
@@ -386,8 +386,8 @@ onUnmounted(() => {
   }
 
   .grant-intro p {
-    font-size: 1rem;
-    line-height: 1.8;
+    font-size: 1.15rem;
+    line-height: 1.75;
   }
 
   .grant-gallery {
