@@ -69,6 +69,13 @@
           >
             {{ era.label }}
           </button>
+
+          <!-- 선택된 탭 아래로 미끄러져 가는 선. 탭 수만큼 폭을 나눠 쓴다. -->
+          <span
+            class="era-tab-indicator"
+            :style="{ width: `${100 / eras.length}%`, transform: `translateX(${activeEraIndex * 100}%)` }"
+            aria-hidden="true"
+          ></span>
         </div>
 
         <!-- 사진 슬라이더 + 연표 -->
@@ -788,6 +795,7 @@ const activeEraId = ref(eras[0].id);
 const photoIndex = ref(0);
 
 const currentEra = computed(() => eras.find(e => e.id === activeEraId.value) ?? eras[0]);
+const activeEraIndex = computed(() => Math.max(eras.findIndex(e => e.id === activeEraId.value), 0));
 const currentPhoto = computed<EraPhoto | null>(() => currentEra.value.photos[photoIndex.value] ?? null);
 
 const eraEntries = computed(() =>
@@ -1385,10 +1393,28 @@ watch(activeTab, (newTab) => {
 
 /* ----- 기간 탭 ----- */
 .era-tabs {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   background: #fff;
   border-bottom: 1px solid var(--border-color);
+}
+
+/* 탭을 누르면 이 선이 그 자리로 미끄러져 간다 */
+.era-tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--primary-color);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 움직임을 줄이도록 설정한 사용자에게는 바로 옮긴다 */
+@media (prefers-reduced-motion: reduce) {
+  .era-tab-indicator {
+    transition: none;
+  }
 }
 
 .era-tab {
@@ -1411,7 +1437,6 @@ watch(activeTab, (newTab) => {
 .era-tab.active {
   color: var(--primary-color);
   font-weight: 700;
-  border-bottom-color: var(--primary-color);
 }
 
 /* ----- 사진 슬라이더 + 연표 -----
