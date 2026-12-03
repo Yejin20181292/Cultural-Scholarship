@@ -774,8 +774,9 @@ const eras: Era[] = [
     from: 0,
     to: 2009,
     hero: historyPhoto2,
-    // 사진 위쪽에 '第1期 … 獎學證書 授與式 1979.3.17' 현수막이 있어 윗부분을 살린다.
-    heroPosition: 'center top',
+    // 세로로 긴 사진이라 넓은 배너에서는 많이 잘린다.
+    // 연단에 선 이사장이 가운데 오도록 맞춘다. 위쪽 현수막 글자는 일부 잘린다.
+    heroPosition: 'center 35%',
     photos: [
       { src: historyPhoto1, caption: '제28기 장학증서 수여식 (2005. 5. 20)' },
       { src: historyPhoto2, caption: '제1기 장학증서 수여식 (1979. 3. 17)' }
