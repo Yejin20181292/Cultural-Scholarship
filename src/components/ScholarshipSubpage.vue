@@ -30,7 +30,7 @@
         <div v-if="activeTab === 'performance'" class="tab-pane reveal active">
           <!-- 사진 위 문구 -->
           <div class="grant-intro">
-            <p>더 나은 미래를 위하여 신라문화장학재단이 함께 합니다.</p>
+            <p>더 나은 미래를 위하여 <strong>신라문화장학재단</strong>이 함께 합니다.</p>
           </div>
 
           <!-- 사진 세 장씩 넘겨 보는 묶음 -->
