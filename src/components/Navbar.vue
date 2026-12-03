@@ -102,8 +102,8 @@
               <ul class="mega-sub-list">
                 <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'notice')">· 공지사항</a></li>
                 <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">· 재단소식</a></li>
-                <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'activity')">· 신라장학생 활동</a></li>
                 <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">· 신라장학생 준수사항</a></li>
+                <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'activity')">· 신라장학생 활동</a></li>
               </ul>
             </div>
 
@@ -299,13 +299,13 @@
                 </a>
               </li>
               <li>
-                <a href="#" @click.prevent="handleNavClick('resources-sub', 'activity')">
-                  · 신라장학생 활동
+                <a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">
+                  · 신라장학생 준수사항
                 </a>
               </li>
               <li>
-                <a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">
-                  · 신라장학생 준수사항
+                <a href="#" @click.prevent="handleNavClick('resources-sub', 'activity')">
+                  · 신라장학생 활동
                 </a>
               </li>
             </ul>
@@ -394,7 +394,7 @@ const currentTab = ref(getTabFromHash());
 const syncTab = () => { currentTab.value = getTabFromHash(); };
 
 // 재단 알림마당 메뉴가 쓰는 탭 목록. 자료실은 그 나머지를 쓴다.
-const NEWS_TABS = ['notice', 'news', 'activity', 'rules'];
+const NEWS_TABS = ['notice', 'news', 'rules', 'activity'];
 const isNewsActive = computed(() => props.currentView === 'resources-sub' && NEWS_TABS.includes(currentTab.value));
 const isResourcesActive = computed(() => props.currentView === 'resources-sub' && !NEWS_TABS.includes(currentTab.value));
 

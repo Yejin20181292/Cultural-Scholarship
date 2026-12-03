@@ -49,8 +49,8 @@
             <ul>
               <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'notice')">공지사항</a></li>
               <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">재단소식</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'activity')">신라장학생 활동</a></li>
               <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">신라장학생 준수사항</a></li>
+              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'activity')">신라장학생 활동</a></li>
             </ul>
           </div>
 

@@ -181,14 +181,14 @@
           </div>
         </div>
 
-        <!-- 3. 신라장학생 활동 Tab -->
-        <div v-if="activeTab === 'activity'" class="tab-pane reveal active">
-          <p class="activity-empty">준비 중입니다.</p>
-        </div>
-
-        <!-- 4. 신라장학생 준수사항 Tab -->
+        <!-- 3. 신라장학생 준수사항 Tab -->
         <div v-if="activeTab === 'rules'" class="tab-pane reveal active">
           <ScholarshipRules />
+        </div>
+
+        <!-- 4. 신라장학생 활동 Tab -->
+        <div v-if="activeTab === 'activity'" class="tab-pane reveal active">
+          <p class="activity-empty">준비 중입니다.</p>
         </div>
 
         <!-- 5. 공시정보 Tab -->
@@ -264,8 +264,8 @@ defineEmits(['back']);
 const tabs = [
   { id: 'notice', name: '공지사항' },
   { id: 'news', name: '재단소식' },
-  { id: 'activity', name: '신라장학생 활동' },
   { id: 'rules', name: '신라장학생 준수사항' },
+  { id: 'activity', name: '신라장학생 활동' },
   { id: 'archive', name: '공시정보' }
 ];
 
@@ -295,7 +295,7 @@ const setActiveTab = (tabId: string) => {
 
 // 재단 알림마당과 자료실은 같은 화면을 쓴다. 지금 열린 탭이 어느 메뉴 것인지에 따라
 // 배너와 탭 막대를 바꾼다. 이 목록은 Navbar.vue 의 NEWS_TABS 와 같아야 한다.
-const NEWS_TABS = ['notice', 'news', 'activity', 'rules'];
+const NEWS_TABS = ['notice', 'news', 'rules', 'activity'];
 const isNewsTab = computed(() => NEWS_TABS.includes(activeTab.value));
 
 const banner = computed(() =>
