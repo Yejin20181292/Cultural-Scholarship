@@ -1316,10 +1316,11 @@ watch(activeTab, (newTab) => {
 }
 
 .era-hero-title {
-  /* 두 제목이 겹쳐 페이드되도록 띄워서 가운데 고정한다. 화살표와 겹치지 않게 좌우 여백을 둔다. */
+  /* 두 제목이 겹쳐 페이드되도록 띄워서 고정한다. 화살표와 겹치지 않게 좌우 여백을 둔다.
+     가운데(50%)에 두면 1979년 배너에서 이사장 얼굴을 가려 아래로 내렸다. */
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 76%;
   transform: translate(-50%, -50%);
   width: 100%;
   padding: 0 90px;
