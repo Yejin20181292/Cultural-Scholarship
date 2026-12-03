@@ -579,7 +579,6 @@ const historyData: HistoryEntry[] = [
   {
     year: '2026',
     milestone: '누적 400억원',
-    circle: true,
     events: [
       { month: '06', title: '농촌지역 중고등학생 장학금 지원' },
       { month: '03', title: '누적 장학금 400억원' },
