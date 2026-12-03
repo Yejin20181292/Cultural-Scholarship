@@ -26,7 +26,7 @@
 
       <!-- Tab Content Area -->
       <div class="tab-view-content">
-        <!-- 1. 사업실적 Tab -->
+        <!-- 1. 장학사업 Tab -->
         <div v-if="activeTab === 'performance'" class="tab-pane reveal active">
           <div class="performance-simple-wrapper">
             <div class="glass-card perf-main-card">
@@ -76,7 +76,7 @@
           </div>
         </div>
 
-        <!-- 2. 장학금 지급현황 Tab -->
+        <!-- 2. 학술연구지원사업 Tab -->
         <div v-if="activeTab === 'awards'" class="tab-pane reveal active">
           <div class="glass-card awards-card">
             <h2 class="awards-title">장학생선발인원 및 장학금지급현황 &lt;년도별&gt;</h2>
@@ -121,8 +121,8 @@ import { awardRows } from '../data/awards';
 defineEmits(['back']);
 
 const tabs = [
-  { id: 'performance', name: '사업실적' },
-  { id: 'awards', name: '장학금 지급현황' }
+  { id: 'performance', name: '장학사업' },
+  { id: 'awards', name: '학술연구지원사업' }
 ];
 
 const getTabFromHash = (): string => {
@@ -347,7 +347,7 @@ onUnmounted(() => {
   margin-bottom: 24px;
 }
 
-/* Performance (사업실적) */
+/* Performance (장학사업) */
 .performance-simple-wrapper {
   display: flex;
   justify-content: center;
@@ -388,7 +388,7 @@ onUnmounted(() => {
   margin-bottom: 35px;
 }
 
-/* ===== 장학금 지급현황 ===== */
+/* ===== 학술연구지원사업 ===== */
 /* 표가 6열이라 perf-main-card(800px)로는 좁다. 가로 스크롤이 생기지 않도록 넓게 잡고 가운데 둔다. */
 .awards-card {
   width: 100%;
