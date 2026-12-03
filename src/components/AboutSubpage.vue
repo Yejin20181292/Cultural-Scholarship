@@ -1641,6 +1641,8 @@ watch(activeTab, (newTab) => {
   position: relative;
   z-index: 1;
   display: block;
+  /* 템플릿에 붙은 .title-serif(Cinzel)보다 이 scoped 규칙이 우선한다. */
+  font-family: 'SUIT Variable', sans-serif;
   font-size: 2.3rem;
   font-weight: 700;
   line-height: 1.1;
@@ -1674,6 +1676,7 @@ watch(activeTab, (newTab) => {
 
 .tl-year {
   display: block;
+  font-family: 'SUIT Variable', sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.2;
