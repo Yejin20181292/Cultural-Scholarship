@@ -716,7 +716,6 @@ const historyData: HistoryEntry[] = [
   {
     year: '1979',
     milestone: '첫 장학생 선발',
-    circle: true,
     events: [{ title: '제1기 신라장학생 선발' }]
   }
 ];
