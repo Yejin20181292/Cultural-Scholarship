@@ -28,85 +28,12 @@
       <div class="tab-view-content">
         <!-- 1. 장학사업 Tab -->
         <div v-if="activeTab === 'performance'" class="tab-pane reveal active">
-          <div class="performance-simple-wrapper">
-            <div class="glass-card perf-main-card">
-              <!-- Top Banner Quote Text -->
-              <div class="perf-intro-banner">
-                <p class="perf-intro-text">
-                  “(재)신라문화장학재단은<br />지난 47년간 약 5,390명에 달하는 학생들의 소중한 꿈을 지원하였습니다.”
-                </p>
-              </div>
-
-              <div class="perf-section-divider"></div>
-
-              <!-- Table Section -->
-              <h2 class="perf-summary-title title-serif">
-                <u>사업 실적</u><span class="year-range">(1979년 ~ 2025년)</span>
-              </h2>
-              
-              <div class="perf-simple-table-wrapper">
-                <table class="perf-simple-table">
-                  <thead>
-                    <tr>
-                      <th class="col-type">사업의 종류</th>
-                      <th class="col-amount">금 &nbsp; &nbsp; &nbsp; 액</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="cell-type">장 &nbsp; &nbsp; 학 &nbsp; &nbsp; 금</td>
-                      <td class="cell-amount">39,046,757,858</td>
-                    </tr>
-                    <tr>
-                      <td class="cell-type">연 &nbsp; &nbsp; 구 &nbsp; &nbsp; 비</td>
-                      <td class="cell-amount">234,400,000</td>
-                    </tr>
-                    <tr>
-                      <td class="cell-type">행 &nbsp; 사 &nbsp; 경 &nbsp; 비</td>
-                      <td class="cell-amount">1,160,483,461</td>
-                    </tr>
-                    <tr class="row-total">
-                      <td class="cell-type">합 &nbsp; &nbsp; &nbsp; &nbsp; 계</td>
-                      <td class="cell-amount total-val">₩40,441,641,319</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          <p class="tab-empty">준비 중입니다.</p>
         </div>
 
         <!-- 2. 학술연구지원사업 Tab -->
         <div v-if="activeTab === 'awards'" class="tab-pane reveal active">
-          <div class="glass-card awards-card">
-            <h2 class="awards-title">장학생선발인원 및 장학금지급현황 &lt;년도별&gt;</h2>
-            <p class="awards-unit">(단위 : 명, 원)</p>
-
-            <div class="awards-table-wrapper">
-              <table class="awards-table">
-                <thead>
-                  <tr>
-                    <th scope="col">년월일</th>
-                    <th scope="col">선발인원</th>
-                    <th scope="col">누계</th>
-                    <th scope="col">지급금액</th>
-                    <th scope="col">누계</th>
-                    <th scope="col">비고</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="(row, i) in awardRows" :key="i">
-                    <td class="cell-date">{{ row.date }}</td>
-                    <td class="cell-count">{{ row.count }}</td>
-                    <td class="cell-count">{{ row.countTotal }}</td>
-                    <td class="cell-money">{{ row.amount }}</td>
-                    <td class="cell-money">{{ row.amountTotal }}</td>
-                    <td class="cell-note">{{ row.note }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <p class="tab-empty">준비 중입니다.</p>
         </div>
 
       </div>
@@ -116,7 +43,6 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
-import { awardRows } from '../data/awards';
 
 defineEmits(['back']);
 
@@ -158,6 +84,14 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+/* 내용이 들어오기 전까지 비어 있는 탭에 쓰는 안내 */
+.tab-empty {
+  padding: 90px 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
 .subpage-wrapper {
   padding-bottom: 80px;
 }
