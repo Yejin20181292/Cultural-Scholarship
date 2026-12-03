@@ -36,7 +36,7 @@
             <span
               :key="currentEra.id"
               class="era-hero-photo"
-              :style="{ backgroundImage: `url(${currentEra.hero})` }"
+              :style="{ backgroundImage: `url(${currentEra.hero})`, backgroundPosition: currentEra.heroPosition ?? 'center' }"
               aria-hidden="true"
             ></span>
           </Transition>
@@ -737,6 +737,8 @@ interface Era {
   from: number;
   to: number;
   hero: string;
+  // 배너로 쓸 때 사진에서 어디를 남길지. 중요한 부분이 가운데가 아닐 때만 지정한다.
+  heroPosition?: string;
   photos: EraPhoto[];
 }
 
@@ -771,7 +773,9 @@ const eras: Era[] = [
     label: '2009~1979',
     from: 0,
     to: 2009,
-    hero: historyPhoto1,
+    hero: historyPhoto2,
+    // 사진 위쪽에 '第1期 … 獎學證書 授與式 1979.3.17' 현수막이 있어 윗부분을 살린다.
+    heroPosition: 'center top',
     photos: [
       { src: historyPhoto1, caption: '제28기 장학증서 수여식 (2005. 5. 20)' },
       { src: historyPhoto2, caption: '제1기 장학증서 수여식 (1979. 3. 17)' }
