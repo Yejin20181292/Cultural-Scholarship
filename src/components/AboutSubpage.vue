@@ -1342,10 +1342,15 @@ watch(activeTab, (newTab) => {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 2.8rem;
   line-height: 1;
   cursor: pointer;
+  /* 슬라이더 화살표와 같은 테두리 그림자 */
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 1px 4px rgba(0, 0, 0, 0.8),
+    0 0 12px rgba(0, 0, 0, 0.55);
   transition: background var(--transition-fast), color var(--transition-fast);
 }
 
@@ -1413,7 +1418,7 @@ watch(activeTab, (newTab) => {
 .era-slide-frame {
   position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 4px;
+  border-radius: 8px;
   overflow: hidden;
   background: #e9eef3;
 }
@@ -1444,10 +1449,14 @@ watch(activeTab, (newTab) => {
   font-size: 1.7rem;
   line-height: 1;
   cursor: pointer;
-  /* 배경 없이 사진 위에 바로 얹히므로, 밝은 사진에서도 보이도록 그림자를 준다. */
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  /* 배경 없이 사진 위에 바로 얹히므로, 글자 테두리를 따라 그림자를 세 겹 둘러
+     밝은 사진에서도 윤곽이 또렷하게 남게 한다. */
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 1px 4px rgba(0, 0, 0, 0.8),
+    0 0 12px rgba(0, 0, 0, 0.55);
   transition: opacity var(--transition-fast);
-  opacity: 0.85;
+  opacity: 0.95;
 }
 
 .era-slide-nav:hover {
@@ -1500,7 +1509,7 @@ watch(activeTab, (newTab) => {
   margin: 0;
   padding: 70px 20px;
   border: 1px dashed var(--border-color);
-  border-radius: 4px;
+  border-radius: 8px;
   text-align: center;
   color: var(--text-secondary);
   font-size: 0.92rem;
