@@ -165,7 +165,7 @@ const notices = [
   }
 ];
 
-// 홈에서는 요약만 보여주고, 본문은 [자료실] > [재단소식]에 있다.
+// 홈에서는 요약만 보여주고, 본문은 [재단 알림마당] > [소식]에 있다.
 // id 는 ResourcesSubpage.vue 의 news 배열과 같아야 상세 화면으로 연결된다.
 const newsItems = [
   {

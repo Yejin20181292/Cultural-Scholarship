@@ -41,10 +41,10 @@
             </a>
           </li>
 
-          <!-- 4. 재단소식 -->
+          <!-- 4. 재단 알림마당 -->
           <li>
             <a href="#" :class="{ 'active': isNewsActive }" @click.prevent="handleNavClick('resources-sub', 'news')" class="nav-main-link">
-              <span>재단소식</span>
+              <span>재단 알림마당</span>
               <svg class="nav-chevron-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
@@ -96,13 +96,14 @@
               </ul>
             </div>
 
-            <!-- Col 4: 재단소식 -->
+            <!-- Col 4: 재단 알림마당 -->
             <div class="mega-menu-col">
-              <h4 class="mega-col-title" @click="handleNavClick('resources-sub', 'news')">재단소식</h4>
+              <h4 class="mega-col-title" @click="handleNavClick('resources-sub', 'news')">재단 알림마당</h4>
               <ul class="mega-sub-list">
                 <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'notice')">· 공지사항</a></li>
-                <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">· 소식</a></li>
-                <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">· 장학생 준수사항</a></li>
+                <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">· 재단소식</a></li>
+                <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'activity')">· 신라장학생 활동</a></li>
+                <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">· 신라장학생 준수사항</a></li>
               </ul>
             </div>
 
@@ -274,11 +275,11 @@
             </ul>
           </li>
 
-          <!-- Mobile 4. 재단소식 -->
+          <!-- Mobile 4. 재단 알림마당 -->
           <li class="mobile-dropdown-group">
             <div class="mobile-nav-row">
               <a href="#" :class="{ 'active': isNewsActive }" @click.prevent="handleNavClick('resources-sub', 'news')" class="mobile-main-link">
-                재단소식
+                재단 알림마당
               </a>
               <button class="mobile-sub-toggle" @click.stop="isMobileNewsSubOpen = !isMobileNewsSubOpen" aria-label="서브메뉴 토글">
                 <svg class="chevron-icon" :class="{ 'rotate': isMobileNewsSubOpen }" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -294,12 +295,17 @@
               </li>
               <li>
                 <a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">
-                  · 소식
+                  · 재단소식
+                </a>
+              </li>
+              <li>
+                <a href="#" @click.prevent="handleNavClick('resources-sub', 'activity')">
+                  · 신라장학생 활동
                 </a>
               </li>
               <li>
                 <a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">
-                  · 장학생 준수사항
+                  · 신라장학생 준수사항
                 </a>
               </li>
             </ul>
@@ -380,15 +386,15 @@ const { user, openAuthModal, openMyPageModal, logout } = useAuth();
 // 로고는 30초마다 한글판 ↔ 영문판으로 바뀐다. 푸터와 같은 타이머를 공유한다.
 const { logoKo, logoEn, showEnglishLogo } = useLogoSwap();
 
-// 재단소식과 자료실은 같은 화면(resources-sub)을 쓴다.
+// 재단 알림마당과 자료실은 같은 화면(resources-sub)을 쓴다.
 // currentView 만으로는 둘 중 어느 메뉴가 선택된 상태인지 구분할 수 없어
 // 해시의 두 번째 조각(탭)까지 함께 본다.
 const getTabFromHash = () => window.location.hash.split('/')[1] ?? '';
 const currentTab = ref(getTabFromHash());
 const syncTab = () => { currentTab.value = getTabFromHash(); };
 
-// 재단소식 메뉴가 쓰는 탭 목록. 자료실은 그 나머지를 쓴다.
-const NEWS_TABS = ['notice', 'news', 'rules'];
+// 재단 알림마당 메뉴가 쓰는 탭 목록. 자료실은 그 나머지를 쓴다.
+const NEWS_TABS = ['notice', 'news', 'activity', 'rules'];
 const isNewsActive = computed(() => props.currentView === 'resources-sub' && NEWS_TABS.includes(currentTab.value));
 const isResourcesActive = computed(() => props.currentView === 'resources-sub' && !NEWS_TABS.includes(currentTab.value));
 

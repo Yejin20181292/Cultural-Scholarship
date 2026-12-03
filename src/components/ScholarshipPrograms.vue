@@ -2,7 +2,7 @@
   <section id="programs" class="programs-section">
     <div class="container">
       <div class="section-header reveal" ref="headerRef">
-        <!-- 아래 부제와 설명은 지금 보이는 [장학생 준수사항] 탭에 맞춰 쓴 것이다.
+        <!-- 아래 부제와 설명은 지금 보이는 [신라장학생 준수사항] 탭에 맞춰 쓴 것이다.
              useFeatureFlags 의 isHomeAwardsEnabled / isHomeBoardEnabled 를 켜서
              탭을 다시 노출할 때는 이 두 줄도 함께 손봐야 한다. -->
         <span class="section-subtitle">SCHOLARSHIP GUIDE</span>
@@ -20,7 +20,7 @@
             선발인원 및 지급 현황
           </button>
           <button class="tab-btn" :class="{ 'active': activeProgramTab === 'rules' }" @click="activeProgramTab = 'rules'">
-            장학생 준수사항
+            신라장학생 준수사항
           </button>
           <button v-if="isHomeBoardEnabled" class="tab-btn" :class="{ 'active': activeProgramTab === 'board' }" @click="activeProgramTab = 'board'">
             게시판
@@ -142,7 +142,7 @@
             </div>
           </div>
 
-          <!-- 3. 장학생 준수사항 -->
+          <!-- 3. 신라장학생 준수사항 -->
           <div v-if="activeProgramTab === 'rules'" class="tab-pane-fade">
             <div class="rules-grid">
               <div
@@ -164,7 +164,7 @@
 
             <div class="rules-cta">
               <button class="btn btn-primary" @click="goRules()">
-                장학생 준수사항 전체 보기 <span class="arrow">→</span>
+                신라장학생 준수사항 전체 보기 <span class="arrow">→</span>
               </button>
             </div>
           </div>
@@ -189,7 +189,7 @@ const card3Ref = ref<HTMLElement | null>(null);
 const calcRef = ref<HTMLElement | null>(null);
 
 // 감춘 탭이 처음에 열려 있으면 내용 영역이 통째로 비어 보인다.
-// 첫 탭이 감춰져 있으면 [장학생 준수사항]으로 시작한다.
+// 첫 탭이 감춰져 있으면 [신라장학생 준수사항]으로 시작한다.
 const activeProgramTab = ref<'awards' | 'rules' | 'board'>(isHomeAwardsEnabled ? 'awards' : 'rules');
 
 // 바깥에서 탭을 지정할 때도 감춘 탭으로는 넘어가지 못하게 막는다.
@@ -225,8 +225,8 @@ const cohortLabel = computed(() => {
   return last ? `제1기 ~ ${last[1]}` : '';
 });
 
-// ----- 장학생 준수사항 -----
-// 본문은 [재단소식] > [장학생 준수사항]에 있고, 여기에는 목록만 둔다.
+// ----- 신라장학생 준수사항 -----
+// 본문은 [재단 알림마당] > [신라장학생 준수사항]에 있고, 여기에는 목록만 둔다.
 // 항목을 고칠 때는 ScholarshipRules.vue 의 details 도 함께 고쳐야 한다.
 const ruleItems = [
   { badge: '01', title: '장학생 자격 유지 조건', target: '국내 소재 대학교 재학생' },
@@ -756,7 +756,7 @@ onUnmounted(() => {
   opacity: 0.8;
 }
 
-/* ===== 장학생 준수사항 ===== */
+/* ===== 신라장학생 준수사항 ===== */
 .rules-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

@@ -97,7 +97,7 @@
           </div>
         </div>
 
-        <!-- 2. 재단소식 Tab -->
+        <!-- 2. 소식 Tab -->
         <div v-if="activeTab === 'news'" class="tab-pane reveal active">
           <!-- 목록 -->
           <template v-if="!selectedNews">
@@ -181,12 +181,17 @@
           </div>
         </div>
 
-        <!-- 3. 장학생 준수사항 Tab -->
+        <!-- 3. 신라장학생 활동 Tab -->
+        <div v-if="activeTab === 'activity'" class="tab-pane reveal active">
+          <p class="activity-empty">준비 중입니다.</p>
+        </div>
+
+        <!-- 4. 신라장학생 준수사항 Tab -->
         <div v-if="activeTab === 'rules'" class="tab-pane reveal active">
           <ScholarshipRules />
         </div>
 
-        <!-- 4. 공시정보 Tab -->
+        <!-- 5. 공시정보 Tab -->
         <div v-if="activeTab === 'archive'" class="tab-pane reveal active">
           <p class="archive-notice">국세청 홈택스 홈페이지 내 [국세청 홈택스 &gt; 공익법인결산서류공시 &gt; 공익법인 결산서류등 공시]에서도 열람하실 수 있습니다.</p>
           <div class="resources-grid">
@@ -258,8 +263,9 @@ defineEmits(['back']);
 
 const tabs = [
   { id: 'notice', name: '공지사항' },
-  { id: 'news', name: '소식' },
-  { id: 'rules', name: '장학생 준수사항' },
+  { id: 'news', name: '재단소식' },
+  { id: 'activity', name: '신라장학생 활동' },
+  { id: 'rules', name: '신라장학생 준수사항' },
   { id: 'archive', name: '공시정보' }
 ];
 
@@ -287,18 +293,18 @@ const setActiveTab = (tabId: string) => {
   window.location.hash = `#resources-sub/${tabId}`;
 };
 
-// 재단소식과 자료실은 같은 화면을 쓴다. 지금 열린 탭이 어느 메뉴 것인지에 따라
+// 재단 알림마당과 자료실은 같은 화면을 쓴다. 지금 열린 탭이 어느 메뉴 것인지에 따라
 // 배너와 탭 막대를 바꾼다. 이 목록은 Navbar.vue 의 NEWS_TABS 와 같아야 한다.
-const NEWS_TABS = ['notice', 'news', 'rules'];
+const NEWS_TABS = ['notice', 'news', 'activity', 'rules'];
 const isNewsTab = computed(() => NEWS_TABS.includes(activeTab.value));
 
 const banner = computed(() =>
   isNewsTab.value
-    ? { subtitle: 'FOUNDATION NEWS', title: '재단소식' }
+    ? { subtitle: 'FOUNDATION NEWS', title: '재단 알림마당' }
     : { subtitle: 'RESOURCES & GUIDELINES', title: '자료실' }
 );
 
-// 자료실에는 [공시정보] 하나만 둔다. 나머지 탭은 재단소식 쪽에서만 보인다.
+// 자료실에는 [공시정보] 하나만 둔다. 나머지 탭은 재단 알림마당 쪽에서만 보인다.
 const visibleTabs = computed(() =>
   isNewsTab.value ? tabs.filter(t => t.id !== 'archive') : tabs.filter(t => t.id === 'archive')
 );
@@ -988,6 +994,14 @@ onUnmounted(() => {
 .year-chip.active .year-chip-count {
   background: rgba(255, 255, 255, 0.22);
   color: var(--white);
+}
+
+/* 내용이 들어오기 전까지 비어 있는 탭에 쓰는 안내 */
+.activity-empty {
+  padding: 80px 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 .news-empty {

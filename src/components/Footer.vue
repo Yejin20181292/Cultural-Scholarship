@@ -45,11 +45,12 @@
           </div>
 
           <div class="footer-links-col">
-            <h4 class="col-title title-serif">재단소식</h4>
+            <h4 class="col-title title-serif">재단 알림마당</h4>
             <ul>
               <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'notice')">공지사항</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">소식</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">장학생 준수사항</a></li>
+              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">재단소식</a></li>
+              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'activity')">신라장학생 활동</a></li>
+              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">신라장학생 준수사항</a></li>
             </ul>
           </div>
 
