@@ -81,6 +81,31 @@
               ></button>
             </div>
           </div>
+
+          <!-- 장학사업 종류별 안내 -->
+          <ul class="grant-programs">
+            <li v-for="(program, i) in grantPrograms" :key="program.title" class="grant-program">
+              <h3 class="grant-program-title">{{ program.title }}</h3>
+
+              <p v-for="(line, j) in program.lines" :key="j" class="grant-program-line">
+                {{ line }}
+              </p>
+
+              <button
+                type="button"
+                class="btn btn-outline grant-program-btn"
+                :aria-expanded="openProgram === i"
+                :aria-controls="`grant-figures-${i}`"
+                @click="toggleProgram(i)"
+              >
+                선발 인원 및 지급 현황
+              </button>
+
+              <div v-if="openProgram === i" :id="`grant-figures-${i}`" class="grant-figures">
+                <p>누계 인원 및 금액은 준비 중입니다.</p>
+              </div>
+            </li>
+          </ul>
         </div>
 
         <!-- 2. 학술연구지원사업 Tab -->
@@ -126,6 +151,42 @@ const grantPhotos: GrantPhoto[] = [
   { src: news47thPhoto1, caption: '제47기 신라장학생 오리엔테이션 (2025. 8. 30)' },
   { src: news46thPhoto4, caption: '제46기 신라장학생 오리엔테이션 (2024. 8. 31)' }
 ];
+
+// ----- 장학사업의 종류 -----
+// lines: 설명 문구. 줄 수는 사업마다 다르다.
+interface GrantProgram {
+  title: string;
+  lines: string[];
+}
+
+const grantPrograms: GrantProgram[] = [
+  {
+    title: '신라장학생 장학사업',
+    lines: [
+      '우수한 인재들이 경제적 부담없이 학업에 전념하고 사회와 국가를 이끌어갈 리더로 성장할 수 있도록 지원합니다',
+      '대학교 2학년 선발 후 정규 학기 등록금 전액 계속 지원'
+    ]
+  },
+  {
+    title: '학업장려 장학사업',
+    lines: ['학생들이 학업에 정진하여 학업 성취를 이루어갈 수 있도록 지원하고 있습니다']
+  },
+  {
+    title: '사회 취약계층 청소년 장학사업',
+    lines: ['일상 생활과 학업에 어려움을 겪고 있는 사회적 취약계층의 청소년들이 바르게 성장할 수 있도록 지원하고 있습니다']
+  },
+  {
+    title: '농촌지역 중고등학생 장학사업',
+    lines: ['농업과 농촌 지역 중·고등학생들의 성장을 도와 지역 균형 발전이 이루어 질 수 있도록 지원하고 있습니다']
+  }
+];
+
+// 한 번에 하나만 펼친다. 아무것도 펼치지 않았으면 null.
+const openProgram = ref<number | null>(null);
+
+const toggleProgram = (i: number) => {
+  openProgram.value = openProgram.value === i ? null : i;
+};
 
 const grantPage = ref(0);
 const grantPageCount = computed(() => Math.ceil(grantPhotos.length / GRANT_PER_PAGE));
@@ -338,6 +399,79 @@ onUnmounted(() => {
 
   .grant-nav {
     top: 120px;
+  }
+}
+
+/* ----- 장학사업 종류별 안내 ----- */
+.grant-programs {
+  list-style: none;
+  margin: 70px auto 0;
+  padding: 0;
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.grant-program {
+  padding: 28px 30px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.grant-program-title {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.grant-program-line {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  line-height: 1.8;
+  font-weight: 300;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+
+.grant-program-btn {
+  margin-top: 14px;
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.grant-figures {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 6px;
+  background: rgba(6, 91, 137, 0.05);
+}
+
+.grant-figures p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .grant-programs {
+    margin-top: 48px;
+    gap: 22px;
+  }
+
+  .grant-program {
+    padding: 22px 18px;
+  }
+
+  .grant-program-title {
+    font-size: 1.05rem;
+  }
+
+  .grant-program-line {
+    font-size: 0.94rem;
   }
 }
 
