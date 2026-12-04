@@ -302,8 +302,8 @@
                 <p class="status-value">{{ statusShown.assets }}<span class="status-unit">억</span></p>
               </li>
 
-              <!-- 4. 출연재산 -->
-              <li class="status-card">
+              <!-- 4. 출연재산 — 카드를 누르면 출연 기업 목록이 팝업으로 열린다 -->
+              <li class="status-card status-card-clickable">
                 <p class="status-label">출연재산</p>
                 <div class="status-figure">
                   <span class="status-blob" aria-hidden="true"></span>
@@ -316,6 +316,14 @@
                   </svg>
                 </div>
                 <p class="status-value">{{ statusShown.donation }}<span class="status-unit">억</span></p>
+                <span class="status-more" aria-hidden="true">출연 기업 보기 &rsaquo;</span>
+                <!-- 카드 전체를 덮는 버튼. 생김새는 그대로 두고 누를 수만 있게 한다. -->
+                <button
+                  type="button"
+                  class="status-card-hit"
+                  aria-label="출연재산 — 출연 기업 목록 열기"
+                  @click="openDonorModal"
+                ></button>
               </li>
             </ul>
           </div>
@@ -428,6 +436,57 @@
       </div>
     </div>
 
+    <!-- 출연 기업 팝업 (재단 현황 > 출연재산 카드) -->
+    <Teleport to="body">
+      <Transition name="modal-fade">
+        <div v-if="isDonorModalOpen" class="donor-modal-overlay" @click.self="closeDonorModal">
+          <div class="donor-modal" role="dialog" aria-modal="true" aria-labelledby="donor-modal-title">
+            <button class="donor-modal-close" @click="closeDonorModal" aria-label="닫기">&times;</button>
+
+            <div class="donor-modal-head">
+              <span class="people-subtitle">FOUNDING DONORS</span>
+              <h3 id="donor-modal-title" class="donor-modal-title title-serif">출연재산</h3>
+              <p class="people-desc">재단에 재산을 출연해 주신 분과 기업입니다.</p>
+            </div>
+
+            <div class="donor-modal-body">
+              <div class="donors-grid">
+                <div v-for="company in donorCompanies" :key="company.name" class="donor-card">
+                  <div class="donor-card-header">
+                    <div class="donor-avatar-box" :class="{ 'has-logo': company.logo }">
+                      <img v-if="company.logo" :src="company.logo" :alt="company.name" class="donor-avatar-img" />
+                      <span v-else class="donor-avatar-text">{{ company.logoText }}</span>
+                    </div>
+                    <div class="donor-title-group">
+                      <h4 class="donor-name">{{ company.name }}</h4>
+                      <span class="donor-category-badge">{{ company.category }}</span>
+                    </div>
+                  </div>
+                  <p class="donor-desc">{{ company.desc }}</p>
+                  <div v-if="company.site" class="donor-footer-meta">
+                    <a
+                      class="donor-site-link"
+                      :href="company.site"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      :title="`${company.name} 홈페이지를 새 창에서 엽니다`"
+                    >
+                      <span>홈페이지 바로가기</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
+
     <!-- Image Modal / Lightbox -->
     <Teleport to="body">
       <Transition name="modal-fade">
@@ -481,9 +540,25 @@ const closeImageModal = () => {
   document.body.style.overflow = '';
 };
 
+// 재단 현황 > 출연재산 카드를 누르면 열리는 출연 기업 팝업
+const isDonorModalOpen = ref(false);
+
+const openDonorModal = () => {
+  isDonorModalOpen.value = true;
+  document.body.style.overflow = 'hidden';
+};
+
+const closeDonorModal = () => {
+  isDonorModalOpen.value = false;
+  document.body.style.overflow = '';
+};
+
 const handleKeyDown = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && previewImage.value) {
+  if (e.key !== 'Escape') return;
+  if (previewImage.value) {
     closeImageModal();
+  } else if (isDonorModalOpen.value) {
+    closeDonorModal();
   }
 };
 
@@ -965,6 +1040,7 @@ onUnmounted(() => {
   window.removeEventListener('keydown', handleKeyDown);
   stopTimeline();
   stopCountUp();
+  isDonorModalOpen.value = false;
   document.body.style.overflow = '';
 });
 
@@ -1094,6 +1170,10 @@ watch(activeTab, (newTab) => {
     startCountUp();
   } else {
     stopCountUp();
+    // 다른 탭으로 옮기면 팝업은 닫아 둔다
+    if (isDonorModalOpen.value) {
+      closeDonorModal();
+    }
   }
 });
 </script>
@@ -2632,10 +2712,12 @@ watch(activeTab, (newTab) => {
 }
 
 .status-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 28px 16px 24px;
+  /* 아래 여백은 안내 한 줄이 들어갈 자리다. 네 장 모두 같아야 숫자 높이가 맞는다. */
+  padding: 28px 16px 46px;
   border: 1px solid var(--border-color);
   border-radius: 10px;
   background: var(--white);
@@ -2713,6 +2795,122 @@ watch(activeTab, (newTab) => {
   margin-left: 2px;
   font-size: 1.25rem;
   font-weight: 700;
+}
+
+/* 누를 수 있는 카드 — 카드 전체를 덮는 투명 버튼 */
+.status-card-hit {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.status-card-hit:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+.status-more {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--secondary-color);
+  transition: color var(--transition-fast);
+}
+
+.status-card-clickable:hover .status-more {
+  color: var(--primary-color);
+}
+
+/* ----- 출연 기업 팝업 ----- */
+.donor-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(12, 21, 36, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.donor-modal {
+  position: relative;
+  width: min(880px, 100%);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 36px 10px;
+  border-radius: 16px;
+  background: var(--bg-color);
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.45);
+}
+
+.donor-modal-head {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.donor-modal-title {
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin: 0 0 10px;
+}
+
+/* 기업이 많아지면 팝업 안에서만 스크롤된다 */
+.donor-modal-body {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.donor-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--text-secondary);
+  font-size: 1.6rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.donor-modal-close:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--white);
+  transform: scale(1.06);
+}
+
+@media (max-width: 768px) {
+  .donor-modal {
+    padding: 30px 18px 8px;
+    max-height: 90vh;
+  }
+
+  .donor-modal-title {
+    font-size: 1.45rem;
+  }
+
+  .donors-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }
 
 /* 넉 장이 한 줄에 다 들어가지 않으면 두 줄로, 더 좁으면 한 줄에 한 장씩 */
