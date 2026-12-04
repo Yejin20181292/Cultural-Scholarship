@@ -882,10 +882,10 @@ const activeTab = ref(getTabFromHash());
 // ----- 재단 현황 카드의 숫자 -----
 // 화면에 들어오는 숫자는 여기 한 곳에서만 고치면 된다.
 const STATUS_TARGETS = {
-  people: 7511,
-  paid: 169,
+  people: 6744,
+  paid: 407,
   assets: 590,
-  donation: 668
+  donation: 458
 };
 type StatusKey = keyof typeof STATUS_TARGETS;
 const STATUS_KEYS = Object.keys(STATUS_TARGETS) as StatusKey[];
