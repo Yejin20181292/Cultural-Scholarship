@@ -26,6 +26,14 @@
 
           <div class="fig-table-wrapper">
           <table class="fig-table">
+            <!-- 모든 칸을 같은 폭으로 못 박아, 쪽을 넘겨도 칸 너비가 흔들리지 않게 한다 -->
+            <colgroup>
+              <col
+                v-for="(col, c) in program.figures.columns"
+                :key="c"
+                :style="{ width: `${100 / program.figures.columns.length}%` }"
+              />
+            </colgroup>
             <thead>
               <tr v-if="program.figures.groups">
                 <th v-for="g in program.figures.groups" :key="g.label" :colspan="g.span" scope="colgroup">
@@ -239,14 +247,17 @@ const isMoney = (figures: ProgramFigures, col: number) => {
 
 .fig-table {
   width: 100%;
-  min-width: 620px;
+  /* 칸 폭을 내용이 아니라 colgroup 값으로 정한다. 쪽마다 폭이 달라지지 않는다. */
+  table-layout: fixed;
+  /* 여섯 칸이 같은 폭일 때 가장 긴 금액이 들어갈 만큼은 확보한다 */
+  min-width: 780px;
   border-collapse: collapse;
   font-size: 0.88rem;
 }
 
 .fig-table th,
 .fig-table td {
-  padding: 9px 12px;
+  padding: 9px 9px;
   border: 1px solid var(--border-color);
   white-space: nowrap;
 }
