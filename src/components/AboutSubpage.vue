@@ -263,7 +263,7 @@
                     <circle cx="55" cy="44" r="2.8" fill="currentColor" stroke="none" />
                   </svg>
                 </div>
-                <p class="status-value">7,511<span class="status-unit">명</span></p>
+                <p class="status-value">{{ statusShown.people }}<span class="status-unit">명</span></p>
               </li>
 
               <!-- 2. 총 지급액 -->
@@ -281,7 +281,7 @@
                     <path d="M15 27v14M49 27v14" />
                   </svg>
                 </div>
-                <p class="status-value">169<span class="status-unit">억</span></p>
+                <p class="status-value">{{ statusShown.paid }}<span class="status-unit">억</span></p>
               </li>
 
               <!-- 3. 자산현황 -->
@@ -296,7 +296,7 @@
                     <path d="M4 53h56" />
                   </svg>
                 </div>
-                <p class="status-value">590<span class="status-unit">억</span></p>
+                <p class="status-value">{{ statusShown.assets }}<span class="status-unit">억</span></p>
               </li>
 
               <!-- 4. 출연재산 -->
@@ -312,7 +312,7 @@
                     <path d="M32 21v32" />
                   </svg>
                 </div>
-                <p class="status-value">668<span class="status-unit">억</span></p>
+                <p class="status-value">{{ statusShown.donation }}<span class="status-unit">억</span></p>
               </li>
             </ul>
           </div>
@@ -876,6 +876,63 @@ const getTabFromHash = (): string => {
 
 const activeTab = ref(getTabFromHash());
 
+// ----- 재단 현황 카드의 숫자 -----
+// 화면에 들어오는 숫자는 여기 한 곳에서만 고치면 된다.
+const STATUS_TARGETS = {
+  people: 7511,
+  paid: 169,
+  assets: 590,
+  donation: 668
+};
+type StatusKey = keyof typeof STATUS_TARGETS;
+const STATUS_KEYS = Object.keys(STATUS_TARGETS) as StatusKey[];
+
+// 탭을 열 때 0에서 목표값까지 올라간다.
+const COUNT_UP_MS = 1500;
+const statusCount = ref<Record<StatusKey, number>>({ people: 0, paid: 0, assets: 0, donation: 0 });
+let countUpRaf: number | null = null;
+
+// 천 단위 쉼표를 붙여 보여준다(7511 → 7,511).
+const statusShown = computed(() => ({
+  people: statusCount.value.people.toLocaleString('ko-KR'),
+  paid: statusCount.value.paid.toLocaleString('ko-KR'),
+  assets: statusCount.value.assets.toLocaleString('ko-KR'),
+  donation: statusCount.value.donation.toLocaleString('ko-KR')
+}));
+
+const setStatusTo = (ratio: number) => {
+  for (const key of STATUS_KEYS) {
+    statusCount.value[key] = Math.round(STATUS_TARGETS[key] * ratio);
+  }
+};
+
+const stopCountUp = () => {
+  if (countUpRaf !== null) {
+    cancelAnimationFrame(countUpRaf);
+    countUpRaf = null;
+  }
+};
+
+const startCountUp = () => {
+  stopCountUp();
+
+  // 움직임을 줄이도록 설정한 사용자에게는 최종값을 바로 보여준다
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setStatusTo(1);
+    return;
+  }
+
+  setStatusTo(0);
+  const began = performance.now();
+  const step = (now: number) => {
+    const t = Math.min((now - began) / COUNT_UP_MS, 1);
+    // 처음엔 빠르게 오르다 끝에서 부드럽게 멈춘다
+    setStatusTo(1 - Math.pow(1 - t, 3));
+    countUpRaf = t < 1 ? requestAnimationFrame(step) : null;
+  };
+  countUpRaf = requestAnimationFrame(step);
+};
+
 const updateTabFromHash = () => {
   activeTab.value = getTabFromHash();
 };
@@ -895,12 +952,16 @@ onMounted(() => {
   if (activeTab.value === 'history') {
     startTimeline();
   }
+  if (activeTab.value === 'assets') {
+    startCountUp();
+  }
 });
 
 onUnmounted(() => {
   window.removeEventListener('hashchange', updateTabFromHash);
   window.removeEventListener('keydown', handleKeyDown);
   stopTimeline();
+  stopCountUp();
   document.body.style.overflow = '';
 });
 
@@ -1024,6 +1085,12 @@ watch(activeTab, (newTab) => {
     startTimeline();
   } else {
     stopTimeline();
+  }
+
+  if (newTab === 'assets') {
+    startCountUp();
+  } else {
+    stopCountUp();
   }
 });
 </script>
