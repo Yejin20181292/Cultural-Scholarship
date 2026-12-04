@@ -76,6 +76,12 @@ import {
   vulnerableYouthMoneyColumns,
   vulnerableYouthRows
 } from '../data/vulnerableYouth.ts';
+import {
+  studyGrantColumns,
+  studyGrantGroups,
+  studyGrantMoneyColumns,
+  studyGrantRows
+} from '../data/studyGrant.ts';
 import news47thCeremony from '../assets/news_47th_ceremony.jpg';
 import news46thCeremony from '../assets/news_46th_ceremony.jpg';
 import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
@@ -135,7 +141,15 @@ const grantPrograms: ProgramItem[] = [
   },
   {
     title: '학업장려 장학사업',
-    lines: ['학생들이 학업에 정진하여 학업 성취를 이루어갈 수 있도록 지원하고 있습니다']
+    lines: ['학생들이 학업에 정진하여 학업 성취를 이루어갈 수 있도록 지원하고 있습니다'],
+    // 15행뿐이라 쪽을 나누지 않고 한 번에 보여준다(pageSize 없음).
+    figures: {
+      title: '학업장려 장학금',
+      groups: studyGrantGroups,
+      columns: studyGrantColumns,
+      moneyColumns: studyGrantMoneyColumns,
+      rows: studyGrantRows
+    }
   },
   {
     title: '농촌지역 중고등학생 장학사업',
