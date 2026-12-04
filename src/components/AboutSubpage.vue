@@ -238,98 +238,11 @@
           </div>
         </div>
 
-        <!-- 4. 재단 현황 (자산현황 + 출연내역) -->
+        <!-- 4. 재단 현황 — 재구성 예정이라 비워 둔 상태다.
+             이전에 쓰던 자산현황·출연내역 자료(assetBaseDate, assetTotal, assetRows,
+             donorCompanies)와 .assets-* / .donor-* 스타일은 아래에 그대로 남겨 두었다. -->
         <div v-if="activeTab === 'assets'" class="tab-pane reveal active">
-          <div class="people-wrapper assets-wrapper glass-card">
-            <div class="people-header">
-              <span class="people-subtitle">FOUNDATION ASSETS</span>
-              <h2 class="people-title title-serif">자산현황</h2>
-              <p class="people-desc">{{ assetBaseDate }} 기준 재단의 자산 현황입니다.</p>
-            </div>
-
-            <div class="assets-total">
-              <span class="assets-total-label">총 자산</span>
-              <span class="assets-total-value title-serif">{{ assetTotal }}</span>
-            </div>
-
-            <div class="donors-stats-grid">
-              <div v-for="row in assetRows" :key="row.type" class="donor-stat-card">
-                <div class="stat-icon">{{ row.icon }}</div>
-                <div class="stat-info">
-                  <span class="stat-num">{{ row.amount || '—' }}</span>
-                  <span class="stat-label">{{ row.type }}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 출연내역 -->
-          <div class="donors-wrapper glass-card">
-            <div class="donors-header">
-              <span class="donors-subtitle">CONTRIBUTORS &amp; PARTNERS</span>
-              <h2 class="donors-title title-serif">출연사 안내</h2>
-              <p class="donors-desc">뜻을 함께하고 장학 기금을 위해 출연해 주신 동반자 기업입니다.</p>
-            </div>
-
-            <!-- Summary Stats -->
-            <div class="donors-stats-grid">
-              <div class="donor-stat-card">
-                <div class="stat-icon">🏢</div>
-                <div class="stat-info">
-                  <span class="stat-num">6개사</span>
-                  <span class="stat-label">총 출연 기업</span>
-                </div>
-              </div>
-              <div class="donor-stat-card">
-                <div class="stat-icon">💰</div>
-                <div class="stat-info">
-                  <span class="stat-num">500억 원</span>
-                  <span class="stat-label">누적 출연 기금</span>
-                </div>
-              </div>
-              <div class="donor-stat-card">
-                <div class="stat-icon">🤝</div>
-                <div class="stat-info">
-                  <span class="stat-num">24년</span>
-                  <span class="stat-label">동반 파트너십</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Donors Grid -->
-            <div class="donors-grid">
-              <div v-for="company in donorCompanies" :key="company.name" class="donor-card">
-                <div class="donor-card-header">
-                  <div class="donor-avatar-box" :class="{ 'has-logo': company.logo }">
-                    <img v-if="company.logo" :src="company.logo" :alt="company.name" class="donor-avatar-img" />
-                    <span v-else class="donor-avatar-text">{{ company.logoText }}</span>
-                  </div>
-                  <div class="donor-title-group">
-                    <h4 class="donor-name">{{ company.name }}</h4>
-                    <span class="donor-category-badge">{{ company.category }}</span>
-                  </div>
-                </div>
-                <p class="donor-desc">{{ company.desc }}</p>
-                <div v-if="company.site" class="donor-footer-meta">
-                  <a
-                    class="donor-site-link"
-                    :href="company.site"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    :title="`${company.name} 홈페이지를 새 창에서 엽니다`"
-                  >
-                    <span>홈페이지 바로가기</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                      <polyline points="15 3 21 3 21 9"></polyline>
-                      <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-          </div>
+          <p class="assets-empty">준비 중입니다.</p>
         </div>
 
         <!-- 6. 함께하는 사람들 (People) -->
@@ -2557,6 +2470,14 @@ watch(activeTab, (newTab) => {
   margin: 0 auto 40px;
   padding: 45px 50px;
   text-align: left;
+}
+
+/* 재단 현황 탭 — 내용을 다시 짜는 동안 보여 줄 안내 */
+.assets-empty {
+  padding: 80px 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 /* 재단 현황 탭 — 자산현황 카드를 아래 출연내역 카드와 같은 폭으로 맞춘다. */
