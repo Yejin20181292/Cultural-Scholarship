@@ -178,11 +178,16 @@ const grantPrograms: ProgramItem[] = [
   }
 ];
 
+// 표 맨 윗줄(가장 최근 해)의 누계가 곧 전체 누계다. 표를 고치면 따라 바뀐다.
+const researchGrantTotal = researchGrantRows[0][2];
+const researchGrantSpan = `${researchGrantRows[researchGrantRows.length - 1][0]} ~ ${researchGrantRows[0][0]}`;
+
 // ----- 학술연구지원사업의 종류 -----
 const researchPrograms: ProgramItem[] = [
   {
     title: '학술연구지원사업',
     lines: ['공익 가치 창출을 통한 사회 발전과 국가 경쟁력 강화에 기여할 수 있는 연구 활동을 지원하고 있습니다'],
+    summary: { label: `${researchGrantSpan} 지급액 누계`, amount: researchGrantTotal },
     // 버튼 없이 바로 펼쳐 보여준다(ProgramList의 always-open).
     figures: {
       title: '학술연구지원금',
