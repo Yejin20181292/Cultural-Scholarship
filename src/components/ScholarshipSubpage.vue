@@ -124,6 +124,17 @@ const grantPhotos: ProgramPhoto[] = [
 // 사진을 받으면 이 목록만 바꾸면 된다.
 const researchPhotos: ProgramPhoto[] = grantPhotos;
 
+// ----- 설명 아래에 붙는 누계 한 줄 -----
+// 표 맨 윗줄(가장 최근 해)의 누계 칸이 곧 전체 누계다. 표를 고치면 이 줄도 따라 바뀐다.
+// countCol / moneyCol 은 누계가 적힌 열 번호(0부터)다.
+const sumLine = (rows: string[][], countCol: number | null, moneyCol: number) => ({
+  span: `${rows[rows.length - 1][0]} ~ ${rows[0][0]}`,
+  items: [
+    ...(countCol === null ? [] : [{ label: '선발 인원 누계', value: rows[0][countCol] }]),
+    { label: '지급액 누계', value: rows[0][moneyCol], money: true }
+  ]
+});
+
 // ----- 장학사업의 종류 -----
 const grantPrograms: ProgramItem[] = [
   {
@@ -132,6 +143,7 @@ const grantPrograms: ProgramItem[] = [
       '우수한 인재들이 경제적 부담없이 학업에 전념하고 사회와 국가를 이끌어갈 리더로 성장할 수 있도록 지원합니다',
       '대학교 2학년 선발 후 정규 학기 등록금 전액 계속 지원'
     ],
+    summary: sumLine(sillaScholarRows, 3, 5),
     figures: {
       title: '신라장학생 장학금',
       groups: sillaScholarGroups,
@@ -143,6 +155,7 @@ const grantPrograms: ProgramItem[] = [
   {
     title: '사회 취약계층 청소년 장학사업',
     lines: ['일상 생활과 학업에 어려움을 겪고 있는 사회적 취약계층의 청소년들이 바르게 성장할 수 있도록 지원하고 있습니다'],
+    summary: sumLine(vulnerableYouthRows, 2, 4),
     figures: {
       title: '사회 취약계층 청소년 장학금',
       groups: vulnerableYouthGroups,
@@ -155,6 +168,7 @@ const grantPrograms: ProgramItem[] = [
   {
     title: '학업장려 장학사업',
     lines: ['학생들이 학업에 정진하여 학업 성취를 이루어갈 수 있도록 지원하고 있습니다'],
+    summary: sumLine(studyGrantRows, 2, 4),
     // 15행뿐이라 쪽을 나누지 않고 한 번에 보여준다(pageSize 없음).
     figures: {
       title: '학업장려 장학금',
@@ -167,6 +181,7 @@ const grantPrograms: ProgramItem[] = [
   {
     title: '농촌지역 중고등학생 장학사업',
     lines: ['농업과 농촌 지역 중·고등학생들의 성장을 도와 지역 균형 발전이 이루어 질 수 있도록 지원하고 있습니다'],
+    summary: sumLine(ruralStudentRows, 2, 4),
     // 2026년과 2025년 두 해뿐이라 쪽을 나누지 않는다(pageSize 없음).
     figures: {
       title: '농촌지역 중·고등학생 장학금',
@@ -178,16 +193,12 @@ const grantPrograms: ProgramItem[] = [
   }
 ];
 
-// 표 맨 윗줄(가장 최근 해)의 누계가 곧 전체 누계다. 표를 고치면 따라 바뀐다.
-const researchGrantTotal = researchGrantRows[0][2];
-const researchGrantSpan = `${researchGrantRows[researchGrantRows.length - 1][0]} ~ ${researchGrantRows[0][0]}`;
-
 // ----- 학술연구지원사업의 종류 -----
 const researchPrograms: ProgramItem[] = [
   {
     title: '학술연구지원사업',
     lines: ['공익 가치 창출을 통한 사회 발전과 국가 경쟁력 강화에 기여할 수 있는 연구 활동을 지원하고 있습니다'],
-    summary: { label: `${researchGrantSpan} 지급액 누계`, amount: researchGrantTotal },
+    summary: sumLine(researchGrantRows, null, 2),
     // 버튼 없이 바로 펼쳐 보여준다(ProgramList의 always-open).
     figures: {
       title: '학술연구지원금',

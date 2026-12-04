@@ -11,8 +11,13 @@
 
       <!-- 설명 아래에 붙는 누계 한 줄 -->
       <p v-if="program.summary" class="grant-program-sum">
-        {{ program.summary.label }}
-        <strong class="sum-value"><span class="sum-won" aria-hidden="true">&#8361;</span>{{ program.summary.amount }}</strong>
+        <span v-if="program.summary.span" class="sum-span">{{ program.summary.span }}</span>
+        <span v-for="(item, k) in program.summary.items" :key="k" class="sum-item">
+          <span class="sum-label">{{ item.label }}</span>
+          <strong class="sum-value">
+            <span v-if="item.money" class="sum-won" aria-hidden="true">&#8361;</span>{{ item.value }}
+          </strong>
+        </span>
       </p>
 
       <button
@@ -139,7 +144,11 @@ export interface ProgramItem {
   // 설명 문구. 줄 수는 사업마다 다르다.
   lines: string[];
   // 설명 아래에 한 줄로 보여주는 누계. 없으면 나오지 않는다.
-  summary?: { label: string; amount: string };
+  // span은 맨 앞에 붙는 기간, items는 '이름 + 값' 묶음이다.
+  summary?: {
+    span?: string;
+    items: { label: string; value: string; money?: boolean }[];
+  };
   // 없으면 버튼을 눌렀을 때 figuresNote 안내만 나온다.
   figures?: ProgramFigures;
 }
@@ -255,16 +264,32 @@ const isMoney = (figures: ProgramFigures, col: number) => {
   word-break: keep-all;
 }
 
-/* 설명 아래 누계 한 줄. 금액만 파랗게 키워 눈에 띄게 한다. */
+/* 설명 아래 누계 한 줄. 값만 파랗게 키워 눈에 띄게 한다.
+   좁은 화면에서는 묶음 단위로 줄이 바뀐다. */
 .grant-program-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 22px;
   margin: 16px 0 0;
   font-size: 0.95rem;
   font-weight: 300;
   color: var(--text-secondary);
 }
 
+.sum-span {
+  color: var(--text-muted);
+}
+
+.sum-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  /* 이름과 값이 따로 떨어지지 않게 한다 */
+  white-space: nowrap;
+}
+
 .sum-value {
-  margin-left: 10px;
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--primary-color);
