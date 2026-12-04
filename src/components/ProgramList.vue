@@ -272,9 +272,9 @@ const isMoney = (figures: ProgramFigures, col: number) => {
   align-items: baseline;
   gap: 6px 22px;
   margin: 16px 0 0;
-  /* 설명 문구와 누계를 가르는 가는 줄 */
+  /* 설명 문구와 누계를 가르는 가는 줄. 공통 토큰보다 조금 진하다. */
   padding-top: 16px;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid rgba(6, 91, 137, 0.18);
   font-size: 0.95rem;
   font-weight: 300;
   color: var(--text-secondary);
