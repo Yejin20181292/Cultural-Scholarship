@@ -82,6 +82,12 @@ import {
   studyGrantMoneyColumns,
   studyGrantRows
 } from '../data/studyGrant.ts';
+import {
+  ruralStudentColumns,
+  ruralStudentGroups,
+  ruralStudentMoneyColumns,
+  ruralStudentRows
+} from '../data/ruralStudents.ts';
 import news47thCeremony from '../assets/news_47th_ceremony.jpg';
 import news46thCeremony from '../assets/news_46th_ceremony.jpg';
 import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
@@ -153,7 +159,15 @@ const grantPrograms: ProgramItem[] = [
   },
   {
     title: '농촌지역 중고등학생 장학사업',
-    lines: ['농업과 농촌 지역 중·고등학생들의 성장을 도와 지역 균형 발전이 이루어 질 수 있도록 지원하고 있습니다']
+    lines: ['농업과 농촌 지역 중·고등학생들의 성장을 도와 지역 균형 발전이 이루어 질 수 있도록 지원하고 있습니다'],
+    // 2026년과 2025년 두 해뿐이라 쪽을 나누지 않는다(pageSize 없음).
+    figures: {
+      title: '농촌지역 중·고등학생 장학금',
+      groups: ruralStudentGroups,
+      columns: ruralStudentColumns,
+      moneyColumns: ruralStudentMoneyColumns,
+      rows: ruralStudentRows
+    }
   }
 ];
 
