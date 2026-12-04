@@ -272,6 +272,8 @@ const isMoney = (figures: ProgramFigures, col: number) => {
   align-items: center;
   gap: 6px;
   margin-top: 16px;
+  /* 쪽 번호가 흰 상자 아래 끝에 붙지 않도록 여백을 둔다 */
+  margin-bottom: 18px;
 }
 
 .fig-page-num,
