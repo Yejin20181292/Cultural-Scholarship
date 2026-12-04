@@ -63,7 +63,12 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import ProgramGallery, { type ProgramPhoto } from './ProgramGallery.vue';
 import ProgramList, { type ProgramItem } from './ProgramList.vue';
-import { sillaScholarColumns, sillaScholarGroups, sillaScholarRows } from '../data/sillaScholarship.ts';
+import {
+  SILLA_SCHOLAR_PAGE_SIZE,
+  sillaScholarColumns,
+  sillaScholarGroups,
+  sillaScholarRows
+} from '../data/sillaScholarship.ts';
 import news47thCeremony from '../assets/news_47th_ceremony.jpg';
 import news46thCeremony from '../assets/news_46th_ceremony.jpg';
 import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
@@ -104,6 +109,7 @@ const grantPrograms: ProgramItem[] = [
     figures: {
       groups: sillaScholarGroups,
       columns: sillaScholarColumns,
+      pageSize: SILLA_SCHOLAR_PAGE_SIZE,
       rows: sillaScholarRows
     }
   },

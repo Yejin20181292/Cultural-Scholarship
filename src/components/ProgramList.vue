@@ -34,7 +34,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(row, r) in program.figures.rows" :key="r">
+              <tr v-for="(row, r) in pagedRows(program.figures)" :key="r">
                 <td
                   v-for="(cell, c) in row"
                   :key="c"
@@ -45,6 +45,40 @@
               </tr>
             </tbody>
           </table>
+          <!-- 쪽 넘김 -->
+          <div v-if="figPageCount(program.figures) > 1" class="fig-pager">
+            <button
+              type="button"
+              class="fig-page-nav"
+              :disabled="figPage === 0"
+              @click="figPage -= 1"
+              aria-label="이전 쪽"
+            >
+              <span aria-hidden="true">&#8249;</span>
+            </button>
+
+            <button
+              v-for="n in figPageCount(program.figures)"
+              :key="n"
+              type="button"
+              class="fig-page-num"
+              :class="{ active: n - 1 === figPage }"
+              :aria-current="n - 1 === figPage ? 'page' : undefined"
+              @click="figPage = n - 1"
+            >
+              {{ n }}
+            </button>
+
+            <button
+              type="button"
+              class="fig-page-nav"
+              :disabled="figPage >= figPageCount(program.figures) - 1"
+              @click="figPage += 1"
+              aria-label="다음 쪽"
+            >
+              <span aria-hidden="true">&#8250;</span>
+            </button>
+          </div>
         </div>
 
         <p v-else>{{ figuresNote }}</p>
@@ -63,6 +97,8 @@ export interface ProgramFigures {
   columns: string[];
   // 금액 열 번호(0부터). 기본값은 마지막 두 열.
   moneyColumns?: number[];
+  // 한 쪽에 보여줄 행 수. 없으면 전부 한 쪽에 보여준다.
+  pageSize?: number;
   rows: string[][];
 }
 
@@ -94,8 +130,21 @@ const idBase = useId();
 // 한 번에 하나만 펼친다. 아무것도 펼치지 않았으면 null.
 const open = ref<number | null>(null);
 
+// 표의 현재 쪽. 다른 사업을 펼치면 첫 쪽으로 되돌린다.
+const figPage = ref(0);
+
 const toggle = (i: number) => {
   open.value = open.value === i ? null : i;
+  figPage.value = 0;
+};
+
+const figPageCount = (figures: ProgramFigures) =>
+  figures.pageSize ? Math.ceil(figures.rows.length / figures.pageSize) : 1;
+
+const pagedRows = (figures: ProgramFigures) => {
+  if (!figures.pageSize) return figures.rows;
+  const start = figPage.value * figures.pageSize;
+  return figures.rows.slice(start, start + figures.pageSize);
 };
 
 // 금액 열은 ₩를 왼쪽에, 숫자를 오른쪽에 붙여 자릿수를 비교하기 쉽게 한다.
@@ -214,6 +263,56 @@ const isMoney = (figures: ProgramFigures, col: number) => {
 .fig-won {
   float: left;
   color: var(--text-muted);
+}
+
+/* 표 아래 쪽 번호 */
+.fig-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.fig-page-num,
+.fig-page-nav {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.fig-page-num:hover:not(.active),
+.fig-page-nav:hover:not(:disabled) {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.fig-page-num.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+  font-weight: 700;
+}
+
+.fig-page-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.fig-page-nav > span {
+  display: block;
+  /* 글꼴 기준선 때문에 처지는 화살표를 올려 맞춘다 */
+  transform: translateY(-0.08em);
+  font-size: 1.1rem;
 }
 
 .grant-figures p {
