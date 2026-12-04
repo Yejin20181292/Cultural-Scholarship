@@ -20,7 +20,34 @@
       </button>
 
       <div v-if="open === i" :id="`${idBase}-figures-${i}`" class="grant-figures">
-        <p>{{ figuresNote }}</p>
+        <!-- 표가 있으면 표를, 없으면 준비 중 안내를 보여준다 -->
+        <div v-if="program.figures" class="fig-table-wrapper">
+          <table class="fig-table">
+            <thead>
+              <tr v-if="program.figures.groups">
+                <th v-for="g in program.figures.groups" :key="g.label" :colspan="g.span" scope="colgroup">
+                  {{ g.label }}
+                </th>
+              </tr>
+              <tr>
+                <th v-for="col in program.figures.columns" :key="col" scope="col">{{ col }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(row, r) in program.figures.rows" :key="r">
+                <td
+                  v-for="(cell, c) in row"
+                  :key="c"
+                  :class="isMoney(program.figures, c) ? 'fig-money' : 'fig-plain'"
+                >
+                  <span v-if="isMoney(program.figures, c)" class="fig-won" aria-hidden="true">&#8361;</span>{{ cell }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p v-else>{{ figuresNote }}</p>
       </div>
     </li>
   </ul>
@@ -29,10 +56,22 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue';
 
+// 버튼을 눌렀을 때 펼쳐지는 표.
+export interface ProgramFigures {
+  // 머리글 윗줄(묶음). 없으면 한 줄짜리 머리글이 된다.
+  groups?: { label: string; span: number }[];
+  columns: string[];
+  // 금액 열 번호(0부터). 기본값은 마지막 두 열.
+  moneyColumns?: number[];
+  rows: string[][];
+}
+
 export interface ProgramItem {
   title: string;
   // 설명 문구. 줄 수는 사업마다 다르다.
   lines: string[];
+  // 없으면 버튼을 눌렀을 때 figuresNote 안내만 나온다.
+  figures?: ProgramFigures;
 }
 
 // 재단사업의 두 탭이 같은 모양의 목록을 쓴다.
@@ -57,6 +96,12 @@ const open = ref<number | null>(null);
 
 const toggle = (i: number) => {
   open.value = open.value === i ? null : i;
+};
+
+// 금액 열은 ₩를 왼쪽에, 숫자를 오른쪽에 붙여 자릿수를 비교하기 쉽게 한다.
+const isMoney = (figures: ProgramFigures, col: number) => {
+  const money = figures.moneyColumns ?? [figures.columns.length - 2, figures.columns.length - 1];
+  return money.includes(col);
 };
 </script>
 
@@ -120,6 +165,55 @@ const toggle = (i: number) => {
   padding: 18px;
   border-radius: 6px;
   background: rgba(6, 91, 137, 0.05);
+}
+
+/* 펼쳐지는 표. 좁은 화면에서는 가로로 밀어 본다. */
+.fig-table-wrapper {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.fig-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.fig-table th,
+.fig-table td {
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.fig-table thead th {
+  background: rgba(6, 91, 137, 0.07);
+  color: var(--text-primary);
+  font-weight: 700;
+  text-align: center;
+}
+
+.fig-table tbody tr:nth-child(even) {
+  background: rgba(6, 91, 137, 0.02);
+}
+
+.fig-plain {
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* ₩를 칸 왼쪽에 띄우고 숫자는 오른쪽으로 붙인다 */
+.fig-money {
+  text-align: right;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.fig-won {
+  float: left;
+  color: var(--text-muted);
 }
 
 .grant-figures p {

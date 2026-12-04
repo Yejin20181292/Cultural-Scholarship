@@ -63,6 +63,7 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import ProgramGallery, { type ProgramPhoto } from './ProgramGallery.vue';
 import ProgramList, { type ProgramItem } from './ProgramList.vue';
+import { sillaScholarColumns, sillaScholarGroups, sillaScholarRows } from '../data/sillaScholarship.ts';
 import news47thCeremony from '../assets/news_47th_ceremony.jpg';
 import news46thCeremony from '../assets/news_46th_ceremony.jpg';
 import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
@@ -99,7 +100,12 @@ const grantPrograms: ProgramItem[] = [
     lines: [
       '우수한 인재들이 경제적 부담없이 학업에 전념하고 사회와 국가를 이끌어갈 리더로 성장할 수 있도록 지원합니다',
       '대학교 2학년 선발 후 정규 학기 등록금 전액 계속 지원'
-    ]
+    ],
+    figures: {
+      groups: sillaScholarGroups,
+      columns: sillaScholarColumns,
+      rows: sillaScholarRows
+    }
   },
   {
     title: '학업장려 장학사업',
