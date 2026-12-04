@@ -238,11 +238,84 @@
           </div>
         </div>
 
-        <!-- 4. 재단 현황 — 재구성 예정이라 비워 둔 상태다.
-             이전에 쓰던 자산현황·출연내역 자료(assetBaseDate, assetTotal, assetRows,
-             donorCompanies)와 .assets-* / .donor-* 스타일은 아래에 그대로 남겨 두었다. -->
+        <!-- 4. 재단 현황 — 숫자 넉 장을 카드로 보여준다.
+             숫자를 고칠 때는 아래 .status-value 안의 글자만 바꾸면 된다.
+             예전 자산현황·출연내역 자료(assetBaseDate, assetTotal, assetRows, donorCompanies)와
+             .assets-* / .donor-* 스타일은 아직 지우지 않고 아래에 남겨 두었다. -->
         <div v-if="activeTab === 'assets'" class="tab-pane reveal active">
-          <p class="assets-empty">준비 중입니다.</p>
+          <div class="status-wrapper glass-card">
+            <div class="people-header">
+              <span class="people-subtitle">FOUNDATION STATUS</span>
+              <h2 class="people-title title-serif">재단 현황</h2>
+              <p class="people-desc">재단이 걸어온 길을 숫자로 간추렸습니다.</p>
+            </div>
+
+            <ul class="status-cards">
+              <!-- 1. 수혜인원 -->
+              <li class="status-card">
+                <p class="status-label">수혜인원</p>
+                <div class="status-figure">
+                  <span class="status-blob" aria-hidden="true"></span>
+                  <svg class="status-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M32 13 61 25 32 37 3 25 32 13Z" fill="#fff" />
+                    <path d="M18 31v10c0 3.3 6.3 6 14 6s14-2.7 14-6V31" />
+                    <path d="M55 27v13" />
+                    <circle cx="55" cy="44" r="2.8" fill="currentColor" stroke="none" />
+                  </svg>
+                </div>
+                <p class="status-value">7,511<span class="status-unit">명</span></p>
+              </li>
+
+              <!-- 2. 총 지급액 -->
+              <li class="status-card">
+                <p class="status-label">
+                  총 지급액
+                  <span class="status-note">(2026년 10월)</span>
+                </p>
+                <div class="status-figure">
+                  <span class="status-blob" aria-hidden="true"></span>
+                  <svg class="status-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="20" width="52" height="28" rx="3" fill="#fff" />
+                    <circle cx="32" cy="34" r="8" fill="#fff" />
+                    <text x="32" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none">&#8361;</text>
+                    <path d="M15 27v14M49 27v14" />
+                  </svg>
+                </div>
+                <p class="status-value">169<span class="status-unit">억</span></p>
+              </li>
+
+              <!-- 3. 자산현황 -->
+              <li class="status-card">
+                <p class="status-label">자산현황</p>
+                <div class="status-figure">
+                  <span class="status-blob" aria-hidden="true"></span>
+                  <svg class="status-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 26 32 12l25 14H7Z" fill="#fff" />
+                    <path d="M14 30v16M25 30v16M39 30v16M50 30v16" />
+                    <path d="M7 46h50" />
+                    <path d="M4 53h56" />
+                  </svg>
+                </div>
+                <p class="status-value">590<span class="status-unit">억</span></p>
+              </li>
+
+              <!-- 4. 출연재산 -->
+              <li class="status-card">
+                <p class="status-label">출연재산</p>
+                <div class="status-figure">
+                  <span class="status-blob" aria-hidden="true"></span>
+                  <svg class="status-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M32 21c-4.5-8.5-15-8.5-15-2.5 0 3.3 4.5 4.6 15 2.5Z" fill="#fff" />
+                    <path d="M32 21c4.5-8.5 15-8.5 15-2.5 0 3.3-4.5 4.6-15 2.5Z" fill="#fff" />
+                    <rect x="8" y="21" width="48" height="9" rx="2" fill="#fff" />
+                    <path d="M12 30v21a2 2 0 0 0 2 2h36a2 2 0 0 0 2-2V30" />
+                    <path d="M32 21v32" />
+                  </svg>
+                </div>
+                <p class="status-value">668<span class="status-unit">억</span></p>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <!-- 6. 함께하는 사람들 (People) -->
@@ -2472,7 +2545,159 @@ watch(activeTab, (newTab) => {
   text-align: left;
 }
 
-/* 재단 현황 탭 — 내용을 다시 짜는 동안 보여 줄 안내 */
+/* ----- 재단 현황 탭 — 숫자 카드 ----- */
+.status-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 45px 50px;
+}
+
+.status-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.status-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--white);
+  text-align: center;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.status-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-color-hover);
+  box-shadow: 0 12px 28px rgba(6, 91, 137, 0.12);
+}
+
+.status-label {
+  margin: 0;
+  /* 괄호 설명이 붙는 카드와 안 붙는 카드의 높이를 맞춘다 */
+  min-height: 46px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  word-break: keep-all;
+}
+
+/* 기준 시점처럼 제목에 딸린 작은 글씨 */
+.status-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* 아이콘 자리. 주황 동그라미를 아이콘 뒤 왼쪽 위에 겹쳐 둔다. */
+.status-figure {
+  position: relative;
+  width: 104px;
+  height: 100px;
+  margin: 16px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-blob {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #f5a93f;
+  opacity: 0.85;
+}
+
+.status-icon {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  color: var(--primary-color);
+}
+
+.status-value {
+  /* 카드마다 설명 줄 수가 달라도 숫자는 같은 높이에 선다 */
+  margin: auto 0 0;
+  font-family: 'SUIT Variable', var(--font-body);
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--accent-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.status-unit {
+  margin-left: 2px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* 넉 장이 한 줄에 다 들어가지 않으면 두 줄로, 더 좁으면 한 줄에 한 장씩 */
+@media (max-width: 1000px) {
+  .status-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .status-wrapper {
+    padding: 32px 20px;
+  }
+
+  .status-cards {
+    gap: 14px;
+  }
+
+  .status-figure {
+    width: 92px;
+    height: 88px;
+    margin: 12px 0 10px;
+  }
+
+  .status-icon {
+    width: 66px;
+    height: 66px;
+  }
+
+  .status-blob {
+    width: 50px;
+    height: 50px;
+  }
+
+  .status-label {
+    min-height: 42px;
+    font-size: 0.95rem;
+  }
+
+  .status-value {
+    font-size: 1.75rem;
+  }
+
+  .status-unit {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .status-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 재단 현황 탭 — 내용을 다시 짜는 동안 보여 줄 안내(지금은 쓰지 않는다) */
 .assets-empty {
   padding: 80px 0;
   color: var(--text-muted);
