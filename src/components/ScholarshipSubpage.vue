@@ -72,6 +72,7 @@ import {
 import {
   VULNERABLE_YOUTH_PAGE_SIZE,
   vulnerableYouthColumns,
+  vulnerableYouthGroups,
   vulnerableYouthMoneyColumns,
   vulnerableYouthRows
 } from '../data/vulnerableYouth.ts';
@@ -125,6 +126,7 @@ const grantPrograms: ProgramItem[] = [
     lines: ['일상 생활과 학업에 어려움을 겪고 있는 사회적 취약계층의 청소년들이 바르게 성장할 수 있도록 지원하고 있습니다'],
     figures: {
       title: '사회 취약계층 청소년 장학금',
+      groups: vulnerableYouthGroups,
       columns: vulnerableYouthColumns,
       moneyColumns: vulnerableYouthMoneyColumns,
       pageSize: VULNERABLE_YOUTH_PAGE_SIZE,
