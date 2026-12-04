@@ -21,7 +21,10 @@
 
       <div v-if="open === i" :id="`${idBase}-figures-${i}`" class="grant-figures">
         <!-- 표가 있으면 표를, 없으면 준비 중 안내를 보여준다 -->
-        <div v-if="program.figures" class="fig-table-wrapper">
+        <template v-if="program.figures">
+          <h4 v-if="program.figures.title" class="fig-title">{{ program.figures.title }}</h4>
+
+          <div class="fig-table-wrapper">
           <table class="fig-table">
             <thead>
               <tr v-if="program.figures.groups">
@@ -78,8 +81,9 @@
             >
               <span aria-hidden="true">&#8250;</span>
             </button>
+            </div>
           </div>
-        </div>
+        </template>
 
         <p v-else>{{ figuresNote }}</p>
       </div>
@@ -92,6 +96,8 @@ import { ref, useId } from 'vue';
 
 // 버튼을 눌렀을 때 펼쳐지는 표.
 export interface ProgramFigures {
+  // 표 위에 올리는 제목. 없으면 표만 나온다.
+  title?: string;
   // 머리글 윗줄(묶음). 없으면 한 줄짜리 머리글이 된다.
   groups?: { label: string; span: number }[];
   columns: string[];
@@ -214,6 +220,14 @@ const isMoney = (figures: ProgramFigures, col: number) => {
   padding: 18px;
   border-radius: 6px;
   background: rgba(6, 91, 137, 0.05);
+}
+
+/* 표 위 제목. 파란 배경 위에 놓인다. */
+.fig-title {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-color);
 }
 
 /* 펼쳐지는 표. 좁은 화면에서는 가로로 밀어 본다. */

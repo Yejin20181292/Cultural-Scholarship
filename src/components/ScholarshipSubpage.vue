@@ -107,6 +107,7 @@ const grantPrograms: ProgramItem[] = [
       '대학교 2학년 선발 후 정규 학기 등록금 전액 계속 지원'
     ],
     figures: {
+      title: '신라장학생 장학금',
       groups: sillaScholarGroups,
       columns: sillaScholarColumns,
       pageSize: SILLA_SCHOLAR_PAGE_SIZE,
