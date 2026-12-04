@@ -272,6 +272,9 @@ const isMoney = (figures: ProgramFigures, col: number) => {
   align-items: baseline;
   gap: 6px 22px;
   margin: 16px 0 0;
+  /* 설명 문구와 누계를 가르는 가는 줄 */
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
   font-size: 0.95rem;
   font-weight: 300;
   color: var(--text-secondary);
