@@ -121,10 +121,6 @@ const grantPrograms: ProgramItem[] = [
     }
   },
   {
-    title: '학업장려 장학사업',
-    lines: ['학생들이 학업에 정진하여 학업 성취를 이루어갈 수 있도록 지원하고 있습니다']
-  },
-  {
     title: '사회 취약계층 청소년 장학사업',
     lines: ['일상 생활과 학업에 어려움을 겪고 있는 사회적 취약계층의 청소년들이 바르게 성장할 수 있도록 지원하고 있습니다'],
     figures: {
@@ -134,6 +130,10 @@ const grantPrograms: ProgramItem[] = [
       pageSize: VULNERABLE_YOUTH_PAGE_SIZE,
       rows: vulnerableYouthRows
     }
+  },
+  {
+    title: '학업장려 장학사업',
+    lines: ['학생들이 학업에 정진하여 학업 성취를 이루어갈 수 있도록 지원하고 있습니다']
   },
   {
     title: '농촌지역 중고등학생 장학사업',
