@@ -69,6 +69,12 @@ import {
   sillaScholarGroups,
   sillaScholarRows
 } from '../data/sillaScholarship.ts';
+import {
+  VULNERABLE_YOUTH_PAGE_SIZE,
+  vulnerableYouthColumns,
+  vulnerableYouthMoneyColumns,
+  vulnerableYouthRows
+} from '../data/vulnerableYouth.ts';
 import news47thCeremony from '../assets/news_47th_ceremony.jpg';
 import news46thCeremony from '../assets/news_46th_ceremony.jpg';
 import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
@@ -120,7 +126,14 @@ const grantPrograms: ProgramItem[] = [
   },
   {
     title: '사회 취약계층 청소년 장학사업',
-    lines: ['일상 생활과 학업에 어려움을 겪고 있는 사회적 취약계층의 청소년들이 바르게 성장할 수 있도록 지원하고 있습니다']
+    lines: ['일상 생활과 학업에 어려움을 겪고 있는 사회적 취약계층의 청소년들이 바르게 성장할 수 있도록 지원하고 있습니다'],
+    figures: {
+      title: '사회 취약계층 청소년 장학금',
+      columns: vulnerableYouthColumns,
+      moneyColumns: vulnerableYouthMoneyColumns,
+      pageSize: VULNERABLE_YOUTH_PAGE_SIZE,
+      rows: vulnerableYouthRows
+    }
   },
   {
     title: '농촌지역 중고등학생 장학사업',
