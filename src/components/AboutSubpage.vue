@@ -253,7 +253,10 @@
             <ul class="status-cards">
               <!-- 1. 수혜인원 -->
               <li class="status-card">
-                <p class="status-label">수혜인원</p>
+                <p class="status-label">
+                  수혜인원
+                  <span class="status-note">(SINCE 1979. 3.)</span>
+                </p>
                 <div class="status-figure">
                   <span class="status-blob" aria-hidden="true"></span>
                   <svg class="status-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
