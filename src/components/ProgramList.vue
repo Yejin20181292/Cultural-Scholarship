@@ -10,6 +10,7 @@
       </p>
 
       <button
+        v-if="!alwaysOpen"
         type="button"
         class="btn btn-outline grant-program-btn"
         :aria-expanded="open === i"
@@ -19,7 +20,12 @@
         {{ buttonLabel }}
       </button>
 
-      <div v-if="open === i" :id="`${idBase}-figures-${i}`" class="grant-figures">
+      <div
+        v-if="alwaysOpen || open === i"
+        :id="`${idBase}-figures-${i}`"
+        class="grant-figures"
+        :class="{ 'is-static': alwaysOpen }"
+      >
         <!-- 표가 있으면 표를, 없으면 준비 중 안내를 보여준다 -->
         <template v-if="program.figures">
           <h4 v-if="program.figures.title" class="fig-title">{{ program.figures.title }}</h4>
@@ -36,16 +42,22 @@
             </colgroup>
             <thead>
               <tr v-if="program.figures.groups">
-                <th v-for="g in program.figures.groups" :key="g.label" :colspan="g.span" scope="colgroup">
+                <th
+                  v-for="g in program.figures.groups"
+                  :key="g.label"
+                  :colspan="g.span"
+                  :rowspan="g.rows ?? 1"
+                  :scope="g.span > 1 ? 'colgroup' : 'col'"
+                >
                   {{ g.label }}
                 </th>
               </tr>
-              <tr>
-                <th v-for="col in program.figures.columns" :key="col" scope="col">{{ col }}</th>
+              <tr v-if="headerSubColumns(program.figures).length">
+                <th v-for="col in headerSubColumns(program.figures)" :key="col" scope="col">{{ col }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(row, r) in pagedRows(program.figures)" :key="r">
+              <tr v-for="(row, r) in pagedRows(program.figures, i)" :key="r">
                 <td
                   v-for="(cell, c) in row"
                   :key="c"
@@ -61,8 +73,8 @@
             <button
               type="button"
               class="fig-page-nav"
-              :disabled="figPage === 0"
-              @click="figPage -= 1"
+              :disabled="pageOf(i) === 0"
+              @click="setPage(i, pageOf(i) - 1)"
               aria-label="이전 쪽"
             >
               <span aria-hidden="true">&#8249;</span>
@@ -73,9 +85,9 @@
               :key="n"
               type="button"
               class="fig-page-num"
-              :class="{ active: n - 1 === figPage }"
-              :aria-current="n - 1 === figPage ? 'page' : undefined"
-              @click="figPage = n - 1"
+              :class="{ active: n - 1 === pageOf(i) }"
+              :aria-current="n - 1 === pageOf(i) ? 'page' : undefined"
+              @click="setPage(i, n - 1)"
             >
               {{ n }}
             </button>
@@ -83,8 +95,8 @@
             <button
               type="button"
               class="fig-page-nav"
-              :disabled="figPage >= figPageCount(program.figures) - 1"
-              @click="figPage += 1"
+              :disabled="pageOf(i) >= figPageCount(program.figures) - 1"
+              @click="setPage(i, pageOf(i) + 1)"
               aria-label="다음 쪽"
             >
               <span aria-hidden="true">&#8250;</span>
@@ -107,7 +119,7 @@ export interface ProgramFigures {
   // 표 위에 올리는 제목. 없으면 표만 나온다.
   title?: string;
   // 머리글 윗줄(묶음). 없으면 한 줄짜리 머리글이 된다.
-  groups?: { label: string; span: number }[];
+  groups?: { label: string; span: number; rows?: number }[];
   columns: string[];
   // 금액 열 번호(0부터). 기본값은 마지막 두 열.
   moneyColumns?: number[];
@@ -131,10 +143,13 @@ withDefaults(
     programs: ProgramItem[];
     buttonLabel?: string;
     figuresNote?: string;
+    // true면 버튼 없이 표를 처음부터 펼쳐 둔다
+    alwaysOpen?: boolean;
   }>(),
   {
     buttonLabel: '선발 인원 및 지급 현황',
-    figuresNote: '준비 중입니다.'
+    figuresNote: '준비 중입니다.',
+    alwaysOpen: false
   }
 );
 
@@ -144,20 +159,36 @@ const idBase = useId();
 // 한 번에 하나만 펼친다. 아무것도 펼치지 않았으면 null.
 const open = ref<number | null>(null);
 
-// 표의 현재 쪽. 다른 사업을 펼치면 첫 쪽으로 되돌린다.
-const figPage = ref(0);
+// 표의 현재 쪽을 사업 번호별로 들고 있다. 다른 사업을 펼치면 첫 쪽으로 되돌린다.
+const figPages = ref<Record<number, number>>({});
+const pageOf = (i: number) => figPages.value[i] ?? 0;
+const setPage = (i: number, n: number) => {
+  figPages.value[i] = n;
+};
 
 const toggle = (i: number) => {
   open.value = open.value === i ? null : i;
-  figPage.value = 0;
+  setPage(i, 0);
+};
+
+// 머리글 아랫줄에 들어갈 칸. 윗줄에서 세로로 합쳐진(rows: 2) 칸은 빼고 센다.
+const headerSubColumns = (figures: ProgramFigures) => {
+  if (!figures.groups) return figures.columns;
+  const out: string[] = [];
+  let at = 0;
+  for (const g of figures.groups) {
+    if ((g.rows ?? 1) < 2) out.push(...figures.columns.slice(at, at + g.span));
+    at += g.span;
+  }
+  return out;
 };
 
 const figPageCount = (figures: ProgramFigures) =>
   figures.pageSize ? Math.ceil(figures.rows.length / figures.pageSize) : 1;
 
-const pagedRows = (figures: ProgramFigures) => {
+const pagedRows = (figures: ProgramFigures, i: number) => {
   if (!figures.pageSize) return figures.rows;
-  const start = figPage.value * figures.pageSize;
+  const start = pageOf(i) * figures.pageSize;
   return figures.rows.slice(start, start + figures.pageSize);
 };
 

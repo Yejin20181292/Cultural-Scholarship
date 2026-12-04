@@ -49,7 +49,7 @@
           <!-- 사업 종류별 안내 -->
           <ProgramList
             :programs="researchPrograms"
-            button-label="지급 현황"
+            always-open
             figures-note="누계 금액은 준비 중입니다."
           />
         </div>
@@ -88,6 +88,13 @@ import {
   ruralStudentMoneyColumns,
   ruralStudentRows
 } from '../data/ruralStudents.ts';
+import {
+  RESEARCH_GRANT_PAGE_SIZE,
+  researchGrantColumns,
+  researchGrantGroups,
+  researchGrantMoneyColumns,
+  researchGrantRows
+} from '../data/researchGrant.ts';
 import news47thCeremony from '../assets/news_47th_ceremony.jpg';
 import news46thCeremony from '../assets/news_46th_ceremony.jpg';
 import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
@@ -175,7 +182,16 @@ const grantPrograms: ProgramItem[] = [
 const researchPrograms: ProgramItem[] = [
   {
     title: '학술연구지원사업',
-    lines: ['공익 가치 창출을 통한 사회 발전과 국가 경쟁력 강화에 기여할 수 있는 연구 활동을 지원하고 있습니다']
+    lines: ['공익 가치 창출을 통한 사회 발전과 국가 경쟁력 강화에 기여할 수 있는 연구 활동을 지원하고 있습니다'],
+    // 버튼 없이 바로 펼쳐 보여준다(ProgramList의 always-open).
+    figures: {
+      title: '학술연구지원금',
+      groups: researchGrantGroups,
+      columns: researchGrantColumns,
+      moneyColumns: researchGrantMoneyColumns,
+      pageSize: RESEARCH_GRANT_PAGE_SIZE,
+      rows: researchGrantRows
+    }
   }
 ];
 
