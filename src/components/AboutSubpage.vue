@@ -1006,7 +1006,7 @@ const startCountUp = () => {
 };
 
 // 카드가 화면에 들어오는 순간을 지켜본다.
-// 탭을 열자마자가 아니라, 숫자가 실제로 보이는 자리까지 내려왔을 때 세기 시작한다.
+// 탭을 열자마자가 아니라, 카드 넉 장이 전부 보이는 자리까지 내려왔을 때 세기 시작한다.
 const statusCardsEl = ref<HTMLElement | null>(null);
 let statusObserver: IntersectionObserver | null = null;
 
@@ -1014,6 +1014,15 @@ const disarmCountUp = () => {
   statusObserver?.disconnect();
   statusObserver = null;
   stopCountUp();
+};
+
+// 카드 넉 장이 위아래로 모두 화면 안에 들어왔는가.
+// 화면보다 카드 묶음이 더 긴 경우(좁은 화면에서 넉 장이 세로로 쌓일 때)에는
+// 화면을 위아래로 가득 채운 순간을 '다 보이는 것'으로 친다.
+const isFullyInView = (rect: DOMRectReadOnly | DOMRect) => {
+  const viewH = window.innerHeight;
+  if (rect.height > viewH) return rect.top <= 0 && rect.bottom >= viewH;
+  return rect.top >= 0 && rect.bottom <= viewH;
 };
 
 const armCountUp = async () => {
@@ -1038,13 +1047,14 @@ const armCountUp = async () => {
 
   statusObserver = new IntersectionObserver(
     (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
+      if (!entries.some((entry) => isFullyInView(entry.boundingClientRect))) return;
       // 한 번 돌고 나면 더 지켜보지 않는다
       statusObserver?.disconnect();
       statusObserver = null;
       startCountUp();
     },
-    { threshold: 0.2 }
+    // 카드 묶음이 화면을 가득 채우는 경우도 잡아내려고 촘촘하게 지켜본다
+    { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }
   );
 
   statusObserver.observe(el);
