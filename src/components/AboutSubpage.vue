@@ -250,7 +250,7 @@
               <p class="people-desc">재단이 걸어온 길을 숫자로 간추렸습니다.</p>
             </div>
 
-            <ul class="status-cards">
+            <ul ref="statusCardsEl" class="status-cards">
               <!-- 1. 수혜인원 -->
               <li class="status-card">
                 <p class="status-label">
@@ -993,14 +993,8 @@ const stopCountUp = () => {
 
 const startCountUp = () => {
   stopCountUp();
-
-  // 움직임을 줄이도록 설정한 사용자에게는 최종값을 바로 보여준다
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setStatusTo(1);
-    return;
-  }
-
   setStatusTo(0);
+
   const began = performance.now();
   const step = (now: number) => {
     const t = Math.min((now - began) / COUNT_UP_MS, 1);
@@ -1009,6 +1003,51 @@ const startCountUp = () => {
     countUpRaf = t < 1 ? requestAnimationFrame(step) : null;
   };
   countUpRaf = requestAnimationFrame(step);
+};
+
+// 카드가 화면에 들어오는 순간을 지켜본다.
+// 탭을 열자마자가 아니라, 숫자가 실제로 보이는 자리까지 내려왔을 때 세기 시작한다.
+const statusCardsEl = ref<HTMLElement | null>(null);
+let statusObserver: IntersectionObserver | null = null;
+
+const disarmCountUp = () => {
+  statusObserver?.disconnect();
+  statusObserver = null;
+  stopCountUp();
+};
+
+const armCountUp = async () => {
+  disarmCountUp();
+
+  // 움직임을 줄이도록 설정한 사용자, 그리고 관찰 기능이 없는 브라우저에서는
+  // 애니메이션 없이 최종값을 바로 보여준다
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || typeof IntersectionObserver === 'undefined') {
+    setStatusTo(1);
+    return;
+  }
+
+  setStatusTo(0);
+  await nextTick();
+
+  const el = statusCardsEl.value;
+  if (!el) {
+    setStatusTo(1);
+    return;
+  }
+
+  statusObserver = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      // 한 번 돌고 나면 더 지켜보지 않는다
+      statusObserver?.disconnect();
+      statusObserver = null;
+      startCountUp();
+    },
+    { threshold: 0.2 }
+  );
+
+  statusObserver.observe(el);
 };
 
 const updateTabFromHash = () => {
@@ -1031,7 +1070,7 @@ onMounted(() => {
     startTimeline();
   }
   if (activeTab.value === 'assets') {
-    startCountUp();
+    armCountUp();
   }
 });
 
@@ -1039,7 +1078,7 @@ onUnmounted(() => {
   window.removeEventListener('hashchange', updateTabFromHash);
   window.removeEventListener('keydown', handleKeyDown);
   stopTimeline();
-  stopCountUp();
+  disarmCountUp();
   isDonorModalOpen.value = false;
   document.body.style.overflow = '';
 });
@@ -1167,9 +1206,9 @@ watch(activeTab, (newTab) => {
   }
 
   if (newTab === 'assets') {
-    startCountUp();
+    armCountUp();
   } else {
-    stopCountUp();
+    disarmCountUp();
     // 다른 탭으로 옮기면 팝업은 닫아 둔다
     if (isDonorModalOpen.value) {
       closeDonorModal();
