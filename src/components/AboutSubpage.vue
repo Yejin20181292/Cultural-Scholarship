@@ -437,9 +437,9 @@
     </div>
 
     <!-- 출연재산 팝업 (재단 현황 > 출연재산 카드)
-         내용을 다시 짜는 중이라 비워 둔 상태다. 팝업 틀과 닫기 단추만 남아 있다.
+         금액은 아래 donorShares 한 곳에서 고친다.
          전에 넣었던 출연 기업 목록 자료(donorCompanies)와 .donor-card / .donors-grid
-         스타일은 아래에 그대로 남겨 두었다. -->
+         스타일은 아직 지우지 않고 아래에 남겨 두었다. -->
     <Teleport to="body">
       <Transition name="modal-fade">
         <div v-if="isDonorModalOpen" class="donor-modal-overlay" @click.self="closeDonorModal">
@@ -447,7 +447,12 @@
             <button class="donor-modal-close" @click="closeDonorModal" aria-label="닫기">&times;</button>
 
             <div class="donor-modal-body">
-              <p class="donor-modal-empty">준비 중입니다.</p>
+              <ul class="share-cards">
+                <li v-for="share in donorShares" :key="share.name" class="share-card">
+                  <p class="share-name">{{ share.name }}</p>
+                  <p class="share-amount">{{ share.amount }}<span class="share-won">원</span></p>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -507,7 +512,14 @@ const closeImageModal = () => {
   document.body.style.overflow = '';
 };
 
-// 재단 현황 > 출연재산 카드를 누르면 열리는 출연 기업 팝업
+// 재단 현황 > 출연재산 카드를 누르면 열리는 팝업에 들어가는 출연 내역.
+// 세 금액을 더하면 카드에 적힌 출연재산 총액(약 458억)이 된다.
+const donorShares = [
+  { name: '박준형 이사장', amount: '8,852,453,560' },
+  { name: '신라그룹 관계사', amount: '36,082,139,584' },
+  { name: '기타 출연자', amount: '938,624,200' }
+];
+
 const isDonorModalOpen = ref(false);
 
 const openDonorModal = () => {
@@ -2881,13 +2893,54 @@ watch(activeTab, (newTab) => {
   margin: 0 0 10px;
 }
 
-/* 내용을 다시 짜는 동안 보여 줄 안내 */
-.donor-modal-empty {
-  margin: 0;
-  padding: 90px 0;
+/* 출연 내역 카드 석 장 */
+.share-cards {
+  list-style: none;
+  /* 오른쪽 위 닫기 단추와 겹치지 않도록 한 칸 내려 둔다 */
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.share-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 34px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--white);
   text-align: center;
-  color: var(--text-muted);
-  font-size: 0.95rem;
+}
+
+.share-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  word-break: keep-all;
+}
+
+.share-amount {
+  margin: 0;
+  font-family: 'SUIT Variable', var(--font-body);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--accent-color);
+  font-variant-numeric: tabular-nums;
+  /* 금액이 길어 좁은 화면에서는 줄이 바뀌어도 되게 둔다 */
+  word-break: keep-all;
+}
+
+.share-won {
+  margin-left: 2px;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 /* 내용이 많아지면 팝업 안에서만 스크롤된다 */
@@ -2935,6 +2988,21 @@ watch(activeTab, (newTab) => {
   .donors-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .share-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .share-card {
+    padding: 22px 16px;
+    gap: 10px;
+  }
+
+  .share-amount {
+    font-size: 1.3rem;
   }
 }
 
