@@ -454,11 +454,44 @@
 
             <div class="donor-modal-body">
               <ul class="share-cards">
-                <li v-for="share in donorShares" :key="share.name" class="share-card">
+                <li
+                  v-for="share in donorShares"
+                  :key="share.name"
+                  class="share-card"
+                  :class="{ 'is-open': openShare === share.name }"
+                >
                   <p class="share-name">{{ share.name }}</p>
                   <p class="share-amount">{{ share.amount }}<span class="share-won">원</span></p>
+
+                  <!-- 세부 내역이 있는 카드만 누를 수 있다 -->
+                  <template v-if="share.details">
+                    <span class="share-more" aria-hidden="true">
+                      {{ openShare === share.name ? '접기' : '관계사 보기' }} &rsaquo;
+                    </span>
+                    <button
+                      type="button"
+                      class="share-hit"
+                      :aria-expanded="openShare === share.name"
+                      aria-controls="share-detail"
+                      :aria-label="`${share.name} 세부 내역 보기`"
+                      @click="toggleShare(share.name)"
+                    ></button>
+                  </template>
                 </li>
               </ul>
+
+              <!-- 카드를 누르면 펼쳐지는 세부 내역 -->
+              <div v-if="openShareDetails" id="share-detail" class="share-detail">
+                <h4 class="share-detail-title">{{ openShare }}</h4>
+                <ul class="share-rows">
+                  <li v-for="row in openShareDetails" :key="row.name" class="share-row">
+                    <span class="share-row-name">{{ row.name }}</span>
+                    <span class="share-row-amount">
+                      <span class="share-row-won" aria-hidden="true">&#8361;</span>{{ row.amount }}
+                    </span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -520,11 +553,35 @@ const closeImageModal = () => {
 
 // 재단 현황 > 출연재산 카드를 누르면 열리는 팝업에 들어가는 출연 내역.
 // 세 금액을 더하면 카드에 적힌 출연재산 총액(약 458억)이 된다.
-const donorShares = [
+// details가 있는 카드는 눌러서 세부 내역을 펼칠 수 있다.
+// 관계사 여섯 줄을 더하면 신라그룹 관계사 금액과 맞는다.
+const donorShares: { name: string; amount: string; details?: { name: string; amount: string }[] }[] = [
   { name: '박준형 이사장', amount: '8,852,453,560' },
-  { name: '신라그룹 관계사', amount: '36,082,139,584' },
+  {
+    name: '신라그룹 관계사',
+    amount: '36,082,139,584',
+    details: [
+      { name: '신라교역(주)', amount: '22,931,817,650' },
+      { name: '(주)원일특강', amount: '3,420,000,000' },
+      { name: '(주)비전힐스', amount: '1,800,000,000' },
+      { name: '신라엔지니어링(주)', amount: '720,000,000' },
+      { name: '신라에스지(주)', amount: '400,000,000' },
+      { name: '기타', amount: '6,810,321,934' }
+    ]
+  },
   { name: '기타 출연자', amount: '938,624,200' }
 ];
+
+// 펼쳐 둔 카드 이름. 아무것도 펼치지 않았으면 null.
+const openShare = ref<string | null>(null);
+
+const openShareDetails = computed(
+  () => donorShares.find((share) => share.name === openShare.value)?.details ?? null
+);
+
+const toggleShare = (name: string) => {
+  openShare.value = openShare.value === name ? null : name;
+};
 
 const isDonorModalOpen = ref(false);
 
@@ -535,6 +592,7 @@ const openDonorModal = () => {
 
 const closeDonorModal = () => {
   isDonorModalOpen.value = false;
+  openShare.value = null;
   document.body.style.overflow = '';
 };
 
@@ -2910,12 +2968,14 @@ watch(activeTab, (newTab) => {
 }
 
 .share-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  padding: 34px 18px;
+  /* 아래 여백은 '관계사 보기' 줄이 들어갈 자리다. 석 장 모두 같아야 금액 높이가 맞는다. */
+  padding: 30px 18px 44px;
   border: 1px solid var(--border-color);
   border-radius: 12px;
   background: var(--white);
@@ -2946,6 +3006,94 @@ watch(activeTab, (newTab) => {
   margin-left: 2px;
   font-size: 1rem;
   font-weight: 700;
+}
+
+/* 누를 수 있는 카드 — 카드 전체를 덮는 투명 버튼 */
+.share-hit {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.share-hit:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+.share-more {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--secondary-color);
+}
+
+.share-card.is-open {
+  border-color: var(--primary-color);
+  box-shadow: 0 6px 18px rgba(6, 91, 137, 0.12);
+}
+
+/* 펼쳐지는 세부 내역 */
+.share-detail {
+  margin-top: 18px;
+  padding: 22px 26px;
+  border-radius: 12px;
+  background: rgba(6, 91, 137, 0.05);
+}
+
+.share-detail-title {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.share-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.share-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+}
+
+.share-row + .share-row {
+  border-top: 1px solid var(--border-color);
+}
+
+.share-row-name {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+
+.share-row-amount {
+  font-family: 'SUIT Variable', var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.share-row-won {
+  margin-right: 6px;
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 /* 내용이 많아지면 팝업 안에서만 스크롤된다 */
@@ -3001,12 +3149,29 @@ watch(activeTab, (newTab) => {
   }
 
   .share-card {
-    padding: 22px 16px;
+    padding: 20px 16px 40px;
     gap: 10px;
   }
 
   .share-amount {
     font-size: 1.3rem;
+  }
+
+  .share-detail {
+    padding: 16px 14px;
+  }
+
+  .share-row {
+    padding: 11px 14px;
+    gap: 10px;
+  }
+
+  .share-row-name {
+    font-size: 0.88rem;
+  }
+
+  .share-row-amount {
+    font-size: 0.92rem;
   }
 }
 
