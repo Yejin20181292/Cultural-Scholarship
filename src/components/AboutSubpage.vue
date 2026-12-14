@@ -2940,7 +2940,8 @@ watch(activeTab, (newTab) => {
   max-height: 86vh;
   display: flex;
   flex-direction: column;
-  padding: 36px 36px 10px;
+  /* 아래 여백을 위와 같게 둬서 카드가 팝업 바닥에 붙어 보이지 않게 한다 */
+  padding: 36px;
   border-radius: 16px;
   background: var(--bg-color);
   box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.45);
@@ -3131,7 +3132,7 @@ watch(activeTab, (newTab) => {
 
 @media (max-width: 768px) {
   .donor-modal {
-    padding: 30px 18px 8px;
+    padding: 30px 18px;
     max-height: 90vh;
   }
 
