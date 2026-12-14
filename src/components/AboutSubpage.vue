@@ -436,51 +436,18 @@
       </div>
     </div>
 
-    <!-- 출연 기업 팝업 (재단 현황 > 출연재산 카드) -->
+    <!-- 출연재산 팝업 (재단 현황 > 출연재산 카드)
+         내용을 다시 짜는 중이라 비워 둔 상태다. 팝업 틀과 닫기 단추만 남아 있다.
+         전에 넣었던 출연 기업 목록 자료(donorCompanies)와 .donor-card / .donors-grid
+         스타일은 아래에 그대로 남겨 두었다. -->
     <Teleport to="body">
       <Transition name="modal-fade">
         <div v-if="isDonorModalOpen" class="donor-modal-overlay" @click.self="closeDonorModal">
-          <div class="donor-modal" role="dialog" aria-modal="true" aria-labelledby="donor-modal-title">
+          <div class="donor-modal" role="dialog" aria-modal="true" aria-label="출연재산">
             <button class="donor-modal-close" @click="closeDonorModal" aria-label="닫기">&times;</button>
 
-            <div class="donor-modal-head">
-              <span class="people-subtitle">FOUNDING DONORS</span>
-              <h3 id="donor-modal-title" class="donor-modal-title title-serif">출연재산</h3>
-              <p class="people-desc">재단에 재산을 출연해 주신 분과 기업입니다.</p>
-            </div>
-
             <div class="donor-modal-body">
-              <div class="donors-grid">
-                <div v-for="company in donorCompanies" :key="company.name" class="donor-card">
-                  <div class="donor-card-header">
-                    <div class="donor-avatar-box" :class="{ 'has-logo': company.logo }">
-                      <img v-if="company.logo" :src="company.logo" :alt="company.name" class="donor-avatar-img" />
-                      <span v-else class="donor-avatar-text">{{ company.logoText }}</span>
-                    </div>
-                    <div class="donor-title-group">
-                      <h4 class="donor-name">{{ company.name }}</h4>
-                      <span class="donor-category-badge">{{ company.category }}</span>
-                    </div>
-                  </div>
-                  <p class="donor-desc">{{ company.desc }}</p>
-                  <div v-if="company.site" class="donor-footer-meta">
-                    <a
-                      class="donor-site-link"
-                      :href="company.site"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      :title="`${company.name} 홈페이지를 새 창에서 엽니다`"
-                    >
-                      <span>홈페이지 바로가기</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
+              <p class="donor-modal-empty">준비 중입니다.</p>
             </div>
           </div>
         </div>
@@ -2914,7 +2881,16 @@ watch(activeTab, (newTab) => {
   margin: 0 0 10px;
 }
 
-/* 기업이 많아지면 팝업 안에서만 스크롤된다 */
+/* 내용을 다시 짜는 동안 보여 줄 안내 */
+.donor-modal-empty {
+  margin: 0;
+  padding: 90px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* 내용이 많아지면 팝업 안에서만 스크롤된다 */
 .donor-modal-body {
   overflow-y: auto;
   padding-right: 4px;
