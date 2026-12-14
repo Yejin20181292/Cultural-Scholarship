@@ -2974,8 +2974,9 @@ watch(activeTab, (newTab) => {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  /* 아래 여백은 '관계사 보기' 줄이 들어갈 자리다. 석 장 모두 같아야 금액 높이가 맞는다. */
-  padding: 30px 18px 44px;
+  /* 아래 여백은 '관계사 보기' 줄 자리까지 포함한다. 팝업 제목 위 공간과 비슷한 높이로 둔다.
+     석 장 모두 같아야 금액 높이가 맞는다. */
+  padding: 30px 18px 64px;
   border: 1px solid var(--border-color);
   border-radius: 12px;
   background: var(--white);
@@ -3028,7 +3029,7 @@ watch(activeTab, (newTab) => {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 16px;
+  bottom: 22px;
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--secondary-color);
@@ -3149,7 +3150,7 @@ watch(activeTab, (newTab) => {
   }
 
   .share-card {
-    padding: 20px 16px 40px;
+    padding: 20px 16px 52px;
     gap: 10px;
   }
 
