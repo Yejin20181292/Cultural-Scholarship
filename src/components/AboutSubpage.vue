@@ -443,8 +443,14 @@
     <Teleport to="body">
       <Transition name="modal-fade">
         <div v-if="isDonorModalOpen" class="donor-modal-overlay" @click.self="closeDonorModal">
-          <div class="donor-modal" role="dialog" aria-modal="true" aria-label="출연재산">
+          <div class="donor-modal" role="dialog" aria-modal="true" aria-labelledby="donor-modal-title">
             <button class="donor-modal-close" @click="closeDonorModal" aria-label="닫기">&times;</button>
+
+            <div class="donor-modal-head">
+              <span class="people-subtitle">FOUNDING DONORS</span>
+              <h3 id="donor-modal-title" class="donor-modal-title title-serif">출연재산</h3>
+              <p class="people-desc">재단에 재산을 출연해 주신 분과 기업입니다.</p>
+            </div>
 
             <div class="donor-modal-body">
               <ul class="share-cards">
@@ -2896,8 +2902,7 @@ watch(activeTab, (newTab) => {
 /* 출연 내역 카드 석 장 */
 .share-cards {
   list-style: none;
-  /* 오른쪽 위 닫기 단추와 겹치지 않도록 한 칸 내려 둔다 */
-  margin: 26px 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2993,7 +2998,6 @@ watch(activeTab, (newTab) => {
   .share-cards {
     grid-template-columns: 1fr;
     gap: 12px;
-    margin-top: 32px;
   }
 
   .share-card {
