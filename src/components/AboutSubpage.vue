@@ -41,6 +41,8 @@
             ></span>
           </Transition>
           <span class="era-hero-veil" aria-hidden="true"></span>
+          <!-- 사진 윗부분을 흐리게 날려 위쪽 페이지와 이어 준다 -->
+          <span class="era-hero-haze" aria-hidden="true"></span>
 
           <button type="button" class="era-nav prev" @click="stepEra(-1)" aria-label="이전 기간 보기">
             <span aria-hidden="true">&#8249;</span>
@@ -1548,6 +1550,46 @@ watch(activeTab, (newTab) => {
     rgba(5, 18, 32, 0.5) 0%,
     rgba(5, 18, 32, 0.32) 50%,
     rgba(5, 18, 32, 0.55) 100%
+  );
+}
+
+/* 사진이 위쪽 밝은 배경과 칼같이 잘리지 않도록, 윗부분을 흐리게 하고
+   페이지 배경색으로 서서히 넘긴다. 아래로 갈수록 효과가 사라진다. */
+.era-hero-haze {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40%;
+  z-index: 1;
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* 맨 윗줄만 페이지 배경색과 같게 두고, 바로 옅어져 사진이 드러나게 한다.
+     밝은 사진이 뿌옇게 날아가지 않을 만큼만 덮는다. */
+  background: linear-gradient(
+    180deg,
+    var(--bg-color) 0%,
+    rgba(248, 250, 252, 0.52) 16%,
+    rgba(248, 250, 252, 0.18) 48%,
+    rgba(248, 250, 252, 0) 100%
+  );
+  /* 흐림이 끊기는 자리가 보이지 않도록 아주 천천히 옅어지게 한다 */
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.82) 28%,
+    rgba(0, 0, 0, 0.4) 60%,
+    rgba(0, 0, 0, 0.12) 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.82) 28%,
+    rgba(0, 0, 0, 0.4) 60%,
+    rgba(0, 0, 0, 0.12) 82%,
+    transparent 100%
   );
 }
 
