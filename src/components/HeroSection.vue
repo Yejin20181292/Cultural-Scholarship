@@ -23,10 +23,10 @@
     
     <div class="container hero-container">
       <div class="hero-content">
-        <span class="hero-subtitle title-serif floating">SILLA CULTURAL SCHOLARSHIP FOUNDATION</span>
+        <span class="hero-subtitle title-serif floating">Silla Scholarship Foundation</span>
         <h1 class="hero-title title-serif">
-          신라문화장학재단이<br />
-          <span class="highlight">함께하겠습니다.</span>
+          더 나은 미래를<br />
+          <span class="highlight">만들어 가도록</span>
         </h1>
         <p class="hero-description">
           신라문화장학재단은 꿈과 열정을 가진 인재들이 경제적 어려움 없이 무한한 잠재력을 발휘하여

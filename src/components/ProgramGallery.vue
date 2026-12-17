@@ -93,17 +93,22 @@ const stepPage = (delta: number) => {
   margin-bottom: 52px;
 }
 
-.grant-intro p {
+/* 이 문단은 <slot>으로 받은 것이라 부모 컴포넌트의 scope를 달고 온다.
+   :deep()로 감싸지 않으면 scoped 규칙이 전혀 걸리지 않는다. */
+.grant-intro :deep(p) {
   margin: 0 0 8px;
-  font-size: 1.45rem;
-  line-height: 1.8;
-  font-weight: 300;
-  color: var(--text-secondary);
+  /* 사진 위에서 한눈에 들어오도록 본문보다 크게 쓴다 */
+  font-size: 1.75rem;
+  line-height: 1.7;
+  /* 글자가 커지면 300은 흐려 보여 한 단계 올린다 */
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
   /* 좁은 화면에서 낱말 중간이 끊기지 않게 한다 */
   word-break: keep-all;
 }
 
-.grant-intro strong {
+.grant-intro :deep(strong) {
   color: var(--primary-color);
   font-weight: 700;
 }
@@ -238,9 +243,9 @@ const stepPage = (delta: number) => {
     margin-bottom: 36px;
   }
 
-  .grant-intro p {
-    font-size: 1.15rem;
-    line-height: 1.75;
+  .grant-intro :deep(p) {
+    font-size: 1.28rem;
+    line-height: 1.7;
   }
 
   .grant-gallery {
