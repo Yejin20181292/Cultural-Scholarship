@@ -1426,7 +1426,9 @@ watch(activeTab, (newTab) => {
 /* 1. Greetings */
 .greetings-layout {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  /* 사진은 320px에서 더 커지지 않으므로 남는 폭은 글 쪽에 준다.
+     제목 한 줄이 잘리지 않을 만큼 글 영역을 넓히려는 것이다. */
+  grid-template-columns: 1.4fr 0.6fr;
   gap: 40px;
   align-items: center;
 }
@@ -1450,6 +1452,8 @@ watch(activeTab, (newTab) => {
   color: var(--primary-color);
   margin-bottom: 24px;
   line-height: 1.4;
+  /* 폭이 모자랄 때도 '습니/다'처럼 낱말 중간에서 끊기지 않게 한다 */
+  word-break: keep-all;
 }
 
 .greet-paragraph {
