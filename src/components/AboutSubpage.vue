@@ -521,6 +521,8 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
+// 재단사업 표들을 모두 더한 누계. 표를 고치면 재단 현황 카드도 따라 바뀐다.
+import { foundationTotalAmountValue, foundationTotalCountValue } from '../data/foundationTotals.ts';
 import historyPhoto1 from '../assets/history_photo1.jpg';
 import historyPhoto2 from '../assets/history_photo2.jpg';
 import news47thPhoto4 from '../assets/news_47th_photo4.jpg';
@@ -998,12 +1000,27 @@ const getTabFromHash = (): string => {
 const activeTab = ref(getTabFromHash());
 
 // ----- 재단 현황 카드의 숫자 -----
-// 화면에 들어오는 숫자는 여기 한 곳에서만 고치면 된다.
+// 넷 중 셋은 자료에서 끌어오므로 따로 고칠 것이 없다.
+// 자산현황만 근거가 되는 표가 없어 손으로 적는다.
+//
+//  - 수혜인원  : 재단사업 표 다섯 개의 선발 인원 누계 합
+//  - 총 지급액 : 같은 표들의 지급액 누계 합
+//  - 출연재산  : 출연재산 팝업에 적힌 세 금액의 합
+//
+// 금액은 억 단위로 끊어 보여 주고 남는 돈은 버린다(407억 9,317만원 → 407억).
+const toEok = (won: number) => Math.floor(won / 100000000);
+
+// '8,852,453,560' 같은 글자를 숫자로 바꾼다
+const wonToNumber = (text: string) => Number(text.replace(/[^0-9]/g, '')) || 0;
+
+const donorShareTotal = donorShares.reduce((sum, share) => sum + wonToNumber(share.amount), 0);
+
 const STATUS_TARGETS = {
-  people: 6744,
-  paid: 407,
+  people: foundationTotalCountValue,
+  paid: toEok(foundationTotalAmountValue),
+  // 자산현황은 표가 없어 여기에 직접 적는다
   assets: 590,
-  donation: 458
+  donation: toEok(donorShareTotal)
 };
 type StatusKey = keyof typeof STATUS_TARGETS;
 const STATUS_KEYS = Object.keys(STATUS_TARGETS) as StatusKey[];

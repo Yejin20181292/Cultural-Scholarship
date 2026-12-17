@@ -28,11 +28,11 @@
 
           <div class="popup-figures">
             <div class="popup-figure">
-              <span class="popup-figure-num title-serif">{{ awardTotalAmount }}<span class="popup-unit">원</span></span>
+              <span class="popup-figure-num title-serif">{{ foundationTotalAmount }}<span class="popup-unit">원</span></span>
               <span class="popup-figure-label">누적 지급액</span>
             </div>
             <div class="popup-figure">
-              <span class="popup-figure-num title-serif">{{ awardTotalCount }}<span class="popup-unit">명</span></span>
+              <span class="popup-figure-num title-serif">{{ foundationTotalCount }}<span class="popup-unit">명</span></span>
               <span class="popup-figure-label">누적 선발인원</span>
             </div>
           </div>
@@ -61,7 +61,8 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
-import { awardTotalAmount, awardTotalCount } from '../data/awards';
+// 재단사업 페이지의 표들을 모두 더한 누계를 쓴다.
+import { foundationTotalAmount, foundationTotalCount } from '../data/foundationTotals.ts';
 
 const emit = defineEmits<{ (e: 'navigate', view: 'scholarship-sub', subTab: string): void }>();
 
@@ -166,7 +167,7 @@ const close = () => {
 
 const goToAwards = () => {
   close();
-  emit('navigate', 'scholarship-sub', 'awards');
+  emit('navigate', 'scholarship-sub', 'performance');
 };
 
 const handleKeyDown = (e: KeyboardEvent) => {
