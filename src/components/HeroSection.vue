@@ -29,8 +29,8 @@
           <span class="highlight">만들어 가도록</span>
         </h1>
         <p class="hero-description">
-          신라문화장학재단은 꿈과 열정을 가진 인재들이 경제적 어려움 없이 무한한 잠재력을 발휘하여
-          미래를 이끄는 리더로 성장할 수 있도록 든든한 날개가 되어 줍니다.
+          재능있는 학생들이 경제적 어려움에 제약받지 않고<br />
+          자신의 꿈에 도전할 수 있도록 신라문화장학재단이 함께 합니다.
         </p>
         <div class="hero-actions">
           <a href="#resources-sub/notice" class="btn btn-primary"
