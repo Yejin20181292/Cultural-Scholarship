@@ -93,10 +93,10 @@
                 </Transition>
 
                 <template v-if="currentEra.photos.length > 1">
-                  <button type="button" class="era-slide-nav prev" @click="stepPhoto(-1)" aria-label="이전 사진">
+                  <button type="button" class="era-slide-nav prev" @click="goPhoto(-1)" aria-label="이전 사진">
                     <span aria-hidden="true">&#8249;</span>
                   </button>
-                  <button type="button" class="era-slide-nav next" @click="stepPhoto(1)" aria-label="다음 사진">
+                  <button type="button" class="era-slide-nav next" @click="goPhoto(1)" aria-label="다음 사진">
                     <span aria-hidden="true">&#8250;</span>
                   </button>
 
@@ -109,7 +109,7 @@
                       :class="{ active: i === photoIndex }"
                       :aria-label="`${i + 1}번째 사진 보기`"
                       :aria-current="i === photoIndex"
-                      @click="photoIndex = i"
+                      @click="selectPhoto(i)"
                     ></button>
                   </div>
                 </template>
@@ -1129,6 +1129,48 @@ const setActiveTab = (tabId: string) => {
   window.location.hash = `#about-sub/${tabId}`;
 };
 
+// ----- 연혁 사진 자동 넘김 -----
+// 5초마다 다음 장으로 넘어간다. 연혁 탭이 열려 있고 사진이 두 장 이상일 때만 돈다.
+const ERA_AUTO_MS = 5000;
+let eraPhotoTimer: ReturnType<typeof setInterval> | null = null;
+
+const stopPhotoAuto = () => {
+  if (eraPhotoTimer) {
+    clearInterval(eraPhotoTimer);
+    eraPhotoTimer = null;
+  }
+};
+
+const startPhotoAuto = () => {
+  stopPhotoAuto();
+  if (activeTab.value !== 'history') return;
+  if (currentEra.value.photos.length < 2) return;
+  // 움직임을 줄여 달라고 설정해 둔 사람에게는 저절로 넘기지 않는다.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  eraPhotoTimer = setInterval(() => stepPhoto(1), ERA_AUTO_MS);
+};
+
+// 화살표나 점을 눌러 직접 넘긴 직후에는 타이머를 새로 돌린다.
+// 그러지 않으면 누르자마자 또 넘어가 버린다.
+const goPhoto = (delta: number) => {
+  stepPhoto(delta);
+  startPhotoAuto();
+};
+
+const selectPhoto = (i: number) => {
+  photoIndex.value = i;
+  startPhotoAuto();
+};
+
+// 다른 창을 보는 동안에는 멈춰 둔다.
+const onPhotoVisibilityChange = () => {
+  if (document.hidden) {
+    stopPhotoAuto();
+  } else {
+    startPhotoAuto();
+  }
+};
+
 onMounted(() => {
   updateTabFromHash();
   window.addEventListener('hashchange', updateTabFromHash);
@@ -1138,16 +1180,20 @@ onMounted(() => {
   }
   if (activeTab.value === 'history') {
     startTimeline();
+    startPhotoAuto();
   }
   if (activeTab.value === 'assets') {
     armCountUp();
   }
+  document.addEventListener('visibilitychange', onPhotoVisibilityChange);
 });
 
 onUnmounted(() => {
   window.removeEventListener('hashchange', updateTabFromHash);
   window.removeEventListener('keydown', handleKeyDown);
+  document.removeEventListener('visibilitychange', onPhotoVisibilityChange);
   stopTimeline();
+  stopPhotoAuto();
   disarmCountUp();
   isDonorModalOpen.value = false;
   document.body.style.overflow = '';
@@ -1262,6 +1308,7 @@ watch(activeEraId, () => {
   if (activeTab.value !== 'history') return;
   stopTimeline();
   startTimeline();
+  startPhotoAuto();
 });
 
 watch(activeTab, (newTab) => {
@@ -1271,8 +1318,10 @@ watch(activeTab, (newTab) => {
 
   if (newTab === 'history') {
     startTimeline();
+    startPhotoAuto();
   } else {
     stopTimeline();
+    stopPhotoAuto();
   }
 
   if (newTab === 'assets') {
