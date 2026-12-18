@@ -270,7 +270,8 @@ const isMoney = (figures: ProgramFigures, col: number) => {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 22px;
+  /* 가로 간격은 각 덩어리의 좌우 여백이 맡는다. 여기서는 줄 간격만 둔다. */
+  gap: 10px 0;
   margin: 16px 0 0;
   /* 설명 문구와 누계를 가르는 가는 줄. 공통 토큰보다 조금 진하다. */
   padding-top: 16px;
@@ -281,15 +282,27 @@ const isMoney = (figures: ProgramFigures, col: number) => {
 }
 
 .sum-span {
+  padding-right: 28px;
   color: var(--text-muted);
 }
 
 .sum-item {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 10px;
+  /* 덩어리마다 좌우로 넉넉히 띄우고, 사이를 가는 세로줄로 가른다 */
+  padding: 0 28px;
+  border-left: 1px solid rgba(6, 91, 137, 0.18);
   /* 이름과 값이 따로 떨어지지 않게 한다 */
   white-space: nowrap;
+}
+
+.sum-item:last-child {
+  padding-right: 0;
+}
+
+.sum-label {
+  color: var(--text-muted);
 }
 
 .sum-value {
@@ -455,8 +468,22 @@ const isMoney = (figures: ProgramFigures, col: number) => {
     font-size: 0.94rem;
   }
 
+  /* 좁은 화면에서는 세로줄을 걷고 한 줄에 하나씩 쌓는다 */
   .grant-program-sum {
+    gap: 8px 0;
     font-size: 0.9rem;
+  }
+
+  .sum-span {
+    width: 100%;
+    padding-right: 0;
+  }
+
+  .sum-item {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0;
+    border-left: 0;
   }
 
   .sum-value {
