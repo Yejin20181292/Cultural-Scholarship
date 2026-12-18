@@ -1240,7 +1240,7 @@ const renderKakaoMap = (retryCount = 0) => {
 // ----- 연혁: 스크롤에 따라 세로선이 차오르고 점이 채워진다 -----
 // 화면 위에서 이 비율만큼 내려온 지점을 지나면 그 연도가 채워진 것으로 본다.
 const TIMELINE_TRIGGER = 0.62;
-const RAIL_TOP_GAP = 10; // .timeline-rail::before 의 top 값과 같아야 한다
+const RAIL_TOP_GAP = 15; // .timeline-rail::before 의 top 값과 같아야 한다
 const RAIL_BOTTOM_GAP = 30; // .timeline-rail::before 의 bottom 값과 같아야 한다
 
 const railRef = ref<HTMLElement | null>(null);
@@ -1889,7 +1889,8 @@ watch(activeTab, (newTab) => {
   content: '';
   position: absolute;
   left: 180px;
-  top: 10px;
+  /* 첫 점의 테두리 안에서 시작해야 점 위로 선이 비어져 나오지 않는다 */
+  top: 15px;
   bottom: 30px;
   width: 2px;
   background: var(--border-color);
@@ -1914,7 +1915,7 @@ watch(activeTab, (newTab) => {
 .tl-progress {
   position: absolute;
   left: 180px;
-  top: 10px;
+  top: 15px;
   width: 2px;
   background: var(--primary-color, #065b89);
   z-index: 1;
