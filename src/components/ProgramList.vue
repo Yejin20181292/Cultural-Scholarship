@@ -289,7 +289,8 @@ const isMoney = (figures: ProgramFigures, col: number) => {
 .sum-item {
   display: inline-flex;
   align-items: baseline;
-  gap: 10px;
+  /* 이름과 숫자 사이 */
+  gap: 14px;
   /* 덩어리마다 좌우로 넉넉히 띄우고, 사이를 가는 세로줄로 가른다 */
   padding: 0 28px;
   border-left: 1px solid rgba(6, 91, 137, 0.18);
