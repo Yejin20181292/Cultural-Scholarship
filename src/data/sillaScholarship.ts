@@ -10,9 +10,10 @@
 
 export const sillaScholarColumns = ['연도', '기수', '선발 인원', '인원 누계', '지급액', '지급액 누계'];
 
-// 머리글 윗줄. 앞 4칸이 '장학생 선발', 뒤 2칸이 '장학금'으로 묶인다.
+// 머리글 윗줄. '연도'는 두 줄에 걸쳐 합쳐지고, 가운데 3칸이 '장학생 선발', 뒤 2칸이 '장학금'으로 묶인다.
 export const sillaScholarGroups = [
-  { label: '장학생 선발', span: 4 },
+  { label: '연도', span: 1, rows: 2 },
+  { label: '장학생 선발', span: 3 },
   { label: '장학금', span: 2 }
 ];
 

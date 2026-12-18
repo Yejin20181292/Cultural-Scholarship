@@ -10,9 +10,10 @@
 
 export const ruralStudentColumns = ['연도', '선발 인원', '누계', '지급액', '지급액 누계'];
 
-// 머리글 윗줄. 앞 3칸이 '장학생', 뒤 2칸이 '장학금'으로 묶인다.
+// 머리글 윗줄. '연도'는 두 줄에 걸쳐 합쳐지고, 가운데 2칸이 '장학생', 뒤 2칸이 '장학금'으로 묶인다.
 export const ruralStudentGroups = [
-  { label: '장학생', span: 3 },
+  { label: '연도', span: 1, rows: 2 },
+  { label: '장학생', span: 2 },
   { label: '장학금', span: 2 }
 ];
 
