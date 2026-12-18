@@ -1538,8 +1538,6 @@ watch(activeTab, (newTab) => {
 /* 연혁 화면은 기간탭·연표를 화면 끝까지 펼친다.
    템플릿에서 .container 바깥에 두었으므로 그냥 100%면 화면 폭이 된다. */
 .history-page {
-  /* 기간 탭이 화면 좌우에서 똑같이 들어오도록 묶어 둔 값 */
-  --era-inset: clamp(16px, 3vw, 48px);
   width: 100%;
   margin-bottom: 40px;
   text-align: left;
@@ -1560,8 +1558,8 @@ watch(activeTab, (newTab) => {
      밑줄(.era-tab-indicator)은 absolute라 칸을 차지하지 않는다. */
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  /* 화면 좌우에서 조금 들여 세운다 */
-  margin: 0 var(--era-inset);
+  /* 밑줄이 화면 왼쪽 끝에서 오른쪽 끝까지 이어지도록 좌우를 들이지 않는다 */
+  margin: 0;
   background: transparent;
   border-bottom: 1px solid var(--border-color);
 }
