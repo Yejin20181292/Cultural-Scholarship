@@ -26,35 +26,10 @@
     </div>
 
     <!-- 3. 연혁 (History)
-         배너·기간탭·연표를 화면 끝까지 펼치려고 .container 밖에 둔다.
+         기간탭·연표를 화면 끝까지 펼치려고 .container 밖에 둔다.
          100vw로 비집고 나오면 세로 스크롤바 폭만큼 넘쳐 가로 스크롤이 생긴다. -->
     <div v-if="activeTab === 'history'" class="tab-pane reveal active">
       <div class="history-page">
-        <!-- 기간 배너. 좌우 화살표로도 기간을 넘긴다. -->
-        <div class="era-hero">
-          <Transition name="era-fade">
-            <span
-              :key="currentEra.id"
-              class="era-hero-photo"
-              :style="{ backgroundImage: `url(${currentEra.hero})`, backgroundPosition: currentEra.heroPosition ?? 'center' }"
-              aria-hidden="true"
-            ></span>
-          </Transition>
-          <span class="era-hero-veil" aria-hidden="true"></span>
-
-          <button type="button" class="era-nav prev" @click="stepEra(-1)" aria-label="이전 기간 보기">
-            <span aria-hidden="true">&#8249;</span>
-          </button>
-
-          <Transition name="era-fade">
-            <h2 :key="currentEra.id" class="era-hero-title">{{ currentEra.label }}</h2>
-          </Transition>
-
-          <button type="button" class="era-nav next" @click="stepEra(1)" aria-label="다음 기간 보기">
-            <span aria-hidden="true">&#8250;</span>
-          </button>
-        </div>
-
         <!-- 기간 탭 -->
         <div class="era-tabs" role="tablist" aria-label="연혁 기간">
           <button
@@ -525,7 +500,6 @@ import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import { foundationTotalAmountValue, foundationTotalCountValue } from '../data/foundationTotals.ts';
 import historyPhoto1 from '../assets/history_photo1.jpg';
 import historyPhoto2 from '../assets/history_photo2.jpg';
-import news47thPhoto4 from '../assets/news_47th_photo4.jpg';
 import news46thPhoto4 from '../assets/news_46th_photo4.jpg';
 import news46thPhoto2 from '../assets/news_46th_photo2.jpg';
 import news47thPhoto1 from '../assets/news_47th_photo1.jpg';
@@ -841,7 +815,7 @@ const historyData: HistoryEntry[] = [
 
 // ----- 연혁: 기간 구분 -----
 // 연표가 21개 연도로 길어 세 기간으로 나눠 보여준다.
-// 배너 사진, 왼쪽 사진 슬라이더, 연표가 모두 선택된 기간을 따라 바뀐다.
+// 왼쪽 사진 슬라이더와 연표가 선택된 기간을 따라 바뀐다.
 interface EraPhoto {
   src: string;
   caption: string;
@@ -853,9 +827,6 @@ interface Era {
   // 포함 범위. '현재' 쪽은 해가 바뀌어도 걸리도록 넉넉히 둔다.
   from: number;
   to: number;
-  hero: string;
-  // 배너로 쓸 때 사진에서 어디를 남길지. 중요한 부분이 가운데가 아닐 때만 지정한다.
-  heroPosition?: string;
   photos: EraPhoto[];
 }
 
@@ -865,7 +836,6 @@ const eras: Era[] = [
     label: '현재~2020',
     from: 2020,
     to: 9999,
-    hero: news47thPhoto4,
     // 연표와 같이 최신순으로 둔다.
     photos: [
       { src: newsRuralScholarship2026, caption: '2026년 농촌지역 청소년 장학금 전달식 (2026. 6. 18)' },
@@ -881,10 +851,6 @@ const eras: Era[] = [
     label: '2019~1979',
     from: 0,
     to: 2019,
-    hero: historyPhoto2,
-    // 세로로 긴 사진이라 넓은 배너에서는 많이 잘린다.
-    // 값을 줄일수록 사진이 아래로 내려간다. 이사장 얼굴이 가운데 글자 밑으로 오도록 맞춘 값.
-    heroPosition: 'center 18%',
     photos: [
       { src: historyPhoto1, caption: '제28기 장학증서 수여식 (2005. 5. 20)' },
       { src: historyPhoto2, caption: '제1기 장학증서 수여식 (1979. 3. 17)' }
@@ -910,11 +876,6 @@ const setEra = (id: string) => {
   if (id === activeEraId.value) return;
   activeEraId.value = id;
   photoIndex.value = 0;
-};
-
-const stepEra = (delta: number) => {
-  const i = eras.findIndex(e => e.id === activeEraId.value);
-  setEra(eras[(i + delta + eras.length) % eras.length].id);
 };
 
 const stepPhoto = (delta: number) => {
@@ -1574,119 +1535,21 @@ watch(activeTab, (newTab) => {
 
 /* 2. History Timeline (연혁) */
 
-/* 연혁 화면은 배너·기간탭·연표를 화면 끝까지 펼친다.
+/* 연혁 화면은 기간탭·연표를 화면 끝까지 펼친다.
    템플릿에서 .container 바깥에 두었으므로 그냥 100%면 화면 폭이 된다. */
 .history-page {
-  /* 배너와 기간 탭이 화면 좌우에서 똑같이 들어오도록 한 값으로 묶어 둔다 */
+  /* 기간 탭이 화면 좌우에서 똑같이 들어오도록 묶어 둔 값 */
   --era-inset: clamp(16px, 3vw, 48px);
   width: 100%;
   margin-bottom: 40px;
   text-align: left;
 }
 
-/* ----- 기간 배너 ----- */
-.era-hero {
-  position: relative;
-  /* 화면 폭에 따라 높이가 같이 늘어난다 */
-  height: clamp(320px, 34vw, 560px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* 화면 끝에 칼같이 닿지 않도록 좌우를 조금 들이고 모서리를 둥글게 깎는다.
-     경계가 '잘린 사진'이 아니라 '놓인 카드'로 보이게 하려는 것이다. */
-  margin: 0 var(--era-inset);
-  border-radius: 18px;
-  overflow: hidden;
-  background: #0c1524;
-  box-shadow: 0 18px 40px rgba(6, 91, 137, 0.14);
-}
-
-.era-hero-photo {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-}
-
-/* 흰 글자가 어떤 사진 위에서도 읽히도록 덮는 막 */
-.era-hero-veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(5, 18, 32, 0.5) 0%,
-    rgba(5, 18, 32, 0.32) 50%,
-    rgba(5, 18, 32, 0.55) 100%
-  );
-}
-
-
-.era-hero-title {
-  /* 두 제목이 겹쳐 페이드되도록 띄워서 가운데 고정한다. 화살표와 겹치지 않게 좌우 여백을 둔다. */
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  padding: 0 90px;
-  text-align: center;
-  z-index: 1;
-  margin: 0;
-  color: #fff;
-  font-family: 'SUIT Variable', sans-serif;
-  /* 화면 폭을 따라 커지되 너무 작거나 커지지 않게 아래위를 묶는다 */
-  font-size: clamp(2.4rem, 5.8vw, 5.8rem);
-  /* SUIT은 가변 글꼴이라 100~900 사이 아무 값이나 쓸 수 있다 */
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
-}
-
-.era-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  width: 56px;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 2.8rem;
-  line-height: 1;
-  cursor: pointer;
-  /* 슬라이더 화살표와 같은 테두리 그림자 */
-  text-shadow:
-    0 0 2px rgba(0, 0, 0, 0.95),
-    0 1px 4px rgba(0, 0, 0, 0.8),
-    0 0 12px rgba(0, 0, 0, 0.55);
-  transition: background var(--transition-fast), color var(--transition-fast);
-}
-
-.era-nav:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-}
-
 /* ‹ › 글자는 글꼴 기준선 때문에 상자 한가운데보다 약 0.15em 아래에 그려진다.
    그대로 두면 마우스를 올렸을 때 생기는 원이 화살표보다 위로 쏠려 보여 글자를 올려 맞춘다. */
-.era-nav > span,
 .era-slide-nav > span {
   display: block;
   transform: translateY(-0.15em);
-}
-
-.era-nav.prev {
-  left: 24px;
-}
-
-.era-nav.next {
-  right: 24px;
 }
 
 /* ----- 기간 탭 ----- */
@@ -1697,7 +1560,7 @@ watch(activeTab, (newTab) => {
      밑줄(.era-tab-indicator)은 absolute라 칸을 차지하지 않는다. */
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  /* 배너와 좌우 끝을 맞춘다 */
+  /* 화면 좌우에서 조금 들여 세운다 */
   margin: 0 var(--era-inset);
   background: transparent;
   border-bottom: 1px solid var(--border-color);
@@ -2071,28 +1934,6 @@ watch(activeTab, (newTab) => {
 }
 
 @media (max-width: 768px) {
-  .era-hero {
-    height: 230px;
-  }
-
-  .era-hero-title {
-    font-size: 2rem;
-  }
-
-  .era-nav {
-    width: 44px;
-    height: 44px;
-    font-size: 2rem;
-  }
-
-  .era-nav.prev {
-    left: 4px;
-  }
-
-  .era-nav.next {
-    right: 4px;
-  }
-
   .era-tab {
     padding: 16px 6px;
     font-size: 0.88rem;
