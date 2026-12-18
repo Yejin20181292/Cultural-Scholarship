@@ -697,7 +697,7 @@ const historyData: HistoryEntry[] = [
     milestone: '누적 400억원',
     events: [
       { month: '06', title: '농촌지역 중고등학생 장학금 지원' },
-      { month: '03', title: '누적 장학금 400억원' },
+      { month: '03', title: '장학금 누적액 400억원' },
       { month: '02', title: '제48기 신라장학생 선발' }
     ]
   },
@@ -738,7 +738,7 @@ const historyData: HistoryEntry[] = [
     events: [
       { month: '10', title: '학업장려 장학금 지원' },
       { month: '08', title: '사회 취약계층 청소년 장학금 지원' },
-      { month: '03', title: '누적 장학금 300억원' },
+      { month: '03', title: '장학금 누적액 300억원' },
       { month: '02', title: '제43기 신라장학생 선발' }
     ]
   },
@@ -787,7 +787,7 @@ const historyData: HistoryEntry[] = [
     milestone: '누적 200억원',
     events: [
       { month: '06', title: '사회 취약계층 청소년 장학금 지원' },
-      { month: '03', title: '누적 장학금 200억원' },
+      { month: '03', title: '장학금 누적액 200억원' },
       { month: '02', title: '제37기 신라장학생 선발' }
     ]
   },
@@ -827,10 +827,10 @@ const historyData: HistoryEntry[] = [
   {
     year: '2005',
     milestone: '누적 100억원',
-    events: [{ title: '누적 장학금 100억원' }]
+    events: [{ title: '장학금 누적액 100억원' }]
   },
-  { year: '1998', events: [{ title: '누적 장학금 50억원' }] },
-  { year: '1988', events: [{ title: '누적 장학금 10억원' }] },
+  { year: '1998', events: [{ title: '장학금 누적액 50억원' }] },
+  { year: '1988', events: [{ title: '장학금 누적액 10억원' }] },
   {
     year: '1979',
     milestone: '첫 장학생 선발',
