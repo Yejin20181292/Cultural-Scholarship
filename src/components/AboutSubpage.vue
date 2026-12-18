@@ -1552,7 +1552,11 @@ watch(activeTab, (newTab) => {
 
 /* ----- 기간 탭 ----- */
 .era-tabs {
-  position: relative;
+  /* 연표를 읽으며 내려가는 동안 화면 위에 붙어 따라온다.
+     71px은 스크롤 뒤 줄어든 고정 헤더(70px)에 그 아래 테두리 1px을 더한 값이다. */
+  position: sticky;
+  top: 71px;
+  z-index: 20;
   display: grid;
   /* 탭 수가 몇 개든 가로를 똑같이 나눠 갖는다.
      밑줄(.era-tab-indicator)은 absolute라 칸을 차지하지 않는다. */
@@ -1560,7 +1564,10 @@ watch(activeTab, (newTab) => {
   grid-auto-columns: 1fr;
   /* 밑줄이 화면 왼쪽 끝에서 오른쪽 끝까지 이어지도록 좌우를 들이지 않는다 */
   margin: 0;
-  background: transparent;
+  /* 붙어 있는 동안 연표가 비쳐 보이지 않도록 헤더와 같은 반투명 바탕을 깐다 */
+  background: rgba(248, 250, 252, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
 }
 
