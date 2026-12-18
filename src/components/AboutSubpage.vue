@@ -136,7 +136,7 @@
                 <template v-if="item.milestone">
                   <span v-if="item.circle" class="tl-blob" aria-hidden="true"></span>
                   <span class="tl-big-year title-serif">{{ item.year }}</span>
-                  <span class="tl-big-note">{{ item.milestone }}</span>
+                  <span v-if="item.note" class="tl-big-note">{{ item.note }}</span>
                 </template>
               </div>
 
@@ -676,7 +676,8 @@ const donorCompanies: DonorCompany[] = [
 ];
 
 // 최신 연도부터 위에서 아래로 내려간다. 한 해 안에서도 늦은 달이 위에 온다.
-// milestone: 값을 넣으면 세로선 왼쪽에 연도가 크게 나온다. 그 글자가 연도 밑의 설명이 된다.
+// milestone: true로 두면 세로선 왼쪽에 연도가 크게 나온다.
+// note: 그 큰 연도 밑에 붙일 짧은 설명. 없으면 연도만 나온다.
 // circle: 거기에 파란 원까지 두르고 싶을 때만 true로 둔다.
 interface HistoryEvent {
   // 두 자리 월. 월이 기록되지 않은 항목은 비워 둔다.
@@ -687,14 +688,15 @@ interface HistoryEvent {
 interface HistoryEntry {
   year: string;
   events: HistoryEvent[];
-  milestone?: string;
+  milestone?: boolean;
+  note?: string;
   circle?: boolean;
 }
 
 const historyData: HistoryEntry[] = [
   {
     year: '2026',
-    milestone: '누적 400억원',
+    milestone: true,
     events: [
       { month: '06', title: '농촌지역 중고등학생 장학금 지원' },
       { month: '03', title: '장학금 누적액 400억원' },
@@ -734,7 +736,7 @@ const historyData: HistoryEntry[] = [
   },
   {
     year: '2021',
-    milestone: '누적 300억원',
+    milestone: true,
     events: [
       { month: '10', title: '학업장려 장학금 지원' },
       { month: '08', title: '사회 취약계층 청소년 장학금 지원' },
@@ -784,7 +786,7 @@ const historyData: HistoryEntry[] = [
   },
   {
     year: '2015',
-    milestone: '누적 200억원',
+    milestone: true,
     events: [
       { month: '06', title: '사회 취약계층 청소년 장학금 지원' },
       { month: '03', title: '장학금 누적액 200억원' },
@@ -826,14 +828,14 @@ const historyData: HistoryEntry[] = [
   { year: '2010', events: [{ month: '02', title: '제32기 신라장학생 선발' }] },
   {
     year: '2005',
-    milestone: '누적 100억원',
+    milestone: true,
     events: [{ title: '장학금 누적액 100억원' }]
   },
   { year: '1998', events: [{ title: '장학금 누적액 50억원' }] },
   { year: '1988', events: [{ title: '장학금 누적액 10억원' }] },
   {
     year: '1979',
-    milestone: '첫 장학생 선발',
+    milestone: true,
     events: [{ title: '제1기 신라장학생 선발' }]
   }
 ];
