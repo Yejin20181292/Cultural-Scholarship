@@ -532,7 +532,6 @@ import news47thPhoto1 from '../assets/news_47th_photo1.jpg';
 import news47thPhoto3 from '../assets/news_47th_photo3.jpg';
 import newsRuralPhoto1 from '../assets/news_rural_photo1.jpg';
 import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
-import scholarshipBanner from '../assets/scholarship_banner.jpg';
 import logoEmblem from '../assets/logo_emblem.png';
 import logoWonil from '../assets/logo_wonil.png';
 import logoSillaSG from '../assets/logo_sillasg.png';
@@ -878,19 +877,10 @@ const eras: Era[] = [
     ]
   },
   {
-    id: 'y2010s',
-    label: '2019~2010',
-    from: 2010,
-    to: 2019,
-    // 이 기간의 사진이 아직 없어 배너는 중립적인 이미지를 쓴다.
-    hero: scholarshipBanner,
-    photos: []
-  },
-  {
     id: 'early',
-    label: '2009~1979',
+    label: '2019~1979',
     from: 0,
-    to: 2009,
+    to: 2019,
     hero: historyPhoto2,
     // 세로로 긴 사진이라 넓은 배너에서는 많이 잘린다.
     // 값을 줄일수록 사진이 아래로 내려간다. 이사장 얼굴이 가운데 글자 밑으로 오도록 맞춘 값.
