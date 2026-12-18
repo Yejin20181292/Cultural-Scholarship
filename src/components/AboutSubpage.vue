@@ -1693,7 +1693,10 @@ watch(activeTab, (newTab) => {
 .era-tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* 탭 수가 몇 개든 가로를 똑같이 나눠 갖는다.
+     밑줄(.era-tab-indicator)은 absolute라 칸을 차지하지 않는다. */
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   /* 배너와 좌우 끝을 맞춘다 */
   margin: 0 var(--era-inset);
   background: transparent;
