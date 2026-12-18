@@ -226,7 +226,7 @@ const cohortLabel = computed(() => {
 });
 
 // ----- 신라장학생 준수사항 -----
-// 본문은 [재단 알림마당] > [신라장학생 준수사항]에 있고, 여기에는 목록만 둔다.
+// 본문은 [알림마당] > [신라장학생 준수사항]에 있고, 여기에는 목록만 둔다.
 // 항목을 고칠 때는 ScholarshipRules.vue 의 details 도 함께 고쳐야 한다.
 const ruleItems = [
   { badge: '01', title: '장학생 자격 유지 조건', target: '국내 소재 대학교 재학생' },
