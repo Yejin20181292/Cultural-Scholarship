@@ -229,7 +229,7 @@
               <li class="status-card">
                 <p class="status-label">
                   수혜인원
-                  <span class="status-note">(SINCE 1979. 3.)</span>
+                  <span class="status-note">(1979. 3.)</span>
                 </p>
                 <div class="status-figure">
                   <span class="status-blob" aria-hidden="true"></span>
