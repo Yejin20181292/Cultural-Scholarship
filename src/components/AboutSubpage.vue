@@ -222,7 +222,6 @@
             <div class="people-header">
               <span class="people-subtitle">FOUNDATION STATUS</span>
               <h2 class="people-title title-serif">재단 현황</h2>
-              <p class="people-desc">재단이 걸어온 길을 숫자로 간추렸습니다.</p>
             </div>
 
             <ul ref="statusCardsEl" class="status-cards">
