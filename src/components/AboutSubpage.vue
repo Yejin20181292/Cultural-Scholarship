@@ -465,6 +465,9 @@
                   </li>
                 </ul>
               </div>
+
+              <!-- 금액의 기준 시점 -->
+              <p class="donor-asof">2026년 10월 현재</p>
             </div>
           </div>
         </div>
@@ -3027,6 +3030,15 @@ watch(activeTab, (newTab) => {
 .donor-modal-body {
   overflow-y: auto;
   padding-right: 4px;
+}
+
+/* 금액이 언제 기준인지 알리는 맨 아랫줄 */
+.donor-asof {
+  margin: 20px 0 0;
+  text-align: right;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text-muted);
 }
 
 .donor-modal-close {
