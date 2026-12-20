@@ -848,7 +848,7 @@ const eras: Era[] = [
   },
   {
     id: 'early',
-    label: '2019~1979',
+    label: '2019~설립',
     from: 0,
     to: 2019,
     photos: [
