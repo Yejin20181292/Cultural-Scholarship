@@ -247,7 +247,6 @@
               <li class="status-card">
                 <p class="status-label">
                   총 지급액
-                  <span class="status-note">(2026년 10월)</span>
                 </p>
                 <div class="status-figure">
                   <span class="status-blob" aria-hidden="true"></span>
