@@ -1538,6 +1538,11 @@ watch(activeTab, (newTab) => {
 /* 연혁 화면은 기간탭·연표를 화면 끝까지 펼친다.
    템플릿에서 .container 바깥에 두었으므로 그냥 100%면 화면 폭이 된다. */
 .history-page {
+  /* 화면 위에 붙는 것들의 기준값. 기간 탭과 사진이 서로 겹치지 않도록 한곳에 모아 둔다.
+     --era-tabs-top: 스크롤 뒤 줄어든 고정 헤더(70px) + 그 아래 테두리(1px)
+     --era-tabs-height: 기간 탭 한 줄의 높이 */
+  --era-tabs-top: 71px;
+  --era-tabs-height: 68px;
   width: 100%;
   margin-bottom: 40px;
   text-align: left;
@@ -1552,10 +1557,9 @@ watch(activeTab, (newTab) => {
 
 /* ----- 기간 탭 ----- */
 .era-tabs {
-  /* 연표를 읽으며 내려가는 동안 화면 위에 붙어 따라온다.
-     71px은 스크롤 뒤 줄어든 고정 헤더(70px)에 그 아래 테두리 1px을 더한 값이다. */
+  /* 연표를 읽으며 내려가는 동안 화면 위에 붙어 따라온다 */
   position: sticky;
-  top: 71px;
+  top: var(--era-tabs-top);
   z-index: 20;
   display: grid;
   /* 탭 수가 몇 개든 가로를 똑같이 나눠 갖는다.
@@ -1621,10 +1625,11 @@ watch(activeTab, (newTab) => {
   padding: 70px max(24px, calc(50% - var(--max-width) / 2 + 24px)) 80px;
 }
 
-/* 연표를 내리는 동안 사진이 따라 내려오며 왼쪽을 채운다. */
+/* 연표를 내리는 동안 사진이 따라 내려오며 왼쪽을 채운다.
+   위에 붙어 있는 기간 탭 아래로 24px 띄워, 사진 윗부분이 탭에 가리지 않게 한다. */
 .era-photo-col {
   position: sticky;
-  top: 110px;
+  top: calc(var(--era-tabs-top) + var(--era-tabs-height) + 24px);
 }
 
 .era-slide-frame {
