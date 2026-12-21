@@ -119,10 +119,7 @@
       </nav>
 
       <div class="header-actions">
-        <!-- Scholarship Application Button -->
-        <a href="#" class="btn btn-outline apply-btn" @click.prevent="handleNavClick('resources-sub', 'notice')">장학금 신청</a>
-        
-        <!-- Login / Register Button or User Profile (Right side of 장학금 신청) -->
+        <!-- Login / Register Button or User Profile -->
         <template v-if="isAuthEnabled && !user">
           <button class="btn btn-primary auth-btn" @click="openAuthModal('login')">
             <svg class="auth-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -330,10 +327,6 @@
                 </a>
               </li>
             </ul>
-          </li>
-
-          <li>
-            <a href="#" class="btn btn-outline mobile-apply-btn" @click.prevent="handleNavClick('resources-sub', 'notice')">장학금 신청</a>
           </li>
         </ul>
 
@@ -742,12 +735,6 @@ onUnmounted(() => {
   gap: 12px;
 }
 
-.apply-btn {
-  padding: 10px 18px;
-  font-size: 0.85rem;
-  border-radius: 6px;
-}
-
 .auth-btn {
   padding: 10px 18px;
   font-size: 0.85rem;
@@ -1071,11 +1058,6 @@ onUnmounted(() => {
   color: var(--primary-color);
 }
 
-.mobile-apply-btn {
-  margin-top: 10px;
-  text-align: center;
-}
-
 @media (max-width: 768px) {
   .nav-desktop {
     display: none;
@@ -1090,10 +1072,6 @@ onUnmounted(() => {
     display: flex;
   }
   
-  .apply-btn {
-    display: none;
-  }
-
   .auth-btn,
   .user-profile-dropdown {
     display: none;
