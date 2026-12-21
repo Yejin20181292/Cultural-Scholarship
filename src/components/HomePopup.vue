@@ -23,7 +23,6 @@
           <div class="popup-head">
             <span class="popup-eyebrow">SCHOLARSHIP TO DATE</span>
             <h2 id="home-popup-title" class="popup-title title-serif">장학금 지급 현황</h2>
-            <p class="popup-desc">신라문화장학재단이 지금까지 지원해 온 기록입니다.</p>
           </div>
 
           <div class="popup-figures">
@@ -285,13 +284,8 @@ onUnmounted(() => {
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.popup-desc {
-  font-size: 0.9rem;
-  font-weight: 300;
-  color: var(--text-secondary);
+  /* 머리글의 마지막 줄이라 아래 여백은 두지 않는다. 숫자 칸이 제 여백을 갖고 있다. */
+  margin-bottom: 0;
 }
 
 .popup-figures {
