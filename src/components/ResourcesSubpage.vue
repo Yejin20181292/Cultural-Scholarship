@@ -912,6 +912,16 @@ onUnmounted(() => {
   gap: 30px;
 }
 
+/* 제목 한 줄이 324px 안팎인데 1200px 테두리 안에서는 314px 밖에 나오지 않아
+   끝 글자가 다음 줄로 흘러내렸다. 좌우에 여유가 있는 화면에서는 소식 목록만
+   테두리 밖으로 조금 내보내 카드를 넓힌다. 1300px 보다 좁으면 넘칠 수 있어 두지 않는다. */
+@media (min-width: 1300px) {
+  .news-grid {
+    margin-left: -36px;
+    margin-right: -36px;
+  }
+}
+
 .news-card {
   padding: 0;
   overflow: hidden;
@@ -962,7 +972,8 @@ onUnmounted(() => {
 }
 
 .news-info {
-  padding: 24px;
+  /* 좌우는 제목이 한 줄에 들어오도록 조금 줄였다 */
+  padding: 24px 18px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -979,6 +990,8 @@ onUnmounted(() => {
   font-weight: 500;
   line-height: 1.4;
   margin-bottom: 12px;
+  /* 제목이 길어 줄이 바뀌더라도 낱말 가운데서 잘리지 않게 한다 */
+  word-break: keep-all;
 }
 
 .news-summary {
