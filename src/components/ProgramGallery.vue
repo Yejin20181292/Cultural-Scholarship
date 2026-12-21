@@ -18,7 +18,8 @@
       </button>
 
       <div class="grant-stage">
-        <Transition name="grant-fade">
+        <!-- 넘긴 방향에 따라 들어오고 나가는 쪽이 바뀐다 -->
+        <Transition :name="`grant-slide-${slideDir}`">
           <div class="grant-photos" :key="page">
             <figure v-for="photo in visiblePhotos" :key="photo.src" class="grant-photo">
               <span class="grant-photo-frame">
@@ -80,7 +81,11 @@ const visiblePhotos = computed(() =>
   props.photos.slice(page.value * props.perPage, (page.value + 1) * props.perPage)
 );
 
+// 사진 묶음이 옆으로 미끄러지는 방향. 'next'는 왼쪽으로, 'prev'는 오른쪽으로 밀려난다.
+const slideDir = ref<'next' | 'prev'>('next');
+
 const stepPage = (delta: number) => {
+  slideDir.value = delta >= 0 ? 'next' : 'prev';
   page.value = (page.value + delta + pageCount.value) % pageCount.value;
 };
 
@@ -112,6 +117,8 @@ const goPage = (delta: number) => {
 };
 
 const selectPage = (n: number) => {
+  // 점을 눌렀을 때도 고른 묶음이 어느 쪽에 있는지에 맞춰 미끄러진다.
+  slideDir.value = n >= page.value ? 'next' : 'prev';
   page.value = n;
   startAuto();
 };
@@ -180,6 +187,8 @@ onUnmounted(() => {
    위아래로 쌓이면 묶음 높이가 잠깐 두 배가 되어 아래 내용이 출렁인다. */
 .grant-stage {
   display: grid;
+  /* 옆으로 미끄러지는 묶음이 좌우로 비어져 나오지 않게 잘라 낸다 */
+  overflow: hidden;
 }
 
 .grant-stage > .grant-photos {
@@ -284,14 +293,42 @@ onUnmounted(() => {
   opacity: 1;
 }
 
-.grant-fade-enter-active,
-.grant-fade-leave-active {
-  transition: opacity 0.3s ease;
+/* 옆으로 미끄러지며 바뀐다.
+   들어오는 묶음과 나가는 묶음이 같은 칸에 겹쳐 있으므로,
+   한쪽은 바깥에서 들어오고 다른 쪽은 반대편 바깥으로 빠져나간다. */
+.grant-slide-next-enter-active,
+.grant-slide-next-leave-active,
+.grant-slide-prev-enter-active,
+.grant-slide-prev-leave-active {
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.grant-fade-enter-from,
-.grant-fade-leave-to {
-  opacity: 0;
+/* 다음 묶음: 오른쪽에서 들어오고, 보던 묶음은 왼쪽으로 빠진다 */
+.grant-slide-next-enter-from {
+  transform: translateX(100%);
+}
+
+.grant-slide-next-leave-to {
+  transform: translateX(-100%);
+}
+
+/* 이전 묶음: 반대 방향 */
+.grant-slide-prev-enter-from {
+  transform: translateX(-100%);
+}
+
+.grant-slide-prev-leave-to {
+  transform: translateX(100%);
+}
+
+/* 움직임을 줄이도록 설정한 사용자에게는 미끄러지지 않고 바로 바뀐다 */
+@media (prefers-reduced-motion: reduce) {
+  .grant-slide-next-enter-active,
+  .grant-slide-next-leave-active,
+  .grant-slide-prev-enter-active,
+  .grant-slide-prev-leave-active {
+    transition: none;
+  }
 }
 
 /* 좁은 화면에서는 사진을 한 줄에 하나씩 쌓는다 */
