@@ -10,75 +10,68 @@
         </p>
       </div>
 
-      <div class="vision-grid">
-        <!-- Vision Item 1 -->
-        <div
-          class="glass-card vision-card reveal"
-          ref="card1Ref"
-          role="button"
-          tabindex="0"
-          aria-label="설립취지 페이지로 이동"
-          @click="goTab('founding')"
-          @keydown.enter.prevent="goTab('founding')"
-          @keydown.space.prevent="goTab('founding')"
+      <!-- 재단소식 카드 세 장씩. 10초마다 옆으로 미끄러지며 다음 묶음이 들어온다. -->
+      <div class="news-slider reveal" ref="sliderRef">
+        <button
+          v-if="pageCount > 1"
+          type="button"
+          class="news-nav prev"
+          aria-label="이전 소식 보기"
+          @click="goPage(-1)"
         >
-          <div class="card-icon-wrapper">
-            <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">설립취지 (Mission)</h3>
-          <p class="card-desc">
-            경제적 어려움으로 배움의 기회를 놓치는 재능 있는 학생들에게 장학금을 지급하여, 교육받을 권리를 보장하고 그 재능이 국가와 사회에 쓰이도록 돕고자 설립되었습니다.
-          </p>
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+
+        <div class="news-stage">
+          <!-- 넘긴 방향에 따라 들어오고 나가는 쪽이 바뀐다 -->
+          <Transition :name="`news-slide-${slideDir}`">
+            <div class="news-page" :key="page">
+              <article
+                v-for="item in visibleNews"
+                :key="item.id"
+                class="glass-card news-card"
+                role="button"
+                tabindex="0"
+                :aria-label="`${item.title} 자세히 보기`"
+                @click="goNews(item.id)"
+                @keydown.enter.prevent="goNews(item.id)"
+                @keydown.space.prevent="goNews(item.id)"
+              >
+                <div class="news-thumb">
+                  <img v-if="item.image" :src="item.image" :alt="item.title" />
+                  <span v-else class="news-thumb-fallback" :style="{ background: item.gradient }"></span>
+                </div>
+                <div class="news-body">
+                  <span class="news-date">{{ item.date }}</span>
+                  <h3 class="news-title">{{ item.title }}</h3>
+                  <p class="news-summary">{{ item.summary }}</p>
+                </div>
+              </article>
+            </div>
+          </Transition>
         </div>
 
-        <!-- Vision Item 2 -->
-        <div
-          class="glass-card vision-card reveal"
-          ref="card2Ref"
-          role="button"
-          tabindex="0"
-          aria-label="연혁 페이지로 이동"
-          @click="goTab('history')"
-          @keydown.enter.prevent="goTab('history')"
-          @keydown.space.prevent="goTab('history')"
+        <button
+          v-if="pageCount > 1"
+          type="button"
+          class="news-nav next"
+          aria-label="다음 소식 보기"
+          @click="goPage(1)"
         >
-          <div class="card-icon-wrapper">
-            <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <polyline points="12 6 12 12 16 14"/>
-            </svg>
-          </div>
-          <h3 class="card-title">연혁 (History)</h3>
-          <p class="card-desc">
-            1978년 3월 11일 설립 이후 오늘에 이르기까지, 재단이 걸어온 발자취와 주요 성과를 연도별로 기록하고 있습니다.
-          </p>
-        </div>
+          <span aria-hidden="true">&#8250;</span>
+        </button>
 
-        <!-- Vision Item 3 -->
-        <div
-          class="glass-card vision-card reveal"
-          ref="card3Ref"
-          role="button"
-          tabindex="0"
-          aria-label="자산현황 페이지로 이동"
-          @click="goTab('assets')"
-          @keydown.enter.prevent="goTab('assets')"
-          @keydown.space.prevent="goTab('assets')"
-        >
-          <div class="card-icon-wrapper">
-            <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"/>
-              <line x1="12" y1="20" x2="12" y2="4"/>
-              <line x1="6" y1="20" x2="6" y2="14"/>
-            </svg>
-          </div>
-          <h3 class="card-title">자산현황 (Assets)</h3>
-          <p class="card-desc">
-            총 자산 500억원을 예금·부동산·유가증권으로 나누어 운용하며, 장학사업이 흔들림 없이 이어지도록 기반을 지켜가고 있습니다.
-          </p>
+        <div v-if="pageCount > 1" class="news-dots">
+          <button
+            v-for="n in pageCount"
+            :key="n"
+            type="button"
+            class="news-dot"
+            :class="{ active: n - 1 === page }"
+            :aria-label="`${n}번째 소식 묶음 보기`"
+            :aria-current="n - 1 === page"
+            @click="selectPage(n - 1)"
+          ></button>
         </div>
       </div>
 
@@ -99,22 +92,74 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
+// 알림마당 > 재단소식 탭과 같은 목록을 읽는다.
+import { news } from '../data/news.ts';
 
 const emit = defineEmits(['read-more', 'navigate']);
 
-// 비전 카드를 누르면 재단소개의 해당 탭으로 이동한다.
-const goTab = (tab: string) => emit('navigate', 'about-sub', tab);
+// 카드를 누르면 그 소식의 상세 화면(#resources-sub/news/<번호>)으로 간다.
+const goNews = (id: number) => emit('navigate', 'resources-sub', `news/${id}`);
+
+// ----- 세 장씩 넘겨 보기 -----
+const PER_PAGE = 3;
+const page = ref(0);
+const pageCount = computed(() => Math.max(Math.ceil(news.length / PER_PAGE), 1));
+const visibleNews = computed(() => news.slice(page.value * PER_PAGE, (page.value + 1) * PER_PAGE));
+
+// 묶음이 미끄러지는 방향. 'next'는 왼쪽으로, 'prev'는 오른쪽으로 밀려난다.
+const slideDir = ref<'next' | 'prev'>('next');
+
+const stepPage = (delta: number) => {
+  slideDir.value = delta >= 0 ? 'next' : 'prev';
+  page.value = (page.value + delta + pageCount.value) % pageCount.value;
+};
+
+// ----- 자동 넘김 -----
+// 10초마다 다음 묶음으로 넘어간다. 넘길 묶음이 둘 이상일 때만 돈다.
+const AUTO_MS = 10000;
+let timer: ReturnType<typeof setInterval> | null = null;
+
+const stopAuto = () => {
+  if (timer) {
+    clearInterval(timer);
+    timer = null;
+  }
+};
+
+const startAuto = () => {
+  stopAuto();
+  if (pageCount.value < 2) return;
+  // 움직임을 줄여 달라고 설정해 둔 사람에게는 저절로 넘기지 않는다.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  timer = setInterval(() => stepPage(1), AUTO_MS);
+};
+
+// 직접 넘긴 직후에는 타이머를 새로 돌린다. 그러지 않으면 누르자마자 또 넘어간다.
+const goPage = (delta: number) => {
+  stepPage(delta);
+  startAuto();
+};
+
+const selectPage = (n: number) => {
+  slideDir.value = n >= page.value ? 'next' : 'prev';
+  page.value = n;
+  startAuto();
+};
+
+// 다른 창을 보는 동안에는 멈춰 둔다.
+const onVisibilityChange = () => {
+  if (document.hidden) stopAuto();
+  else startAuto();
+};
 
 const headerRef = ref<HTMLElement | null>(null);
-const card1Ref = ref<HTMLElement | null>(null);
-const card2Ref = ref<HTMLElement | null>(null);
-const card3Ref = ref<HTMLElement | null>(null);
+const sliderRef = ref<HTMLElement | null>(null);
 const summaryRef = ref<HTMLElement | null>(null);
 
 onMounted(() => {
-  const elements = [headerRef.value, card1Ref.value, card2Ref.value, card3Ref.value, summaryRef.value];
-  
+  const elements = [headerRef.value, sliderRef.value, summaryRef.value];
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -129,6 +174,14 @@ onMounted(() => {
   elements.forEach(el => {
     if (el) observer.observe(el);
   });
+
+  startAuto();
+  document.addEventListener('visibilitychange', onVisibilityChange);
+});
+
+onUnmounted(() => {
+  stopAuto();
+  document.removeEventListener('visibilitychange', onVisibilityChange);
 });
 </script>
 
@@ -137,69 +190,215 @@ onMounted(() => {
   background-color: var(--bg-color);
 }
 
-.vision-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+/* ===== 재단소식 슬라이드 ===== */
+/* 좌우 여백 안쪽에 화살표가 들어간다 */
+.news-slider {
+  position: relative;
+  padding: 0 52px;
   margin-bottom: 60px;
 }
 
-.vision-card {
+/* 제목 한 줄이 324px 안팎인데 화살표 자리를 빼면 309px 밖에 나오지 않아 끝 글자가 흘러내린다.
+   좌우에 여유가 있는 화면에서는 슬라이드만 테두리 밖으로 조금 내보내 카드를 넓힌다.
+   1300px 보다 좁으면 넘칠 수 있어 두지 않는다. (알림마당 소식 목록과 같은 처리다) */
+@media (min-width: 1300px) {
+  .news-slider {
+    margin-left: -56px;
+    margin-right: -56px;
+  }
+}
+
+/* 넘기는 동안 두 묶음이 같은 칸에 겹치게 한다.
+   위아래로 쌓이면 묶음 높이가 잠깐 두 배가 되어 아래 내용이 출렁인다. */
+.news-stage {
+  display: grid;
+  /* 옆으로 미끄러지는 묶음이 좌우로 비어져 나오지 않게 잘라 낸다 */
+  overflow: hidden;
+  /* 카드가 떠오를 자리와 테두리가 잘리지 않도록 아래위로 조금 띄운다 */
+  padding: 6px 0;
+}
+
+.news-stage > .news-page {
+  grid-area: 1 / 1;
+}
+
+.news-page {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  /* 마지막 묶음이 세 장을 못 채워도 카드 폭은 그대로 둔다 */
+  align-items: stretch;
+}
+
+.news-card {
+  padding: 0;
+  overflow: hidden;
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
   cursor: pointer;
 }
 
 /* .glass-card:hover 의 살짝 떠오르는 효과는 전역의 .reveal.active 가 덮어쓴다.
    (둘 다 우선순위가 같고 .reveal.active 가 뒤에 선언되어 있다)
    카드가 눌리는 요소가 되었으므로 scoped 규칙으로 되살린다. */
-.vision-card:hover {
+.news-card:hover {
   transform: translateY(-5px);
 }
 
 /* 키보드로 이동할 때만 테두리를 보여준다. */
-.vision-card:focus-visible {
+.news-card:focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: 3px;
 }
 
-.card-icon-wrapper {
-  width: 50px;
-  height: 50px;
-  border-radius: 4px;
-  background-color: rgba(197, 168, 128, 0.08);
+.news-thumb {
+  height: 180px;
+  overflow: hidden;
+  background: #e9eef3;
+}
+
+.news-thumb img,
+.news-thumb-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-body {
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.news-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.news-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  /* 제목이 길어 줄이 바뀌더라도 낱말 가운데서 잘리지 않게 한다 */
+  word-break: keep-all;
+}
+
+.news-summary {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-weight: 300;
+  word-break: keep-all;
+}
+
+/* 카드 바깥 여백에 놓이는 화살표 */
+.news-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 24px;
-  border: 1px solid var(--border-color);
-  color: var(--primary-color);
-  transition: all var(--transition-normal);
-}
-
-.vision-card:hover .card-icon-wrapper {
-  background-color: var(--primary-color);
-  color: var(--bg-color);
-  transform: rotate(5deg) scale(1.05);
-}
-
-.card-icon {
-  width: 26px;
-  height: 26px;
-}
-
-.card-title {
-  font-size: 1.3rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  margin-bottom: 16px;
-}
-
-.card-desc {
-  font-size: 0.95rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--text-secondary);
-  line-height: 1.7;
-  word-break: keep-all;
-  font-weight: 300;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.news-nav:hover {
+  opacity: 1;
+  color: var(--primary-color);
+}
+
+/* 글꼴 기준선 때문에 아래로 처지는 화살표를 올려 맞춘다 */
+.news-nav > span {
+  display: block;
+  transform: translateY(-0.15em);
+}
+
+.news-nav.prev {
+  left: 0;
+}
+
+.news-nav.next {
+  right: 0;
+}
+
+.news-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.news-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid var(--primary-color);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity var(--transition-fast), background var(--transition-fast);
+}
+
+.news-dot.active {
+  background: var(--primary-color);
+  opacity: 1;
+}
+
+/* 옆으로 미끄러지며 바뀐다.
+   들어오는 묶음과 나가는 묶음이 같은 칸에 겹쳐 있으므로,
+   한쪽은 바깥에서 들어오고 다른 쪽은 반대편 바깥으로 빠져나간다. */
+.news-slide-next-enter-active,
+.news-slide-next-leave-active,
+.news-slide-prev-enter-active,
+.news-slide-prev-leave-active {
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 다음 묶음: 오른쪽에서 들어오고, 보던 묶음은 왼쪽으로 빠진다 */
+.news-slide-next-enter-from {
+  transform: translateX(100%);
+}
+
+.news-slide-next-leave-to {
+  transform: translateX(-100%);
+}
+
+/* 이전 묶음: 반대 방향 */
+.news-slide-prev-enter-from {
+  transform: translateX(-100%);
+}
+
+.news-slide-prev-leave-to {
+  transform: translateX(100%);
+}
+
+/* 움직임을 줄이도록 설정한 사용자에게는 미끄러지지 않고 바로 바뀐다 */
+@media (prefers-reduced-motion: reduce) {
+  .news-slide-next-enter-active,
+  .news-slide-next-leave-active,
+  .news-slide-prev-enter-active,
+  .news-slide-prev-leave-active {
+    transition: none;
+  }
 }
 
 .about-summary {
@@ -252,17 +451,26 @@ onMounted(() => {
 }
 
 @media (max-width: 1024px) {
-  .vision-grid {
+  .news-page {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* 좁은 화면에서는 카드를 한 줄에 하나씩 쌓는다 */
 @media (max-width: 768px) {
-  .vision-grid {
+  .news-slider {
+    padding: 0 34px;
+  }
+
+  .news-page {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  
+
+  .news-nav {
+    top: 120px;
+  }
+
   .about-summary {
     padding: 30px;
   }
