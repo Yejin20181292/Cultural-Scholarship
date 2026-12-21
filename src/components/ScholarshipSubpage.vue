@@ -188,9 +188,10 @@ const researchPrograms: ProgramItem[] = [
   {
     title: '학술연구지원사업',
     lines: ['공익 가치 창출을 통한 사회 발전과 국가 경쟁력 강화에 기여할 수 있는 연구 활동을 지원하고 있습니다'],
-    // 연도별 표는 보여주지 않고, 지급액 누계 한 줄만 둔다.
-    // 숫자는 그대로 researchGrant.ts 의 표에서 계산한다.
-    summary: sumLine(researchGrantRows, null, 2)
+    // 연도별 표는 보여주지 않고, 지급액 누계만 둔다.
+    // 숫자는 그대로 researchGrant.ts 의 자료에서 계산한다.
+    // 기간(1980년 ~ 2002년)은 빼고 금액만 보여주려고 items만 가져다 쓴다.
+    summary: { items: sumLine(researchGrantRows, null, 2).items }
   }
 ];
 

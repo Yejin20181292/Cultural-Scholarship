@@ -283,6 +283,12 @@ const isMoney = (figures: ProgramFigures, col: number) => {
   padding-right: 0;
 }
 
+/* 앞에 기간 표시가 없으면 맨 앞 세로줄은 가를 것이 없어 지운다 */
+.sum-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
 .sum-label {
   color: var(--text-muted);
 }
