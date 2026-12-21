@@ -275,7 +275,7 @@
                 <p class="status-value">{{ statusShown.assets }}<span class="status-unit">억</span></p>
               </li>
 
-              <!-- 4. 출연재산 — 카드를 누르면 출연 기업 목록이 팝업으로 열린다 -->
+              <!-- 4. 출연재산 — 카드를 누르면 출연 현황이 팝업으로 열린다 -->
               <li class="status-card status-card-clickable">
                 <p class="status-label">
                   출연재산
@@ -292,12 +292,12 @@
                   </svg>
                 </div>
                 <p class="status-value">{{ statusShown.donation }}<span class="status-unit">억</span></p>
-                <span class="status-more" aria-hidden="true">출연 기업 보기 &rsaquo;</span>
+                <span class="status-more" aria-hidden="true">출연 현황 &rsaquo;</span>
                 <!-- 카드 전체를 덮는 버튼. 생김새는 그대로 두고 누를 수만 있게 한다. -->
                 <button
                   type="button"
                   class="status-card-hit"
-                  aria-label="출연재산 — 출연 기업 목록 열기"
+                  aria-label="출연재산 — 출연 현황 열기"
                   @click="openDonorModal"
                 ></button>
               </li>
