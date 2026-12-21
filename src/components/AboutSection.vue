@@ -94,8 +94,8 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 // 알림마당 > 재단소식 탭과 같은 목록을 읽는다.
 import { news } from '../data/news.ts';
-// 재단사업 > 장학사업 탭의 사진 슬라이드와 같은 목록을 읽는다.
-import { grantPhotos } from '../data/programPhotos.ts';
+// 사이트에 올라와 있는 행사 사진 전부. 재단사업 탭의 슬라이드와 같은 자료 파일에서 온다.
+import { eventPhotos } from '../data/programPhotos.ts';
 
 const emit = defineEmits(['read-more', 'navigate']);
 
@@ -124,9 +124,9 @@ const newsCards: HomeCard[] = news.map((item) => ({
   tab: `news/${item.id}`
 }));
 
-// 뒤쪽 — 장학사업 페이지의 사진들. 날짜와 요약 없이 사진과 설명만 들어간다.
-// 누르면 그 사진들이 있는 재단사업 > 장학사업 탭으로 간다.
-const photoCards: HomeCard[] = grantPhotos.map((photo, i) => ({
+// 뒤쪽 — 행사 사진들. 날짜와 요약 없이 사진과 설명만 들어간다.
+// 누르면 같은 사진들이 걸려 있는 재단사업 > 장학사업 탭으로 간다.
+const photoCards: HomeCard[] = eventPhotos.map((photo, i) => ({
   key: `photo-${i}`,
   image: photo.src,
   title: photo.caption,
