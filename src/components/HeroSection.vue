@@ -316,7 +316,8 @@ onUnmounted(() => {
 .hero-container {
   position: relative;
   z-index: 2;
-  margin-top: 40px;
+  /* 화면 한가운데보다 아주 조금만 내려 앉힌다. 값을 키우면 더 내려간다. */
+  margin-top: 16px;
 }
 
 .hero-content {
