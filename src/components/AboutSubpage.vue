@@ -277,7 +277,10 @@
 
               <!-- 4. 출연재산 — 카드를 누르면 출연 기업 목록이 팝업으로 열린다 -->
               <li class="status-card status-card-clickable">
-                <p class="status-label">출연재산</p>
+                <p class="status-label">
+                  출연재산
+                  <span class="status-note">({{ donorAsOf }} 현재)</span>
+                </p>
                 <div class="status-figure">
                   <span class="status-blob" aria-hidden="true"></span>
                   <svg class="status-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -466,8 +469,8 @@
                 </ul>
               </div>
 
-              <!-- 금액의 기준 시점 -->
-              <p class="donor-asof">2026년 10월 현재</p>
+              <!-- 금액의 기준 시점. 카드에 적히는 값과 같은 곳에서 온다. -->
+              <p class="donor-asof">{{ donorAsOf }} 현재</p>
             </div>
           </div>
         </div>
@@ -526,6 +529,9 @@ const closeImageModal = () => {
   previewImage.value = null;
   document.body.style.overflow = '';
 };
+
+// 출연재산 금액의 기준 시점. 카드와 팝업이 같은 값을 쓴다.
+const donorAsOf = '2026년 10월';
 
 // 재단 현황 > 출연재산 카드를 누르면 열리는 팝업에 들어가는 출연 내역.
 // 세 금액을 더하면 카드에 적힌 출연재산 총액(약 458억)이 된다.
