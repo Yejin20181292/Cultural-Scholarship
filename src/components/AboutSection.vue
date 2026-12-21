@@ -286,6 +286,9 @@ onUnmounted(() => {
    카드가 눌리는 요소가 되었으므로 scoped 규칙으로 되살린다. */
 .news-card:hover {
   transform: translateY(-5px);
+  /* 전역 .glass-card:hover 의 그림자(0 20px 40px, 검정 40%)는 번지는 폭이 넓어
+     잘린 자국이 눈에 띈다. 카드 슬라이드 안에서는 얇고 옅은 그림자를 쓴다. */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
 }
 
 /* 키보드로 이동할 때만 테두리를 보여준다. */
