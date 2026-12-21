@@ -28,11 +28,11 @@
           <div class="popup-figures">
             <div class="popup-figure">
               <span class="popup-figure-num title-serif">{{ foundationTotalAmount }}<span class="popup-unit">원</span></span>
-              <span class="popup-figure-label">누적 지급액</span>
+              <span class="popup-figure-label">장학금 지급 누적액</span>
             </div>
             <div class="popup-figure">
               <span class="popup-figure-num title-serif">{{ foundationTotalCount }}<span class="popup-unit">명</span></span>
-              <span class="popup-figure-label">누적 선발인원</span>
+              <span class="popup-figure-label">장학금 수혜 누적인원</span>
             </div>
           </div>
 
