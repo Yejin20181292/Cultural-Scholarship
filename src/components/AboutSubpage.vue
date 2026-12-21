@@ -425,7 +425,6 @@
             <div class="donor-modal-head">
               <span class="people-subtitle">FOUNDING DONORS</span>
               <h3 id="donor-modal-title" class="donor-modal-title title-serif">출연재산</h3>
-              <p class="people-desc">재단에 재산을 출연해 주신 분과 기업입니다.</p>
             </div>
 
             <div class="donor-modal-body">
