@@ -89,7 +89,7 @@ onUnmounted(() => {
       <template v-if="currentView === 'home'">
         <HomePopup @navigate="navigateTo" />
         <HeroSection @navigate="navigateTo" />
-        <AboutSection @read-more="navigateTo('about-sub')" @navigate="navigateTo" />
+        <AboutSection @navigate="navigateTo" />
       </template>
       <template v-else-if="currentView === 'about-sub'">
         <AboutSubpage @back="navigateTo('home')" />

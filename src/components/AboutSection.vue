@@ -74,18 +74,6 @@
         </div>
       </div>
 
-      <div class="about-summary glass-card reveal" ref="summaryRef">
-        <div class="summary-content">
-          <h3 class="summary-title title-serif">“꿈을 꾸는 학생들의 모든 순간에 함께하겠습니다”</h3>
-          <p class="summary-text">
-            신라문화장학재단은 설립 이래 다방면에서 성장 가능성이 무궁무진한 학생들을 지속해서 든든히 지탱해왔습니다.<br />
-            우리는 단순한 재정적 원조를 넘어 사회에 활력을 불어넣는 지속 가능한 동반자가 되겠습니다.
-          </p>
-          <div class="summary-actions">
-            <button class="btn btn-outline" @click="$emit('read-more')">재단소개 자세히 보기 <span class="arrow">→</span></button>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 </template>
@@ -97,7 +85,7 @@ import { news } from '../data/news.ts';
 // 사이트에 올라와 있는 행사 사진 전부. 재단사업 탭의 슬라이드와 같은 자료 파일에서 온다.
 import { eventPhotos } from '../data/programPhotos.ts';
 
-const emit = defineEmits(['read-more', 'navigate']);
+const emit = defineEmits(['navigate']);
 
 // 소식 카드와 사진 카드를 한 줄로 이어 붙인다.
 // view/tab 은 카드를 눌렀을 때 갈 곳이다.
@@ -192,10 +180,9 @@ const onVisibilityChange = () => {
 
 const headerRef = ref<HTMLElement | null>(null);
 const sliderRef = ref<HTMLElement | null>(null);
-const summaryRef = ref<HTMLElement | null>(null);
 
 onMounted(() => {
-  const elements = [headerRef.value, sliderRef.value, summaryRef.value];
+  const elements = [headerRef.value, sliderRef.value];
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -232,7 +219,8 @@ onUnmounted(() => {
 .news-slider {
   position: relative;
   padding: 0 52px;
-  margin-bottom: 60px;
+  /* 아래에 더 오는 것이 없어, 구역 자체의 아래 여백(100px)에 맡긴다 */
+  margin-bottom: 0;
 }
 
 /* 제목 한 줄이 324px 안팎인데 화살표 자리를 빼면 309px 밖에 나오지 않아 끝 글자가 흘러내린다.
@@ -458,55 +446,6 @@ onUnmounted(() => {
   }
 }
 
-.about-summary {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 60px;
-  border: 1px dashed var(--border-color-hover);
-  background: radial-gradient(circle at center, rgba(197, 168, 128, 0.04) 0%, transparent 100%), var(--bg-card);
-}
-
-.summary-content {
-  max-width: 800px;
-  text-align: center;
-}
-
-.summary-title {
-  color: var(--secondary-color);
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.summary-text {
-  color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.8;
-  word-break: keep-all;
-  font-weight: 300;
-}
-
-.summary-actions {
-  margin-top: 30px;
-  text-align: center;
-}
-
-.summary-actions .btn {
-  font-size: 0.9rem;
-  padding: 10px 24px;
-}
-
-.summary-actions .btn .arrow {
-  margin-left: 6px;
-  transition: transform var(--transition-fast);
-  display: inline-block;
-}
-
-.summary-actions .btn:hover .arrow {
-  transform: translateX(4px);
-}
-
 @media (max-width: 1024px) {
   .news-page {
     grid-template-columns: repeat(2, 1fr);
@@ -526,14 +465,6 @@ onUnmounted(() => {
 
   .news-nav {
     top: 120px;
-  }
-
-  .about-summary {
-    padding: 30px;
-  }
-  
-  .summary-title {
-    font-size: 1.25rem;
   }
 }
 </style>
