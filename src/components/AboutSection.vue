@@ -251,12 +251,13 @@ onUnmounted(() => {
   display: grid;
   /* 옆으로 미끄러지는 묶음이 바깥으로 비어져 나오지 않게 잘라 낸다.
      다만 자르는 선을 카드에 딱 붙이면 마우스를 올렸을 때 생기는 그림자까지 잘린다.
-     그림자가 번지는 만큼(좌우 24px, 아래 48px) 안쪽 여백을 두어 자르는 선을 밀어내고,
-     같은 크기의 음수 바깥 여백으로 되돌려 카드 폭과 아래 간격은 그대로 둔다.
+     그림자가 번지는 폭(옆 9px, 위 1px, 아래 17px)보다 넉넉하게 안쪽 여백을 두어
+     자르는 선을 밀어내고, 같은 크기의 음수 바깥 여백으로 되돌려 카드 폭과
+     위아래 간격은 그대로 둔다.
      (안쪽 여백만큼 묶음이 덜 밀려나므로 미끄러지는 거리도 그만큼 늘려 두었다) */
   overflow: hidden;
-  padding: 6px 24px 48px;
-  margin: 0 -24px -42px;
+  padding: 20px 40px 60px;
+  margin: -14px -40px -54px;
 }
 
 .news-stage > .news-page {
@@ -427,24 +428,24 @@ onUnmounted(() => {
   transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* 100%만 밀면 .news-stage 의 안쪽 여백(24px) 안에 묶음 가장자리가 남아 보인다.
-   그 여백까지 넘어가도록 24px 을 더 민다. */
+/* 100%만 밀면 .news-stage 의 안쪽 여백(40px) 안에 묶음 가장자리가 남아 보인다.
+   그 여백까지 넘어가도록 40px 을 더 민다. */
 /* 다음 묶음: 오른쪽에서 들어오고, 보던 묶음은 왼쪽으로 빠진다 */
 .news-slide-next-enter-from {
-  transform: translateX(calc(100% + 24px));
+  transform: translateX(calc(100% + 40px));
 }
 
 .news-slide-next-leave-to {
-  transform: translateX(calc(-100% - 24px));
+  transform: translateX(calc(-100% - 40px));
 }
 
 /* 이전 묶음: 반대 방향 */
 .news-slide-prev-enter-from {
-  transform: translateX(calc(-100% - 24px));
+  transform: translateX(calc(-100% - 40px));
 }
 
 .news-slide-prev-leave-to {
-  transform: translateX(calc(100% + 24px));
+  transform: translateX(calc(100% + 40px));
 }
 
 /* 움직임을 줄이도록 설정한 사용자에게는 미끄러지지 않고 바로 바뀐다 */
