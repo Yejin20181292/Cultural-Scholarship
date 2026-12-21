@@ -440,8 +440,15 @@
 
                   <!-- 세부 내역이 있는 카드만 누를 수 있다 -->
                   <template v-if="share.details">
+                    <!-- 글자 대신 돋보기. 펼친 뒤에는 가운데 표시가 빼기(−)로 바뀌어 접는 단추가 된다. -->
                     <span class="share-more" aria-hidden="true">
-                      {{ openShare === share.name ? '접기' : '관계사 보기' }} &rsaquo;
+                      <svg class="share-more-icon" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="10.5" cy="10.5" r="6.5" />
+                        <line x1="15.5" y1="15.5" x2="20.5" y2="20.5" />
+                        <line x1="7.5" y1="10.5" x2="13.5" y2="10.5" />
+                        <line v-if="openShare !== share.name" x1="10.5" y1="7.5" x2="10.5" y2="13.5" />
+                      </svg>
                     </span>
                     <button
                       type="button"
@@ -2908,7 +2915,7 @@ watch(activeTab, (newTab) => {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  /* 아래 여백은 '관계사 보기' 줄 자리까지 포함한다. 팝업 제목 위 공간과 비슷한 높이로 둔다.
+  /* 아래 여백은 돋보기 아이콘 자리까지 포함한다. 팝업 제목 위 공간과 비슷한 높이로 둔다.
      석 장 모두 같아야 금액 높이가 맞는다. */
   padding: 30px 18px 64px;
   border: 1px solid var(--border-color);
@@ -2964,9 +2971,20 @@ watch(activeTab, (newTab) => {
   left: 0;
   right: 0;
   bottom: 22px;
-  font-size: 0.82rem;
-  font-weight: 500;
+  display: flex;
+  justify-content: center;
   color: var(--secondary-color);
+  transition: color var(--transition-fast);
+}
+
+.share-more-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* 펼쳐져 있는 동안에는 돋보기를 눈에 띄는 색으로 둔다 */
+.share-card.is-open .share-more {
+  color: var(--primary-color);
 }
 
 .share-card.is-open {
