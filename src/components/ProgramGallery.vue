@@ -90,8 +90,8 @@ const stepPage = (delta: number) => {
 };
 
 // ----- 자동 넘김 -----
-// 5초마다 다음 묶음으로 넘어간다. 넘길 묶음이 둘 이상일 때만 돈다.
-const AUTO_MS = 5000;
+// 10초마다 다음 묶음으로 넘어간다. 넘길 묶음이 둘 이상일 때만 돈다.
+const AUTO_MS = 10000;
 let timer: ReturnType<typeof setInterval> | null = null;
 
 const stopAuto = () => {
