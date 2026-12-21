@@ -11,7 +11,7 @@
         v-if="pageCount > 1"
         type="button"
         class="grant-nav prev"
-        @click="stepPage(-1)"
+        @click="goPage(-1)"
         aria-label="이전 사진 보기"
       >
         <span aria-hidden="true">&#8249;</span>
@@ -34,7 +34,7 @@
         v-if="pageCount > 1"
         type="button"
         class="grant-nav next"
-        @click="stepPage(1)"
+        @click="goPage(1)"
         aria-label="다음 사진 보기"
       >
         <span aria-hidden="true">&#8250;</span>
@@ -49,7 +49,7 @@
           :class="{ active: n - 1 === page }"
           :aria-label="`${n}번째 사진 묶음 보기`"
           :aria-current="n - 1 === page"
-          @click="page = n - 1"
+          @click="selectPage(n - 1)"
         ></button>
       </div>
     </div>
@@ -57,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 
 export interface ProgramPhoto {
   src: string;
@@ -83,6 +83,63 @@ const visiblePhotos = computed(() =>
 const stepPage = (delta: number) => {
   page.value = (page.value + delta + pageCount.value) % pageCount.value;
 };
+
+// ----- 자동 넘김 -----
+// 5초마다 다음 묶음으로 넘어간다. 넘길 묶음이 둘 이상일 때만 돈다.
+const AUTO_MS = 5000;
+let timer: ReturnType<typeof setInterval> | null = null;
+
+const stopAuto = () => {
+  if (timer) {
+    clearInterval(timer);
+    timer = null;
+  }
+};
+
+const startAuto = () => {
+  stopAuto();
+  if (pageCount.value < 2) return;
+  // 움직임을 줄여 달라고 설정해 둔 사람에게는 저절로 넘기지 않는다.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  timer = setInterval(() => stepPage(1), AUTO_MS);
+};
+
+// 화살표나 점을 눌러 직접 넘긴 직후에는 타이머를 새로 돌린다.
+// 그러지 않으면 누르자마자 또 넘어가 버린다.
+const goPage = (delta: number) => {
+  stepPage(delta);
+  startAuto();
+};
+
+const selectPage = (n: number) => {
+  page.value = n;
+  startAuto();
+};
+
+// 다른 창을 보는 동안에는 멈춰 둔다.
+const onVisibilityChange = () => {
+  if (document.hidden) {
+    stopAuto();
+  } else {
+    startAuto();
+  }
+};
+
+// 쓰는 쪽에서 사진 목록을 갈아 끼우면 처음 묶음부터 다시 센다.
+watch(pageCount, () => {
+  if (page.value >= pageCount.value) page.value = 0;
+  startAuto();
+});
+
+onMounted(() => {
+  startAuto();
+  document.addEventListener('visibilitychange', onVisibilityChange);
+});
+
+onUnmounted(() => {
+  stopAuto();
+  document.removeEventListener('visibilitychange', onVisibilityChange);
+});
 </script>
 
 <style scoped>
