@@ -2,11 +2,10 @@
   <section id="about" class="about-section">
     <div class="container">
       <div class="section-header reveal" ref="headerRef">
-        <span class="section-subtitle">FOUNDATION VISION</span>
-        <h2 class="section-title">함께 미래를 꽃피우는 재단</h2>
+        <span class="section-subtitle">FOUNDATION NEWS</span>
+        <h2 class="section-title">재단 소식 및 활동</h2>
         <p class="section-description">
-          신라문화장학재단은 학생들의 미래와 비전을 위해 배움의 길을 열어주고,
-          어려움 없이 도전할 수 있도록 응원하며 마음껏 성장할 수 있는 디딤돌이 되고자 합니다.
+          장학증서 수여식부터 지역 장학금 전달식까지, 재단이 학생들과 함께한 순간들을 전해 드립니다.
         </p>
       </div>
 
