@@ -440,14 +440,12 @@
 
                   <!-- 세부 내역이 있는 카드만 누를 수 있다 -->
                   <template v-if="share.details">
-                    <!-- 글자 대신 돋보기. 펼친 뒤에는 가운데 표시가 빼기(−)로 바뀌어 접는 단추가 된다. -->
+                    <!-- 글자 대신 돋보기. 펼쳐 둔 동안에는 동그라미 바탕이 진해진다. -->
                     <span class="share-more" aria-hidden="true">
                       <svg class="share-more-icon" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="10.5" cy="10.5" r="6.5" />
                         <line x1="15.5" y1="15.5" x2="20.5" y2="20.5" />
-                        <line x1="7.5" y1="10.5" x2="13.5" y2="10.5" />
-                        <line v-if="openShare !== share.name" x1="10.5" y1="7.5" x2="10.5" y2="13.5" />
                       </svg>
                     </span>
                     <button
@@ -2966,25 +2964,37 @@ watch(activeTab, (newTab) => {
   outline-offset: 3px;
 }
 
+/* 돋보기를 연한 동그라미 바탕 위에 올려, 글자가 없어도 누를 자리임을 알린다 */
 .share-more {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 22px;
-  display: flex;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  color: var(--secondary-color);
-  transition: color var(--transition-fast);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(6, 91, 137, 0.08);
+  color: var(--primary-color);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .share-more-icon {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
 }
 
-/* 펼쳐져 있는 동안에는 돋보기를 눈에 띄는 색으로 둔다 */
+/* 펼쳐 둔 동안에는 바탕을 진하게 채워 지금 열려 있는 카드임을 알린다 */
 .share-card.is-open .share-more {
-  color: var(--primary-color);
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+/* 투명 버튼이 돋보기보다 앞에 있어 형제 선택자로는 닿지 않는다. 카드째로 집는다. */
+.share-card:not(.is-open):has(.share-hit:hover) .share-more {
+  background: rgba(6, 91, 137, 0.16);
 }
 
 .share-card.is-open {
