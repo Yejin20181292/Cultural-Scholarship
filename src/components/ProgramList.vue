@@ -18,8 +18,9 @@
         </span>
       </p>
 
+      <!-- 표가 없는 사업에는 버튼도 펼침 영역도 두지 않는다 -->
       <button
-        v-if="!alwaysOpen"
+        v-if="program.figures && !alwaysOpen"
         type="button"
         class="btn btn-outline grant-program-btn"
         :aria-expanded="open === i"
@@ -30,12 +31,11 @@
       </button>
 
       <div
-        v-if="alwaysOpen || open === i"
+        v-if="program.figures && (alwaysOpen || open === i)"
         :id="`${idBase}-figures-${i}`"
         class="grant-figures"
         :class="{ 'is-static': alwaysOpen }"
       >
-        <!-- 표가 있으면 표를, 없으면 준비 중 안내를 보여준다 -->
         <template v-if="program.figures">
           <h4 v-if="program.figures.title" class="fig-title">{{ program.figures.title }}</h4>
 
@@ -113,8 +113,6 @@
             </div>
           </div>
         </template>
-
-        <p v-else>{{ figuresNote }}</p>
       </div>
     </li>
   </ul>
@@ -147,7 +145,7 @@ export interface ProgramItem {
     span?: string;
     items: { label: string; value: string; money?: boolean }[];
   };
-  // 없으면 버튼을 눌렀을 때 figuresNote 안내만 나온다.
+  // 없으면 버튼도 표도 나오지 않고 설명만 남는다.
   figures?: ProgramFigures;
 }
 
@@ -157,13 +155,11 @@ withDefaults(
   defineProps<{
     programs: ProgramItem[];
     buttonLabel?: string;
-    figuresNote?: string;
     // true면 버튼 없이 표를 처음부터 펼쳐 둔다
     alwaysOpen?: boolean;
   }>(),
   {
     buttonLabel: '선발 인원 및 지급 현황',
-    figuresNote: '준비 중입니다.',
     alwaysOpen: false
   }
 );

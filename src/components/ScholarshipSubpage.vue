@@ -36,7 +36,6 @@
           <ProgramList
             :programs="grantPrograms"
             button-label="선발 인원 및 지급 현황"
-            figures-note="누계 인원 및 금액은 준비 중입니다."
           />
         </div>
 
@@ -46,12 +45,8 @@
             <p>더 나은 미래를 위하여 <strong>신라문화장학재단</strong>이 함께 합니다.</p>
           </ProgramGallery>
 
-          <!-- 사업 종류별 안내 -->
-          <ProgramList
-            :programs="researchPrograms"
-            always-open
-            figures-note="누계 금액은 준비 중입니다."
-          />
+          <!-- 사업 종류별 안내. 표 없이 설명과 누계 한 줄만 보여준다. -->
+          <ProgramList :programs="researchPrograms" />
         </div>
 
       </div>
@@ -88,13 +83,8 @@ import {
   ruralStudentMoneyColumns,
   ruralStudentRows
 } from '../data/ruralStudents.ts';
-import {
-  RESEARCH_GRANT_PAGE_SIZE,
-  researchGrantColumns,
-  researchGrantGroups,
-  researchGrantMoneyColumns,
-  researchGrantRows
-} from '../data/researchGrant.ts';
+// 표는 화면에 두지 않지만, 지급액 누계 한 줄은 이 자료에서 계산한다.
+import { researchGrantRows } from '../data/researchGrant.ts';
 import news47thCeremony from '../assets/news_47th_ceremony.jpg';
 import news46thCeremony from '../assets/news_46th_ceremony.jpg';
 import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
@@ -198,16 +188,9 @@ const researchPrograms: ProgramItem[] = [
   {
     title: '학술연구지원사업',
     lines: ['공익 가치 창출을 통한 사회 발전과 국가 경쟁력 강화에 기여할 수 있는 연구 활동을 지원하고 있습니다'],
-    summary: sumLine(researchGrantRows, null, 2),
-    // 버튼 없이 바로 펼쳐 보여준다(ProgramList의 always-open).
-    figures: {
-      title: '학술연구지원금',
-      groups: researchGrantGroups,
-      columns: researchGrantColumns,
-      moneyColumns: researchGrantMoneyColumns,
-      pageSize: RESEARCH_GRANT_PAGE_SIZE,
-      rows: researchGrantRows
-    }
+    // 연도별 표는 보여주지 않고, 지급액 누계 한 줄만 둔다.
+    // 숫자는 그대로 researchGrant.ts 의 표에서 계산한다.
+    summary: sumLine(researchGrantRows, null, 2)
   }
 ];
 
