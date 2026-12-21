@@ -7,8 +7,6 @@ import AboutSubpage from './components/AboutSubpage.vue';
 import ScholarshipSubpage from './components/ScholarshipSubpage.vue';
 import CommunitySubpage from './components/CommunitySubpage.vue';
 import ResourcesSubpage from './components/ResourcesSubpage.vue';
-import ScholarshipPrograms from './components/ScholarshipPrograms.vue';
-import NoticeSection from './components/NoticeSection.vue';
 import Footer from './components/Footer.vue';
 import AuthModal from './components/AuthModal.vue';
 import MyPageModal from './components/MyPageModal.vue';
@@ -92,8 +90,6 @@ onUnmounted(() => {
         <HomePopup @navigate="navigateTo" />
         <HeroSection @navigate="navigateTo" />
         <AboutSection @read-more="navigateTo('about-sub')" @navigate="navigateTo" />
-        <ScholarshipPrograms @navigate="navigateTo" />
-        <NoticeSection @navigate="navigateTo" />
       </template>
       <template v-else-if="currentView === 'about-sub'">
         <AboutSubpage @back="navigateTo('home')" />
