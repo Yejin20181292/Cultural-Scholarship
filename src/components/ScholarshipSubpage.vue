@@ -85,12 +85,8 @@ import {
 } from '../data/ruralStudents.ts';
 // 표는 화면에 두지 않지만, 지급액 누계 한 줄은 이 자료에서 계산한다.
 import { researchGrantRows } from '../data/researchGrant.ts';
-import news47thCeremony from '../assets/news_47th_ceremony.jpg';
-import news46thCeremony from '../assets/news_46th_ceremony.jpg';
-import newsRuralScholarship2026 from '../assets/news_rural_scholarship_2026.jpg';
-import newsRuralPhoto1 from '../assets/news_rural_photo1.jpg';
-import news47thPhoto1 from '../assets/news_47th_photo1.jpg';
-import news46thPhoto4 from '../assets/news_46th_photo4.jpg';
+// 사진 목록은 메인화면 카드와 함께 쓰므로 자료 파일에 따로 두었다.
+import { grantPhotos } from '../data/programPhotos.ts';
 
 defineEmits(['back']);
 
@@ -101,17 +97,10 @@ const tabs = [
 
 // ----- 재단사업 탭의 사진 -----
 // 한 번에 세 장씩 보여주고 화살표로 다음 묶음을 넘긴다. 넘기는 동작은 ProgramGallery가 맡는다.
-const grantPhotos: ProgramPhoto[] = [
-  { src: news47thCeremony, caption: '제47기 장학증서 수여식 (2025. 8. 30)' },
-  { src: news46thCeremony, caption: '제46기 장학증서 수여식 (2024. 8. 31)' },
-  { src: newsRuralScholarship2026, caption: '2026년 농촌지역 청소년 장학금 전달식 (2026. 6. 18)' },
-  { src: newsRuralPhoto1, caption: '2025년 농촌지역 청소년 장학금 전달식 (2025. 9. 8)' },
-  { src: news47thPhoto1, caption: '제47기 신라장학생 오리엔테이션 (2025. 8. 30)' },
-  { src: news46thPhoto4, caption: '제46기 신라장학생 오리엔테이션 (2024. 8. 31)' }
-];
-
+// 사진 목록 자체는 ../data/programPhotos.ts 에 있다.
+//
 // 학술연구지원사업 사진은 아직 따로 없어 장학사업과 같은 것을 쓴다.
-// 사진을 받으면 이 목록만 바꾸면 된다.
+// 사진을 받으면 그 자료 파일에 목록을 하나 더 만들어 여기서 가져다 쓴다.
 const researchPhotos: ProgramPhoto[] = grantPhotos;
 
 // ----- 설명 아래에 붙는 누계 한 줄 -----

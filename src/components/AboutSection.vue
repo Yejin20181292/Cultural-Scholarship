@@ -26,24 +26,24 @@
           <Transition :name="`news-slide-${slideDir}`">
             <div class="news-page" :key="page">
               <article
-                v-for="item in visibleNews"
-                :key="item.id"
+                v-for="item in visibleCards"
+                :key="item.key"
                 class="glass-card news-card"
                 role="button"
                 tabindex="0"
                 :aria-label="`${item.title} 자세히 보기`"
-                @click="goNews(item.id)"
-                @keydown.enter.prevent="goNews(item.id)"
-                @keydown.space.prevent="goNews(item.id)"
+                @click="goCard(item)"
+                @keydown.enter.prevent="goCard(item)"
+                @keydown.space.prevent="goCard(item)"
               >
                 <div class="news-thumb">
                   <img v-if="item.image" :src="item.image" :alt="item.title" />
                   <span v-else class="news-thumb-fallback" :style="{ background: item.gradient }"></span>
                 </div>
                 <div class="news-body">
-                  <span class="news-date">{{ item.date }}</span>
+                  <span v-if="item.date" class="news-date">{{ item.date }}</span>
                   <h3 class="news-title">{{ item.title }}</h3>
-                  <p class="news-summary">{{ item.summary }}</p>
+                  <p v-if="item.summary" class="news-summary">{{ item.summary }}</p>
                 </div>
               </article>
             </div>
@@ -94,17 +94,55 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 // 알림마당 > 재단소식 탭과 같은 목록을 읽는다.
 import { news } from '../data/news.ts';
+// 재단사업 > 장학사업 탭의 사진 슬라이드와 같은 목록을 읽는다.
+import { grantPhotos } from '../data/programPhotos.ts';
 
 const emit = defineEmits(['read-more', 'navigate']);
 
-// 카드를 누르면 그 소식의 상세 화면(#resources-sub/news/<번호>)으로 간다.
-const goNews = (id: number) => emit('navigate', 'resources-sub', `news/${id}`);
+// 소식 카드와 사진 카드를 한 줄로 이어 붙인다.
+// view/tab 은 카드를 눌렀을 때 갈 곳이다.
+interface HomeCard {
+  key: string;
+  image?: string;
+  gradient?: string;
+  date?: string;
+  title: string;
+  summary?: string;
+  view: string;
+  tab: string;
+}
+
+// 앞쪽 — 재단소식. 누르면 그 소식의 상세 화면으로 간다.
+const newsCards: HomeCard[] = news.map((item) => ({
+  key: `news-${item.id}`,
+  image: item.image,
+  gradient: item.gradient,
+  date: item.date,
+  title: item.title,
+  summary: item.summary,
+  view: 'resources-sub',
+  tab: `news/${item.id}`
+}));
+
+// 뒤쪽 — 장학사업 페이지의 사진들. 날짜와 요약 없이 사진과 설명만 들어간다.
+// 누르면 그 사진들이 있는 재단사업 > 장학사업 탭으로 간다.
+const photoCards: HomeCard[] = grantPhotos.map((photo, i) => ({
+  key: `photo-${i}`,
+  image: photo.src,
+  title: photo.caption,
+  view: 'scholarship-sub',
+  tab: 'performance'
+}));
+
+const cards: HomeCard[] = [...newsCards, ...photoCards];
+
+const goCard = (card: HomeCard) => emit('navigate', card.view, card.tab);
 
 // ----- 세 장씩 넘겨 보기 -----
 const PER_PAGE = 3;
 const page = ref(0);
-const pageCount = computed(() => Math.max(Math.ceil(news.length / PER_PAGE), 1));
-const visibleNews = computed(() => news.slice(page.value * PER_PAGE, (page.value + 1) * PER_PAGE));
+const pageCount = computed(() => Math.max(Math.ceil(cards.length / PER_PAGE), 1));
+const visibleCards = computed(() => cards.slice(page.value * PER_PAGE, (page.value + 1) * PER_PAGE));
 
 // 묶음이 미끄러지는 방향. 'next'는 왼쪽으로, 'prev'는 오른쪽으로 밀려난다.
 const slideDir = ref<'next' | 'prev'>('next');
@@ -271,6 +309,10 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  /* 사진 카드에는 날짜와 요약이 없어 묶음마다 카드 높이가 달라지고,
+     슬라이드가 끝나는 순간 아래 내용이 그만큼 튄다. 글 칸의 최소 높이를
+     소식 카드에 맞춰 두어 어느 묶음에서나 높이가 같게 한다. */
+  min-height: 185px;
 }
 
 .news-date {
@@ -295,6 +337,12 @@ onUnmounted(() => {
   line-height: 1.6;
   font-weight: 300;
   word-break: keep-all;
+  /* 요약이 긴 소식이 들어와도 카드 높이가 혼자 늘어나지 않도록 세 줄에서 끊는다 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 
 /* 카드 바깥 여백에 놓이는 화살표 */
