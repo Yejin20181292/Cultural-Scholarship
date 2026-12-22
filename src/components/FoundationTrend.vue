@@ -8,6 +8,14 @@
       </p>
     </figcaption>
 
+    <!-- 어느 눈금이 어느 자료의 것인지 알려 주는 표시.
+         글자 폭을 재지 않아도 가운데에 모이도록 그림 바깥에 HTML 로 둔다.
+         왼쪽 눈금은 억원, 오른쪽 눈금은 명 — 단위가 둘을 갈라 준다. -->
+    <p class="trend-legend">
+      <span class="legend-item"><i class="legend-key"></i>지급액 · 억원</span>
+      <span class="legend-item"><i class="legend-key legend-key-b"></i>선발 인원 · 명</span>
+    </p>
+
     <div
       class="trend-plot"
       ref="plotEl"
@@ -19,13 +27,6 @@
       @keydown="onKey"
     >
       <svg class="trend-svg" :width="g.W" :height="g.H" :viewBox="`0 0 ${g.W} ${g.H}`" aria-hidden="true">
-        <!-- 눈금이 둘이라 어느 쪽이 어느 자료인지 축 머리에 색으로 밝혀 둔다.
-             왼쪽 눈금은 막대(지급액), 오른쪽 눈금은 선(선발 인원)을 읽는 자다. -->
-        <rect class="swatch" :x="g.PAD.l" :y="g.top - 30" width="9" height="9" rx="2" />
-        <text class="axis-title" :x="g.PAD.l + 15" :y="g.top - 22">지급액 · 억원</text>
-        <rect class="swatch swatch-b" :x="g.W - g.PAD.r - 9" :y="g.top - 30" width="9" height="9" rx="2" />
-        <text class="axis-title axis-title-end" :x="g.W - g.PAD.r - 15" :y="g.top - 22">선발 인원 · 명</text>
-
         <!-- 눈금선은 한 벌만 긋는다. 두 눈금을 같은 칸 수로 맞춰 두어 줄이 겹친다. -->
         <template v-for="(t, n) in amountTicks" :key="`g${t}`">
           <line class="grid" :x1="g.PAD.l" :x2="g.W - g.PAD.r" :y1="yA(t)" :y2="yA(t)" />
@@ -192,8 +193,8 @@ const g = computed(() => {
   const W = Math.max(boxW.value, 280);
   const narrow = W < 560;
   const H = narrow ? 320 : W < 900 ? 380 : 420;
-  // 위쪽은 축 머리글이 앉을 자리, 좌우는 눈금 숫자가 들어갈 자리다.
-  const PAD = { t: 46, r: narrow ? 30 : 42, b: 26, l: narrow ? 30 : 42 };
+  // 위쪽은 최댓값 숫자가 들어갈 자리, 좌우는 눈금 숫자가 들어갈 자리다.
+  const PAD = { t: 22, r: narrow ? 30 : 42, b: 26, l: narrow ? 30 : 42 };
   const top = PAD.t;
   const plotH = H - PAD.t - PAD.b;
   const base = top + plotH;
@@ -400,24 +401,34 @@ onUnmounted(() => ro?.disconnect());
   font-weight: 600;
 }
 
-/* 축 머리글 옆의 작은 네모가 그 눈금이 어느 자료의 것인지 알려 준다 */
-.swatch {
-  fill: var(--series-amount);
+/* 그림 위에 가운데로 모아 둔 구분 표시 */
+.trend-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
-.swatch-b {
-  fill: var(--series-count);
+.legend-item {
+  display: inline-flex;
+  align-items: center;
 }
 
-.axis-title {
-  font-size: 12px;
-  font-weight: 600;
-  fill: var(--text-secondary);
-  letter-spacing: 0.01em;
+/* 작은 네모가 그 눈금이 어느 자료의 것인지 알려 준다 */
+.legend-key {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 7px;
+  background: var(--series-amount);
 }
 
-.axis-title-end {
-  text-anchor: end;
+.legend-key-b {
+  background: var(--series-count);
 }
 
 .bar {
@@ -475,8 +486,7 @@ onUnmounted(() => ro?.disconnect());
 /* 짚은 해의 값을 보여 주는 말풍선 */
 .trend-tip {
   position: absolute;
-  /* 축 머리글 줄을 가리지 않도록 그 아래에서 시작한다 */
-  top: 34px;
+  top: 4px;
   display: flex;
   flex-direction: column;
   gap: 5px;
