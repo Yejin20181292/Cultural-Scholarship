@@ -17,51 +17,6 @@
 
         <div class="footer-links-group">
           <div class="footer-links-col">
-            <h4 class="col-title title-serif">재단소개</h4>
-            <ul>
-              <li><a href="#" @click.prevent="handleNavClick('about-sub', 'greetings')">이사장 인사말</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('about-sub', 'founding')">설립취지</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('about-sub', 'history')">연혁</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('about-sub', 'assets')">재단 현황</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('about-sub', 'people')">함께하는 사람들</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('about-sub', 'contact')">오시는 길</a></li>
-            </ul>
-          </div>
-          
-          <div class="footer-links-col">
-            <h4 class="col-title title-serif">재단사업</h4>
-            <ul>
-              <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'performance')">장학사업</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('scholarship-sub', 'awards')">학술연구지원사업</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-links-col" v-if="isCommunityEnabled">
-            <h4 class="col-title title-serif">커뮤니티</h4>
-            <ul>
-              <li><a href="#" @click.prevent="handleNavClick('community-sub', 'board')">게시판</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('community-sub', 'alumni')">동문찾기</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-links-col">
-            <h4 class="col-title title-serif">알림마당</h4>
-            <ul>
-              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'notice')">공지사항</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'news')">재단소식</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'rules')">신라장학생 준수사항</a></li>
-              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'activity')">신라장학생 활동</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-links-col">
-            <h4 class="col-title title-serif">자료실</h4>
-            <ul>
-              <li><a href="#" @click.prevent="handleNavClick('resources-sub', 'archive')">공시정보</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-links-col">
             <h4 class="col-title title-serif">관련 사이트</h4>
             <!-- 네이티브 select 를 쓰지 않는다.
                  select 는 change 이벤트에만 기댈 수 있는데 그 경로가 브라우저마다 불안정하고,
@@ -119,7 +74,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
 import type { ViewType } from '../App.vue';
-import { isCommunityEnabled } from '../composables/useFeatureFlags';
 import { useLogoSwap } from '../composables/useLogoSwap';
 
 const emit = defineEmits<{
