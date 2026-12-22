@@ -45,8 +45,8 @@
         />
 
         <!-- 선이 막대 위를 지나므로 바탕색 테를 한 겹 깔아 또렷하게 띄운다 -->
-        <polyline class="line-halo" :points="linePoints" />
-        <polyline class="line" :points="linePoints" />
+        <path class="line-halo" :d="linePath" />
+        <path class="line" :d="linePath" />
         <circle
           v-if="active !== null"
           class="dot"
@@ -223,8 +223,48 @@ const barPath = (x: number, y: number, w: number, h: number) => {
   return `M${x},${y + h} L${x},${y + r} Q${x},${y} ${x + r},${y} L${x + w - r},${y} Q${x + w},${y} ${x + w},${y + r} L${x + w},${y + h} Z`;
 };
 
-const linePoints = computed(() =>
-  points.map((p, i) => `${g.value.centreX(i).toFixed(1)},${yB(p.count).toFixed(1)}`).join(' ')
+// 인원 선을 부드러운 곡선으로 잇는다.
+// 그냥 둥글리면 두 해 사이에서 선이 실제 값보다 위아래로 부풀어, 있지도 않은
+// 최고치를 그려 낸다. 그래서 '단조(monotone) 3차 곡선' 을 쓴다.
+// 기울기를 Fritsch–Carlson 방식으로 눌러 두 점 사이가 두 값의 범위를 벗어나지 않게 한다.
+const curvePath = (xs: number[], ys: number[]) => {
+  const n = xs.length;
+  if (n < 2) return '';
+
+  // 이웃한 두 점을 잇는 기울기
+  const d: number[] = [];
+  for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+
+  // 각 점에서의 접선. 방향이 바뀌는 꼭짓점에서는 0 으로 두어 봉우리를 넘지 않게 한다.
+  const m: number[] = [d[0]];
+  for (let i = 1; i < n - 1; i++) m.push(d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2);
+  m.push(d[n - 2]);
+
+  // 접선이 너무 가파르면 구간 밖으로 솟는다. 그만큼 깎아 낸다.
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+    const a = m[i] / d[i];
+    const b = m[i + 1] / d[i];
+    const s = a * a + b * b;
+    if (s > 9) {
+      const t = 3 / Math.sqrt(s);
+      m[i] = t * a * d[i];
+      m[i + 1] = t * b * d[i];
+    }
+  }
+
+  let out = `M${xs[0].toFixed(1)},${ys[0].toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) {
+    const h = (xs[i + 1] - xs[i]) / 3;
+    out += ` C${(xs[i] + h).toFixed(1)},${(ys[i] + m[i] * h).toFixed(1)}`
+      + ` ${(xs[i + 1] - h).toFixed(1)},${(ys[i + 1] - m[i + 1] * h).toFixed(1)}`
+      + ` ${xs[i + 1].toFixed(1)},${ys[i + 1].toFixed(1)}`;
+  }
+  return out;
+};
+
+const linePath = computed(() =>
+  curvePath(points.map((_, i) => g.value.centreX(i)), points.map((p) => yB(p.count)))
 );
 
 // 연도는 다 적으면 겹친다. 자리가 좁으면 더 띄엄띄엄 적되 맨 끝 해는 꼭 넣는다.
