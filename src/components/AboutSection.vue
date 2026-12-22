@@ -214,6 +214,14 @@ onUnmounted(() => {
   background-color: var(--bg-color);
 }
 
+/* 전역 .section-description 의 600px 안에서는 마지막 낱말이 혼자 다음 줄로 떨어진다.
+   한 문장이 한 줄에 들어가도록 폭 제한을 풀고, 낱말 가운데서는 끊기지 않게 한다.
+   좁은 화면에서는 어차피 자리가 모자라 자연스럽게 접힌다. */
+.section-description {
+  max-width: none;
+  word-break: keep-all;
+}
+
 /* ===== 재단소식 슬라이드 ===== */
 /* 좌우 여백 안쪽에 화살표가 들어간다 */
 .news-slider {
