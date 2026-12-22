@@ -40,7 +40,7 @@
           v-for="(p, i) in points"
           :key="`b${p.year}`"
           class="bar"
-          :class="{ 'is-dim': active !== null && active !== i }"
+          :class="{ 'is-on': active === i }"
           :d="barPath(g.barX(i), yA(toEok(p.amount)), g.barW, g.base - yA(toEok(p.amount)))"
         />
 
@@ -320,9 +320,11 @@ onUnmounted(() => ro?.disconnect());
 </script>
 
 <style scoped>
-/* 그래프에만 쓰는 색. 두 색은 색각 이상이 있어도 구분되는 짝으로 골랐다. */
+/* 그래프에만 쓰는 색. 색각 이상이 있어도 두 색이 구분되고, 바탕과의 명도 차이도
+   3:1 을 넘기는 짝으로 골랐다(스킬의 검증 도구로 재 보았다).
+   막대는 브랜드색보다 연한 파랑이다. 여기서 더 연하게 하면 바탕에 묻힌다. */
 .trend {
-  --series-amount: #065b89;
+  --series-amount: #3a9bd0;
   --series-count: #e76624;
   --grid-line: rgba(6, 91, 137, 0.1);
   --base-line: rgba(6, 91, 137, 0.28);
@@ -419,12 +421,13 @@ onUnmounted(() => ro?.disconnect());
 
 .bar {
   fill: var(--series-amount);
-  transition: opacity var(--transition-fast);
+  transition: fill var(--transition-fast);
 }
 
-/* 짚은 해를 도드라지게 한다. 너무 많이 흐리면 그래프 전체가 바래 보여 살짝만 낮춘다. */
-.bar.is-dim {
-  opacity: 0.55;
+/* 막대가 연한 색이라, 나머지를 흐리면 아예 보이지 않는다.
+   대신 짚은 해 하나만 진한 브랜드색으로 바꿔 도드라지게 한다. */
+.bar.is-on {
+  fill: var(--primary-color);
 }
 
 .line {
