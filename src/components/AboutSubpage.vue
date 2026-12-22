@@ -2731,10 +2731,27 @@ watch(activeTab, (newTab) => {
 }
 
 /* ----- 재단 현황 탭 — 숫자 카드 ----- */
+/* 48년치 그래프가 들어가서 1000px 로는 해마다의 막대가 너무 촘촘하다.
+   테두리(1200px) 안쪽을 끝까지 쓰고, 화면에 여유가 더 있으면 밖으로도 조금 나간다. */
 .status-wrapper {
-  max-width: 1000px;
+  max-width: 1152px;
   margin: 0 auto;
   padding: 45px 50px;
+}
+
+@media (min-width: 1500px) {
+  .status-wrapper {
+    max-width: none;
+    margin-left: -60px;
+    margin-right: -60px;
+  }
+}
+
+@media (min-width: 1700px) {
+  .status-wrapper {
+    margin-left: -120px;
+    margin-right: -120px;
+  }
 }
 
 .status-cards {
