@@ -19,76 +19,65 @@
       @keydown="onKey"
     >
       <svg class="trend-svg" :width="g.W" :height="g.H" :viewBox="`0 0 ${g.W} ${g.H}`" aria-hidden="true">
-        <!-- 위 칸 : 해마다 지급한 금액 -->
-        <g class="panel">
-          <rect class="swatch" :x="g.PAD.l" :y="g.topA - 20" width="9" height="9" rx="2" />
-          <text class="panel-title" :x="g.PAD.l + 15" :y="g.topA - 12">지급액 · 억원</text>
+        <!-- 눈금이 둘이라 어느 쪽이 어느 자료인지 축 머리에 색으로 밝혀 둔다.
+             왼쪽 눈금은 막대(지급액), 오른쪽 눈금은 선(선발 인원)을 읽는 자다. -->
+        <rect class="swatch" :x="g.PAD.l" :y="g.top - 30" width="9" height="9" rx="2" />
+        <text class="axis-title" :x="g.PAD.l + 15" :y="g.top - 22">지급액 · 억원</text>
+        <rect class="swatch swatch-b" :x="g.W - g.PAD.r - 9" :y="g.top - 30" width="9" height="9" rx="2" />
+        <text class="axis-title axis-title-end" :x="g.W - g.PAD.r - 15" :y="g.top - 22">선발 인원 · 명</text>
 
-          <template v-for="t in amountTicks" :key="`ag${t}`">
-            <line class="grid" :x1="g.PAD.l" :x2="g.W - g.PAD.r" :y1="yA(t)" :y2="yA(t)" />
-            <text class="tick" :x="g.PAD.l - 9" :y="yA(t) + 4">{{ t }}</text>
-          </template>
+        <!-- 눈금선은 한 벌만 긋는다. 두 눈금을 같은 칸 수로 맞춰 두어 줄이 겹친다. -->
+        <template v-for="(t, n) in amountTicks" :key="`g${t}`">
+          <line class="grid" :x1="g.PAD.l" :x2="g.W - g.PAD.r" :y1="yA(t)" :y2="yA(t)" />
+          <text class="tick" :x="g.PAD.l - 9" :y="yA(t) + 4">{{ t }}</text>
+          <!-- 바닥은 두 눈금이 함께 쓰는 0 이다. 왼쪽에 한 번만 적는다. -->
+          <text v-if="n > 0" class="tick tick-end" :x="g.W - g.PAD.r + 9" :y="yA(t) + 4">
+            {{ countTicks[n] }}
+          </text>
+        </template>
 
-          <path
-            v-for="(p, i) in points"
-            :key="`b${p.year}`"
-            class="bar"
-            :class="{ 'is-dim': active !== null && active !== i }"
-            :d="barPath(g.barX(i), yA(toEok(p.amount)), g.barW, g.baseA - yA(toEok(p.amount)))"
-          />
+        <path
+          v-for="(p, i) in points"
+          :key="`b${p.year}`"
+          class="bar"
+          :class="{ 'is-dim': active !== null && active !== i }"
+          :d="barPath(g.barX(i), yA(toEok(p.amount)), g.barW, g.base - yA(toEok(p.amount)))"
+        />
 
-          <!-- 가장 많이 지급한 해만 숫자를 적는다. 모든 막대에 적으면 읽히지 않는다.
-               해를 짚는 동안에는 말풍선이 그 자리를 대신하므로 비켜 준다. -->
-          <text
-            v-if="active === null"
-            class="peak"
-            :x="g.labelX(peakAmount.i)"
-            :y="yA(toEok(peakAmount.p.amount)) - 8"
-          >{{ toEok(peakAmount.p.amount).toFixed(1) }}억</text>
+        <!-- 선이 막대 위를 지나므로 바탕색 테를 한 겹 깔아 또렷하게 띄운다 -->
+        <polyline class="line-halo" :points="linePoints" />
+        <polyline class="line" :points="linePoints" />
+        <circle
+          v-if="active !== null"
+          class="dot"
+          :cx="g.centreX(active)"
+          :cy="yB(points[active].count)"
+          r="4.5"
+        />
 
-          <line class="base" :x1="g.PAD.l" :x2="g.W - g.PAD.r" :y1="g.baseA" :y2="g.baseA" />
-        </g>
+        <!-- 가장 큰 해에만 숫자를 적는다. 모든 자리에 적으면 읽히지 않는다.
+             해를 짚는 동안에는 말풍선이 그 자리를 대신하므로 비켜 준다. -->
+        <template v-if="active === null">
+          <text class="peak" :x="g.labelX(peakAmount.i)" :y="yA(toEok(peakAmount.p.amount)) - 9">
+            {{ toEok(peakAmount.p.amount).toFixed(1) }}억
+          </text>
+          <!-- 두 최댓값이 가까운 해라 좁은 화면에서는 글자끼리 붙는다. 그만큼 더 띄운다. -->
+          <text class="peak" :x="g.labelX(peakCount.i)" :y="yB(peakCount.p.count) - (g.narrow ? 19 : 11)">
+            {{ peakCount.p.count.toLocaleString('ko-KR') }}명
+          </text>
+        </template>
 
-        <!-- 아래 칸 : 해마다 선발한 인원 -->
-        <g class="panel">
-          <rect class="swatch swatch-b" :x="g.PAD.l" :y="g.topB - 20" width="9" height="9" rx="2" />
-          <text class="panel-title" :x="g.PAD.l + 15" :y="g.topB - 12">선발 인원 · 명</text>
+        <line class="base" :x1="g.PAD.l" :x2="g.W - g.PAD.r" :y1="g.base" :y2="g.base" />
 
-          <template v-for="t in countTicks" :key="`cg${t}`">
-            <line class="grid" :x1="g.PAD.l" :x2="g.W - g.PAD.r" :y1="yB(t)" :y2="yB(t)" />
-            <text class="tick" :x="g.PAD.l - 9" :y="yB(t) + 4">{{ t }}</text>
-          </template>
-
-          <path class="area" :d="areaPath" />
-          <polyline class="line" :points="linePoints" />
-          <circle
-            v-if="active !== null"
-            class="dot"
-            :cx="g.centreX(active)"
-            :cy="yB(points[active].count)"
-            r="4.5"
-          />
-          <text
-            v-if="active === null"
-            class="peak"
-            :x="g.labelX(peakCount.i)"
-            :y="yB(peakCount.p.count) - 10"
-          >{{ peakCount.p.count.toLocaleString('ko-KR') }}명</text>
-
-          <line class="base" :x1="g.PAD.l" :x2="g.W - g.PAD.r" :y1="g.baseB" :y2="g.baseB" />
-        </g>
-
-        <!-- 두 칸을 함께 가로지르는 세로선 -->
         <line
           v-if="active !== null"
           class="cross"
           :x1="g.centreX(active)"
           :x2="g.centreX(active)"
-          :y1="g.topA - 6"
-          :y2="g.baseB"
+          :y1="g.top - 6"
+          :y2="g.base"
         />
 
-        <!-- 아래 연도 — 두 칸이 함께 쓴다 -->
         <text
           v-for="i in labelIndexes"
           :key="`y${i}`"
@@ -104,9 +93,9 @@
           :key="`h${p.year}`"
           class="hit"
           :x="g.slotX(i)"
-          :y="g.topA - 6"
+          :y="g.top - 6"
           :width="g.slotW"
-          :height="g.baseB - g.topA + 6"
+          :height="g.base - g.top + 6"
           @mouseenter="active = i"
         />
       </svg>
@@ -175,15 +164,15 @@ const niceStep = (max: number, steps: number) => {
   return unit * 10;
 };
 
-// 금액 칸은 눈금 다섯 칸, 인원 칸은 키가 절반이라 두 칸만 둔다.
-const A_STEPS = 5;
-const B_STEPS = 2;
-const amountStep = niceStep(Math.max(...points.map((p) => toEok(p.amount)), 1), A_STEPS);
-const amountMax = amountStep * A_STEPS;
-const countStep = niceStep(Math.max(...points.map((p) => p.count), 1), B_STEPS);
-const countMax = countStep * B_STEPS;
-const amountTicks = Array.from({ length: A_STEPS + 1 }, (_, i) => +(amountStep * i).toFixed(2));
-const countTicks = Array.from({ length: B_STEPS + 1 }, (_, i) => +(countStep * i).toFixed(2));
+// 두 눈금을 같은 칸 수로 나눈다. 그래야 눈금선 한 벌로 양쪽을 다 읽을 수 있다.
+const STEPS = 5;
+const amountStep = niceStep(Math.max(...points.map((p) => toEok(p.amount)), 1), STEPS);
+const amountMax = amountStep * STEPS;
+const countStep = niceStep(Math.max(...points.map((p) => p.count), 1), STEPS);
+const countMax = countStep * STEPS;
+const tickList = (step: number) => Array.from({ length: STEPS + 1 }, (_, i) => +(step * i).toFixed(2));
+const amountTicks = tickList(amountStep);
+const countTicks = tickList(countStep);
 
 // 가장 큰 해를 찾는다. 그 해에만 숫자를 적는다.
 const pick = (key: 'amount' | 'count') => {
@@ -202,17 +191,12 @@ const boxW = ref(1100);
 const g = computed(() => {
   const W = Math.max(boxW.value, 280);
   const narrow = W < 560;
-  const H = narrow ? 330 : W < 900 ? 390 : 430;
-  const PAD = { t: 26, r: narrow ? 8 : 16, b: 26, l: narrow ? 32 : 44 };
-  // 아래 칸 제목이 들어갈 자리를 두 칸 사이에 비워 둔다.
-  const gap = 44;
-  const bodyH = H - PAD.t - PAD.b - gap;
-  const hA = Math.round(bodyH * 0.68);
-  const hB = bodyH - hA;
-  const topA = PAD.t;
-  const baseA = topA + hA;
-  const topB = baseA + gap;
-  const baseB = topB + hB;
+  const H = narrow ? 320 : W < 900 ? 380 : 420;
+  // 위쪽은 축 머리글이 앉을 자리, 좌우는 눈금 숫자가 들어갈 자리다.
+  const PAD = { t: 46, r: narrow ? 30 : 42, b: 26, l: narrow ? 30 : 42 };
+  const top = PAD.t;
+  const plotH = H - PAD.t - PAD.b;
+  const base = top + plotH;
 
   const plotW = W - PAD.l - PAD.r;
   const slotW = plotW / points.length;
@@ -226,11 +210,11 @@ const g = computed(() => {
   // 네 자리 연도는 11px 로 26px 안팎이다. 반쪽 너비만큼 양 끝에서 떼어 놓는다.
   const yearX = (i: number) => Math.min(Math.max(centreX(i), 14), W - 14);
 
-  return { W, H, PAD, narrow, topA, baseA, topB, baseB, hA, hB, plotW, slotW, barW, slotX, centreX, barX, labelX, yearX };
+  return { W, H, PAD, narrow, top, base, plotH, plotW, slotW, barW, slotX, centreX, barX, labelX, yearX };
 });
 
-const yA = (eok: number) => g.value.baseA - (eok / amountMax) * g.value.hA;
-const yB = (n: number) => g.value.baseB - (n / countMax) * g.value.hB;
+const yA = (eok: number) => g.value.base - (eok / amountMax) * g.value.plotH;
+const yB = (n: number) => g.value.base - (n / countMax) * g.value.plotH;
 
 // 막대는 위쪽 두 귀퉁이만 둥글고 바닥은 각지다. 아주 낮은 막대에서는 둥글기를 줄인다.
 const barPath = (x: number, y: number, w: number, h: number) => {
@@ -242,14 +226,6 @@ const barPath = (x: number, y: number, w: number, h: number) => {
 const linePoints = computed(() =>
   points.map((p, i) => `${g.value.centreX(i).toFixed(1)},${yB(p.count).toFixed(1)}`).join(' ')
 );
-
-const areaPath = computed(() => {
-  const { centreX, baseB } = g.value;
-  const head = points
-    .map((p, i) => `${i === 0 ? 'M' : 'L'}${centreX(i).toFixed(1)},${yB(p.count).toFixed(1)}`)
-    .join(' ');
-  return `${head} L${centreX(points.length - 1).toFixed(1)},${baseB} L${centreX(0).toFixed(1)},${baseB} Z`;
-});
 
 // 연도는 다 적으면 겹친다. 자리가 좁으면 더 띄엄띄엄 적되 맨 끝 해는 꼭 넣는다.
 const labelIndexes = computed(() => {
@@ -367,6 +343,10 @@ onUnmounted(() => ro?.disconnect());
   font-variant-numeric: tabular-nums;
 }
 
+.tick-end {
+  text-anchor: start;
+}
+
 .year {
   text-anchor: middle;
   transition: fill var(--transition-fast);
@@ -377,7 +357,7 @@ onUnmounted(() => ro?.disconnect());
   font-weight: 600;
 }
 
-/* 칸 제목 옆의 작은 네모가 그 칸의 색을 알려 준다 */
+/* 축 머리글 옆의 작은 네모가 그 눈금이 어느 자료의 것인지 알려 준다 */
 .swatch {
   fill: var(--series-amount);
 }
@@ -386,11 +366,15 @@ onUnmounted(() => ro?.disconnect());
   fill: var(--series-count);
 }
 
-.panel-title {
+.axis-title {
   font-size: 12px;
   font-weight: 600;
   fill: var(--text-secondary);
   letter-spacing: 0.01em;
+}
+
+.axis-title-end {
+  text-anchor: end;
 }
 
 .bar {
@@ -403,17 +387,21 @@ onUnmounted(() => ro?.disconnect());
   opacity: 0.55;
 }
 
-.area {
-  fill: var(--series-count);
-  opacity: 0.12;
-}
-
 .line {
   fill: none;
   stroke: var(--series-count);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
+}
+
+.line-halo {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.85;
 }
 
 .dot {
@@ -443,7 +431,8 @@ onUnmounted(() => ro?.disconnect());
 /* 짚은 해의 값을 보여 주는 말풍선 */
 .trend-tip {
   position: absolute;
-  top: 0;
+  /* 축 머리글 줄을 가리지 않도록 그 아래에서 시작한다 */
+  top: 34px;
   display: flex;
   flex-direction: column;
   gap: 5px;
