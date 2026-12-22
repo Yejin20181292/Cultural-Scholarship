@@ -27,6 +27,15 @@
       @keydown="onKey"
     >
       <svg class="trend-svg" :width="g.W" :height="g.H" :viewBox="`0 0 ${g.W} ${g.H}`" aria-hidden="true">
+        <!-- 바탕에 옅게 깔리는 학사모. 재단 현황 카드에 쓰는 아이콘과 같은 모양이다.
+             맨 앞에 그려야 눈금선과 막대가 그 위에 얹힌다. -->
+        <g class="watermark" :transform="g.wmTransform">
+          <path class="wm-fill" d="M32 13 61 25 32 37 3 25 32 13Z" />
+          <path d="M18 31v10c0 3.3 6.3 6 14 6s14-2.7 14-6V31" />
+          <path d="M55 27v13" />
+          <circle class="wm-fill" cx="55" cy="44" r="2.8" />
+        </g>
+
         <!-- 눈금선은 한 벌만 긋는다. 두 눈금을 같은 칸 수로 맞춰 두어 줄이 겹친다. -->
         <template v-for="(t, n) in amountTicks" :key="`g${t}`">
           <line class="grid" :x1="g.PAD.l" :x2="g.W - g.PAD.r" :y1="yA(t)" :y2="yA(t)" />
@@ -211,7 +220,12 @@ const g = computed(() => {
   // 네 자리 연도는 11px 로 26px 안팎이다. 반쪽 너비만큼 양 끝에서 떼어 놓는다.
   const yearX = (i: number) => Math.min(Math.max(centreX(i), 14), W - 14);
 
-  return { W, H, PAD, narrow, top, base, plotH, plotW, slotW, barW, slotX, centreX, barX, labelX, yearX };
+  // 바탕 학사모는 64 단위로 그려져 있다. 그림 한가운데에 놓고 높이의 6할쯤으로 키운다.
+  const wmScale = (plotH * 0.6) / 64;
+  const wmTransform = `translate(${(W / 2).toFixed(1)} ${(top + plotH / 2).toFixed(1)})`
+    + ` scale(${wmScale.toFixed(3)}) translate(-32 -32)`;
+
+  return { W, H, PAD, narrow, top, base, plotH, plotW, slotW, barW, slotX, centreX, barX, labelX, yearX, wmTransform };
 });
 
 const yA = (eok: number) => g.value.base - (eok / amountMax) * g.value.plotH;
@@ -367,6 +381,20 @@ onUnmounted(() => ro?.disconnect());
 
 .trend-svg {
   display: block;
+}
+
+/* 바탕 학사모 — 자료를 읽는 데 방해가 되지 않을 만큼만 비친다 */
+.watermark {
+  fill: none;
+  stroke: var(--primary-color);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.075;
+}
+
+.watermark .wm-fill {
+  fill: var(--primary-color);
 }
 
 /* 눈금선과 바닥선은 자료보다 뒤로 물러나 있어야 한다 */
