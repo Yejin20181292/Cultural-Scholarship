@@ -9,9 +9,8 @@
               <img :src="logoEn" alt="" aria-hidden="true" class="logo-img" :class="{ 'is-hidden': !showEnglishLogo }" />
             </span>
           </a>
-          <!-- 줄 바뀜은 메인화면 큰 사진 아래 문구와 같은 자리에서 일어나게 둔다 -->
           <p class="brand-credo">
-            재능있는 학생들이 경제적 어려움에 제약받지 않고<br />
+            재능있는 학생들이 경제적 어려움에 제약받지 않고
             자신의 꿈에 도전할 수 있도록 신라문화장학재단이 함께 합니다.
           </p>
         </div>
@@ -139,21 +138,15 @@ onUnmounted(() => {
   margin-bottom: 40px;
 }
 
-/* 로고와 소개 문구를 한 줄에 나란히 둔다 */
 .footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  /* 문구가 로고 아래가 아니라 옆에 오므로 가로를 더 쓴다 */
-  max-width: 900px;
+  max-width: 450px;
 }
 
 .logo {
   display: flex;
   align-items: center;
   transition: transform var(--transition-fast);
-  /* 옆에 문구가 오므로 아래 여백은 두지 않고, 글이 길어도 로고는 줄지 않게 한다 */
-  flex-shrink: 0;
+  margin-bottom: 20px;
   max-width: fit-content;
 }
 
@@ -360,14 +353,6 @@ onUnmounted(() => {
   .footer-top {
     flex-direction: column;
     gap: 40px;
-  }
-
-  /* 좁아지면 문구를 로고 아래로 내린다 */
-  .footer-brand {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    max-width: 450px;
   }
 
   .footer-bottom {
