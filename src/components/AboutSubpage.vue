@@ -302,10 +302,6 @@
                 ></button>
               </li>
             </ul>
-
-            <!-- 카드 아래 — 해마다 지급한 금액과 선발 인원.
-                 숫자는 재단사업 표들에서 바로 계산하므로 따로 적어 둘 것이 없다. -->
-            <FoundationTrend />
           </div>
         </div>
 
@@ -508,7 +504,6 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
-import FoundationTrend from './FoundationTrend.vue';
 // 재단사업 표들을 모두 더한 누계. 표를 고치면 재단 현황 카드도 따라 바뀐다.
 import { foundationTotalAmountValue, foundationTotalCountValue } from '../data/foundationTotals.ts';
 import historyPhoto1 from '../assets/history_photo1.jpg';
