@@ -2806,12 +2806,12 @@ watch(activeTab, (newTab) => {
   gap: 2px;
 }
 
-/* 가운데 작은 칸 — 아이콘이 글자 왼쪽에 선다 */
+/* 가운데 작은 칸 — 아이콘이 글자 왼쪽에 서고, 둘을 묶어 카드 한가운데에 놓는다 */
 .status-card-wide {
   flex-direction: row;
   align-items: center;
-  justify-content: flex-start;
-  gap: 16px;
+  justify-content: center;
+  gap: 20px;
   padding: 18px 24px;
   text-align: left;
 }
@@ -2872,10 +2872,12 @@ watch(activeTab, (newTab) => {
   justify-content: center;
 }
 
-/* 가운데 두 칸의 아이콘. 위아래 여백 없이 글자 옆에 선다. */
+/* 가운데 두 칸의 아이콘. 위아래 여백 없이 글자 옆에 선다.
+   자리의 크기를 눈에 보이는 덩어리(동그라미 + 아이콘)에 딱 맞춰 둔다.
+   헐렁하게 두면 동그라미가 왼쪽 위로 삐져나온 만큼 아이콘이 위로 올라가 보인다. */
 .status-card-wide .status-figure {
-  width: 124px;
-  height: 124px;
+  width: 112px;
+  height: 112px;
   margin: 0;
   flex-shrink: 0;
 }
