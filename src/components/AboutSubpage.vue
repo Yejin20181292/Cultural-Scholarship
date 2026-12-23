@@ -2997,8 +2997,9 @@ watch(activeTab, (newTab) => {
 /* ----- 출연재산 — 짙은 바탕의 큰 칸 ----- */
 .status-card-dark {
   --dark-card-bg: #0d2b45;
-  /* 아래쪽은 알약 모양 안내가 앉을 자리다. 가운데 정렬된 숫자가 거기까지 내려오지 않게 한다. */
-  padding-bottom: 72px;
+  /* 아래쪽은 알약 모양 안내가 앉을 자리다. 가운데 정렬된 숫자가 거기까지 내려오지 않게 한다.
+     알약을 16px 올린 만큼 이 자리도 함께 넓혀 둔다. */
+  padding-bottom: 88px;
   border-color: rgba(255, 255, 255, 0.1);
   background: linear-gradient(160deg, #123a5c 0%, var(--dark-card-bg) 60%);
   overflow: hidden;
@@ -3046,6 +3047,8 @@ watch(activeTab, (newTab) => {
 
 /* 안내 글은 테두리를 두른 알약 모양으로 */
 .status-card-dark .status-more {
+  /* 카드 아래 모서리에 너무 붙지 않게 한 칸 띄워 올린다 */
+  bottom: 32px;
   left: 50%;
   right: auto;
   transform: translateX(-50%);
