@@ -3009,10 +3009,11 @@ watch(activeTab, (newTab) => {
 .status-card-dark::after {
   content: '';
   position: absolute;
-  right: -40px;
-  bottom: -40px;
-  width: 150px;
-  height: 150px;
+  /* 모서리 밖으로 나가는 정도도 함께 키워야 번짐이 그대로 커 보인다 */
+  right: -53px;
+  bottom: -53px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(245, 196, 81, 0.22) 0%, rgba(245, 196, 81, 0) 70%);
   pointer-events: none;
