@@ -2911,24 +2911,23 @@ watch(activeTab, (newTab) => {
   color: var(--primary-color);
 }
 
-/* 수혜인원 칸의 학사모만 한 치수 키운다.
-   자리·동그라미·아이콘을 같은 비율(약 1.16배)로 함께 키워야
-   동그라미가 아이콘 왼쪽 위로 삐져나오는 정도가 다른 칸과 같아 보인다. */
+/* 수혜인원 칸의 학사모는 가운데 두 칸(총 지급액·자산현황)과 같은 치수로 둔다.
+   자리·동그라미 위치까지 그 두 칸과 똑같이 맞춰야 셋이 한 벌로 보인다. */
 .status-card-people .status-figure {
-  width: 120px;
-  height: 116px;
+  width: 112px;
+  height: 112px;
 }
 
 .status-card-people .status-icon {
-  width: 88px;
-  height: 88px;
+  width: 100px;
+  height: 100px;
 }
 
 .status-card-people .status-blob {
-  left: 7px;
-  top: 5px;
-  width: 67px;
-  height: 67px;
+  left: 4px;
+  top: 4px;
+  width: 76px;
+  height: 76px;
 }
 
 .status-value {
