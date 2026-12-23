@@ -2839,14 +2839,11 @@ watch(activeTab, (newTab) => {
   word-break: keep-all;
 }
 
-/* 큰 칸의 제목은 바탕을 깐 이름표로 보이게 한다 */
+/* 큰 칸의 제목. 바탕 없이 글자만 가운데로 세운다 */
 .status-card-tall .status-label {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(245, 169, 63, 0.18);
   color: var(--primary-color);
 }
 
@@ -3002,7 +2999,6 @@ watch(activeTab, (newTab) => {
 }
 
 .status-card-dark .status-label {
-  background: rgba(245, 196, 81, 0.16);
   color: #f7d58a;
 }
 
