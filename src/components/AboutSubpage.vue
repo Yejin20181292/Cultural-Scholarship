@@ -3010,12 +3010,18 @@ watch(activeTab, (newTab) => {
   content: '';
   position: absolute;
   /* 모서리 밖으로 나가는 정도도 함께 키워야 번짐이 그대로 커 보인다 */
-  right: -53px;
-  bottom: -53px;
-  width: 200px;
-  height: 200px;
+  right: -74px;
+  bottom: -74px;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(245, 196, 81, 0.22) 0%, rgba(245, 196, 81, 0) 70%);
+  /* 중간 단계를 하나 더 두어 더 멀리까지 서서히 풀리게 한다 */
+  background: radial-gradient(
+    circle,
+    rgba(245, 196, 81, 0.22) 0%,
+    rgba(245, 196, 81, 0.12) 40%,
+    rgba(245, 196, 81, 0) 78%
+  );
   pointer-events: none;
 }
 
