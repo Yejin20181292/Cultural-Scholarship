@@ -1588,13 +1588,14 @@ watch(activeTab, (newTab) => {
   border-bottom: 1px solid var(--border-color);
 }
 
-/* 탭을 누르면 이 선이 그 자리로 미끄러져 간다 */
+/* 탭을 누르면 이 선이 그 자리로 미끄러져 간다.
+   색은 재단 현황 카드의 노란색(아이콘 동그라미·수혜인원 칸 왼쪽 띠)과 같은 값이다. */
 .era-tab-indicator {
   position: absolute;
   left: 0;
   bottom: 0;
   height: 3px;
-  background: var(--primary-color);
+  background: #f5a93f;
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
