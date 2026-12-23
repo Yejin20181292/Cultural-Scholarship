@@ -2911,6 +2911,26 @@ watch(activeTab, (newTab) => {
   color: var(--primary-color);
 }
 
+/* 수혜인원 칸의 학사모만 한 치수 키운다.
+   자리·동그라미·아이콘을 같은 비율(약 1.16배)로 함께 키워야
+   동그라미가 아이콘 왼쪽 위로 삐져나오는 정도가 다른 칸과 같아 보인다. */
+.status-card-people .status-figure {
+  width: 120px;
+  height: 116px;
+}
+
+.status-card-people .status-icon {
+  width: 88px;
+  height: 88px;
+}
+
+.status-card-people .status-blob {
+  left: 7px;
+  top: 5px;
+  width: 67px;
+  height: 67px;
+}
+
 .status-value {
   margin: 0;
   font-family: 'SUIT Variable', var(--font-body);
@@ -3381,6 +3401,25 @@ watch(activeTab, (newTab) => {
     font-size: 2.3rem;
   }
 
+  /* 벤토가 풀리면 수혜인원 칸이 더 이상 큰 칸이 아니므로
+     학사모를 기본 치수로 되돌려 출연재산 칸과 같게 맞춘다 */
+  .status-card-people .status-figure {
+    width: 104px;
+    height: 100px;
+  }
+
+  .status-card-people .status-icon {
+    width: 76px;
+    height: 76px;
+  }
+
+  .status-card-people .status-blob {
+    left: 6px;
+    top: 4px;
+    width: 58px;
+    height: 58px;
+  }
+
   /* 넉 장이 모두 같은 크기가 되므로, 옆으로 눕혔던 두 장도 다시 세운다 */
   .status-card-wide {
     flex-direction: column;
@@ -3458,6 +3497,24 @@ watch(activeTab, (newTab) => {
   }
 
   .status-blob {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* 좁은 화면에서는 넉 장이 같은 크기 타일이 되므로 학사모도 다시 같은 치수로 */
+  .status-card-people .status-figure {
+    width: 92px;
+    height: 88px;
+  }
+
+  .status-card-people .status-icon {
+    width: 66px;
+    height: 66px;
+  }
+
+  .status-card-people .status-blob {
+    left: 6px;
+    top: 4px;
     width: 50px;
     height: 50px;
   }
