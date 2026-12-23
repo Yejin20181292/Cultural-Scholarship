@@ -2872,24 +2872,24 @@ watch(activeTab, (newTab) => {
   justify-content: center;
 }
 
-/* 작은 칸은 아이콘도 작게, 위아래 여백 없이 */
+/* 가운데 두 칸의 아이콘. 위아래 여백 없이 글자 옆에 선다. */
 .status-card-wide .status-figure {
-  width: 62px;
-  height: 62px;
+  width: 124px;
+  height: 124px;
   margin: 0;
   flex-shrink: 0;
 }
 
 .status-card-wide .status-icon {
-  width: 50px;
-  height: 50px;
+  width: 100px;
+  height: 100px;
 }
 
 .status-card-wide .status-blob {
-  left: 2px;
-  top: 2px;
-  width: 38px;
-  height: 38px;
+  left: 4px;
+  top: 4px;
+  width: 76px;
+  height: 76px;
 }
 
 .status-blob {
