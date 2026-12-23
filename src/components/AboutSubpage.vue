@@ -2926,7 +2926,7 @@ watch(activeTab, (newTab) => {
 }
 
 .status-card-wide .status-value {
-  font-size: 1.85rem;
+  font-size: 2.25rem;
 }
 
 .status-unit {
@@ -2940,7 +2940,7 @@ watch(activeTab, (newTab) => {
 }
 
 .status-card-wide .status-unit {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
 }
 
 /* 누를 수 있는 카드 — 카드 전체를 덮는 투명 버튼 */
