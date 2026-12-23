@@ -2755,14 +2755,16 @@ watch(activeTab, (newTab) => {
    왼쪽(수혜인원)과 오른쪽(출연재산)이 두 줄 높이를 쓰고,
    가운데 칸에 총 지급액과 자산현황이 위아래로 들어간다.
    자리를 적어 주지 않으면 셋째 장이 둘째 줄이 아니라 셋째 칸으로 가 버리므로
-   네 장 모두 어느 칸·어느 줄인지 못박아 둔다. */
+   네 장 모두 어느 칸·어느 줄인지 못박아 둔다.
+   줄 높이에 최저선을 두어 넉 장을 한꺼번에 늘인다.
+   190 + 20(사이 간격) + 190 = 400 이 되어 양옆 큰 칸이 400px 높이가 된다. */
 .status-cards {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(190px, 1fr));
   gap: 20px;
 }
 
