@@ -225,8 +225,8 @@
             </div>
 
             <ul ref="statusCardsEl" class="status-cards">
-              <!-- 1. 수혜인원 -->
-              <li class="status-card">
+              <!-- 1. 수혜인원 — 왼쪽 큰 칸 (두 줄 높이) -->
+              <li class="status-card status-card-tall status-card-people">
                 <p class="status-label">
                   수혜인원
                   <span class="status-note">(1979. 3.)</span>
@@ -243,11 +243,8 @@
                 <p class="status-value">{{ statusShown.people }}<span class="status-unit">명</span></p>
               </li>
 
-              <!-- 2. 총 지급액 -->
-              <li class="status-card">
-                <p class="status-label">
-                  총 지급액
-                </p>
+              <!-- 2. 총 지급액 — 가운데 위 칸. 아이콘을 글자 왼쪽에 둔다. -->
+              <li class="status-card status-card-wide">
                 <div class="status-figure">
                   <span class="status-blob" aria-hidden="true"></span>
                   <svg class="status-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -257,12 +254,14 @@
                     <path d="M15 27v14M49 27v14" />
                   </svg>
                 </div>
-                <p class="status-value">{{ statusShown.paid }}<span class="status-unit">억</span></p>
+                <div class="status-text">
+                  <p class="status-label">총 지급액</p>
+                  <p class="status-value">{{ statusShown.paid }}<span class="status-unit">억</span></p>
+                </div>
               </li>
 
-              <!-- 3. 자산현황 -->
-              <li class="status-card">
-                <p class="status-label">자산현황</p>
+              <!-- 3. 자산현황 — 가운데 아래 칸 -->
+              <li class="status-card status-card-wide">
                 <div class="status-figure">
                   <span class="status-blob" aria-hidden="true"></span>
                   <svg class="status-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -272,11 +271,14 @@
                     <path d="M4 53h56" />
                   </svg>
                 </div>
-                <p class="status-value">{{ statusShown.assets }}<span class="status-unit">억</span></p>
+                <div class="status-text">
+                  <p class="status-label">자산현황</p>
+                  <p class="status-value">{{ statusShown.assets }}<span class="status-unit">억</span></p>
+                </div>
               </li>
 
-              <!-- 4. 출연재산 — 카드를 누르면 출연 현황이 팝업으로 열린다 -->
-              <li class="status-card status-card-clickable">
+              <!-- 4. 출연재산 — 오른쪽 큰 칸. 누르면 출연 현황이 팝업으로 열린다. -->
+              <li class="status-card status-card-tall status-card-dark status-card-clickable">
                 <p class="status-label">
                   출연재산
                   <span class="status-note">({{ donorAsOf }} 현재)</span>
@@ -2749,13 +2751,19 @@ watch(activeTab, (newTab) => {
   }
 }
 
+/* 넉 장을 벤토 상자처럼 짠다.
+   왼쪽(수혜인원)과 오른쪽(출연재산)이 두 줄 높이를 쓰고,
+   가운데 칸에 총 지급액과 자산현황이 위아래로 들어간다.
+   자리를 적어 주지 않으면 셋째 장이 둘째 줄이 아니라 셋째 칸으로 가 버리므로
+   네 장 모두 어느 칸·어느 줄인지 못박아 둔다. */
 .status-cards {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .status-card {
@@ -2763,14 +2771,56 @@ watch(activeTab, (newTab) => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* 아래 여백은 안내 한 줄이 들어갈 자리다. 네 장 모두 같아야 숫자 높이가 맞는다. */
-  padding: 28px 16px 46px;
+  padding: 26px 18px 42px;
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 16px;
   background: var(--white);
   text-align: center;
   transition: transform var(--transition-normal), box-shadow var(--transition-normal),
     border-color var(--transition-normal);
+}
+
+.status-cards > :nth-child(1) {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.status-cards > :nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.status-cards > :nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.status-cards > :nth-child(4) {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+/* 두 줄 높이를 쓰는 큰 칸 */
+.status-card-tall {
+  justify-content: center;
+  gap: 2px;
+}
+
+/* 가운데 작은 칸 — 아이콘이 글자 왼쪽에 선다 */
+.status-card-wide {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 18px 24px;
+  text-align: left;
+}
+
+.status-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .status-card:hover {
@@ -2781,18 +2831,31 @@ watch(activeTab, (newTab) => {
 
 .status-label {
   margin: 0;
-  /* 괄호 설명이 붙는 카드와 안 붙는 카드의 높이를 맞춘다 */
-  min-height: 46px;
   font-size: 1.02rem;
   font-weight: 700;
   color: var(--secondary-color);
   word-break: keep-all;
 }
 
+/* 큰 칸의 제목은 바탕을 깐 이름표로 보이게 한다 */
+.status-card-tall .status-label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(245, 169, 63, 0.18);
+  color: var(--primary-color);
+}
+
+.status-card-wide .status-label {
+  font-size: 0.95rem;
+}
+
 /* 기준 시점처럼 제목에 딸린 작은 글씨 */
 .status-note {
   display: block;
-  margin-top: 4px;
+  margin-top: 2px;
   font-size: 0.78rem;
   font-weight: 400;
   color: var(--text-muted);
@@ -2807,6 +2870,26 @@ watch(activeTab, (newTab) => {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* 작은 칸은 아이콘도 작게, 위아래 여백 없이 */
+.status-card-wide .status-figure {
+  width: 62px;
+  height: 62px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.status-card-wide .status-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.status-card-wide .status-blob {
+  left: 2px;
+  top: 2px;
+  width: 38px;
+  height: 38px;
 }
 
 .status-blob {
@@ -2828,8 +2911,7 @@ watch(activeTab, (newTab) => {
 }
 
 .status-value {
-  /* 카드마다 설명 줄 수가 달라도 숫자는 같은 높이에 선다 */
-  margin: auto 0 0;
+  margin: 0;
   font-family: 'SUIT Variable', var(--font-body);
   font-size: 2.1rem;
   font-weight: 800;
@@ -2838,10 +2920,27 @@ watch(activeTab, (newTab) => {
   font-variant-numeric: tabular-nums;
 }
 
+/* 큰 칸이 자리가 넉넉하니 숫자도 그만큼 키운다 */
+.status-card-tall .status-value {
+  font-size: 2.7rem;
+}
+
+.status-card-wide .status-value {
+  font-size: 1.85rem;
+}
+
 .status-unit {
   margin-left: 2px;
   font-size: 1.25rem;
   font-weight: 700;
+}
+
+.status-card-tall .status-unit {
+  font-size: 1.45rem;
+}
+
+.status-card-wide .status-unit {
+  font-size: 1.1rem;
 }
 
 /* 누를 수 있는 카드 — 카드 전체를 덮는 투명 버튼 */
@@ -2873,6 +2972,103 @@ watch(activeTab, (newTab) => {
 
 .status-card-clickable:hover .status-more {
   color: var(--primary-color);
+}
+
+/* ----- 출연재산 — 짙은 바탕의 큰 칸 ----- */
+.status-card-dark {
+  --dark-card-bg: #0d2b45;
+  /* 아래쪽은 알약 모양 안내가 앉을 자리다. 가운데 정렬된 숫자가 거기까지 내려오지 않게 한다. */
+  padding-bottom: 72px;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, #123a5c 0%, var(--dark-card-bg) 60%);
+  overflow: hidden;
+}
+
+/* 오른쪽 아래에 옅게 번지는 빛. 장식일 뿐이라 글자를 가리지 않는다. */
+.status-card-dark::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 196, 81, 0.22) 0%, rgba(245, 196, 81, 0) 70%);
+  pointer-events: none;
+}
+
+.status-card-dark .status-label {
+  background: rgba(245, 196, 81, 0.16);
+  color: #f7d58a;
+}
+
+.status-card-dark .status-note {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.status-card-dark .status-value {
+  color: var(--white);
+}
+
+/* 아이콘은 금빛 선 그림으로. 흰색으로 칠해 둔 면은 카드 바탕색으로 되돌려
+   선만 남긴다(속성으로 준 fill 이라 CSS 가 이긴다). */
+.status-card-dark .status-icon {
+  color: #f5c451;
+}
+
+.status-card-dark .status-icon [fill='#fff'] {
+  fill: var(--dark-card-bg);
+}
+
+.status-card-dark .status-blob {
+  background: rgba(245, 196, 81, 0.22);
+  opacity: 1;
+}
+
+/* 안내 글은 테두리를 두른 알약 모양으로 */
+.status-card-dark .status-more {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: fit-content;
+  padding: 7px 18px;
+  border: 1px solid rgba(245, 196, 81, 0.5);
+  border-radius: 999px;
+  color: #f7d58a;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.status-card-dark:hover .status-more {
+  background: #f5c451;
+  border-color: #f5c451;
+  color: var(--accent-color);
+}
+
+.status-card-dark:hover {
+  border-color: rgba(245, 196, 81, 0.45);
+  box-shadow: 0 14px 30px rgba(13, 43, 69, 0.3);
+}
+
+.status-card-dark .status-card-hit {
+  border-radius: 16px;
+}
+
+.status-card-dark .status-card-hit:focus-visible {
+  outline-color: #f5c451;
+}
+
+/* ----- 수혜인원 — 왼쪽 큰 칸. 왼쪽 모서리에 주황 띠를 두른다. ----- */
+.status-card-people::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: #f5a93f;
 }
 
 /* ----- 출연 기업 팝업 ----- */
@@ -3164,10 +3360,80 @@ watch(activeTab, (newTab) => {
   }
 }
 
-/* 넉 장이 한 줄에 다 들어가지 않으면 두 줄로, 더 좁으면 한 줄에 한 장씩 */
+/* 자리가 좁아지면 벤토를 푼다.
+   두 칸으로 줄여 큰 칸 둘을 위아래로 놓고, 더 좁으면 한 줄에 한 장씩 세운다. */
 @media (max-width: 1000px) {
   .status-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+
+  /* 못박아 둔 자리를 풀어 순서대로 다시 흐르게 한다 */
+  .status-cards > :nth-child(1),
+  .status-cards > :nth-child(2),
+  .status-cards > :nth-child(3),
+  .status-cards > :nth-child(4) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .status-card-tall .status-value {
+    font-size: 2.3rem;
+  }
+
+  /* 넉 장이 모두 같은 크기가 되므로, 옆으로 눕혔던 두 장도 다시 세운다 */
+  .status-card-wide {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 26px 18px 42px;
+    text-align: center;
+  }
+
+  .status-card-wide .status-figure {
+    width: 92px;
+    height: 88px;
+    margin: 12px 0 10px;
+  }
+
+  .status-card-wide .status-icon {
+    width: 66px;
+    height: 66px;
+  }
+
+  .status-card-wide .status-blob {
+    left: 6px;
+    top: 4px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .status-text {
+    align-items: center;
+  }
+
+  /* 세운 뒤에는 제목이 위, 숫자가 아래여야 한다 */
+  .status-card-wide .status-figure {
+    order: 2;
+  }
+
+  .status-card-wide .status-text {
+    display: contents;
+  }
+
+  .status-card-wide .status-label {
+    order: 1;
+    font-size: 1.02rem;
+  }
+
+  .status-card-wide .status-value {
+    order: 3;
+    font-size: 2.3rem;
+  }
+
+  .status-card-wide .status-unit {
+    font-size: 1.45rem;
   }
 }
 
@@ -3197,16 +3463,22 @@ watch(activeTab, (newTab) => {
   }
 
   .status-label {
-    min-height: 42px;
     font-size: 0.95rem;
   }
 
-  .status-value {
+  .status-value,
+  .status-card-tall .status-value {
     font-size: 1.75rem;
   }
 
-  .status-unit {
+  .status-unit,
+  .status-card-tall .status-unit {
     font-size: 1.05rem;
+  }
+
+  .status-card-wide {
+    padding: 16px 18px;
+    gap: 12px;
   }
 }
 
