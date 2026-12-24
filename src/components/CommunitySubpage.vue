@@ -590,4 +590,101 @@ onUnmounted(() => {
     align-items: stretch;
   }
 }
+
+/* 다섯 칸짜리 표는 좁은 화면에 들어가지 않는다.
+   구분·작성자·작성일·조회수가 고정 폭 420px 을 먼저 가져가 제목 칸에 60px 남짓만 남고,
+   제목 글자가 한두 자씩 세로로 쪼개진다. 그래서 한 줄을 통째로 카드처럼 쌓는다.
+   표 구조(thead/tbody/tr/td)는 그대로 두고 보여 주는 방식만 바꾼다. */
+@media (max-width: 700px) {
+  .board-table-container {
+    overflow-x: visible;
+  }
+
+  .board-table,
+  .board-table tbody,
+  .board-tr,
+  .board-table td {
+    display: block;
+    width: auto;
+  }
+
+  /* 머리글은 카드마다 되풀이할 수 없으니 감춘다 */
+  .board-table thead {
+    display: none;
+  }
+
+  .board-tr {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 10px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .board-table td {
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .td-cat {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .td-date {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .td-title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    line-height: 1.5;
+  }
+
+  .board-title-link {
+    font-size: 0.98rem;
+  }
+
+  .td-author {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* 숫자만 있으면 무슨 수인지 알 수 없어 이름표를 붙인다 */
+  .td-views {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    text-align: left;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .td-views::before {
+    content: '조회 ';
+  }
+}
+
+@media (max-width: 768px) {
+  .sub-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 12px;
+  }
+
+  .tab-btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .board-wrapper {
+    padding: 18px 14px;
+  }
+}
 </style>

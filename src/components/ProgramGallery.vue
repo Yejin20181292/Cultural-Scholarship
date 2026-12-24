@@ -354,5 +354,23 @@ onUnmounted(() => {
   .grant-nav {
     top: 120px;
   }
+
+  /* 점은 조금만 키우고, 보이지 않는 덮개로 누르는 넓이를 36px 로 넓힌다.
+     칸 사이를 22px 로 벌려 옆 점의 덮개와 겹치지 않게 한다. */
+  .grant-dots {
+    gap: 22px;
+  }
+
+  .grant-dot {
+    position: relative;
+    width: 12px;
+    height: 12px;
+  }
+
+  .grant-dot::after {
+    content: '';
+    position: absolute;
+    inset: -12px -11px;
+  }
 }
 </style>

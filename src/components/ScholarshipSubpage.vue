@@ -705,4 +705,19 @@ onUnmounted(() => {
   .step-arrow { transform: rotate(90deg); margin: 8px 0; }
   .perf-main-card { padding: 28px 18px; }
 }
+
+/* '학술연구지원사업' 처럼 긴 이름이 한 줄에 못 들어가면
+   줄바꿈을 허용하지 않는 한 글자가 한두 자씩 세로로 쪼개진다. */
+@media (max-width: 768px) {
+  .sub-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 12px;
+  }
+
+  .tab-btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}
 </style>

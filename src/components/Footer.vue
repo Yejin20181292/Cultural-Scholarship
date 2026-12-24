@@ -366,4 +366,22 @@ onUnmounted(() => {
     width: 100%;
   }
 }
+
+/* 손가락으로 누르는 화면에서는 글줄만 한 링크가 너무 얇다.
+   칸 사이 간격(gap)은 눌리지 않으므로, 간격을 줄이고 그만큼 링크 자체를 두껍게 만든다. */
+@media (max-width: 768px) {
+  .footer-links-col ul {
+    gap: 2px;
+  }
+
+  .footer-links-col a {
+    display: inline-block;
+    padding: 9px 0;
+  }
+
+  .footer-privacy a {
+    display: inline-block;
+    padding: 8px 0;
+  }
+}
 </style>

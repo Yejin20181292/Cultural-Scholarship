@@ -1283,5 +1283,57 @@ onUnmounted(() => {
   .detail-title {
     font-size: 1.25rem;
   }
+
+  /* 탭 다섯 개가 한 줄에 들어가지 않는다. 줄바꿈을 허용하지 않으면
+     글자가 한두 자씩 세로로 쪼개져 읽을 수 없게 된다. */
+  .sub-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 12px;
+  }
+
+  .tab-btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .notice-item {
+    padding: 18px 20px;
+  }
+}
+
+/* 더 좁아지면 한 줄을 카드처럼 쌓는다.
+   구분표·날짜·화살표가 고정 폭을 먼저 가져가므로, 이 폭 아래에서는
+   제목 칸에 100px도 남지 않아 글자가 한두 자씩 세로로 내려간다.
+   태블릿(768px)까지는 한 줄 그대로가 보기 좋아 여기서만 바꾼다. */
+@media (max-width: 560px) {
+  .notice-item {
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 16px 18px;
+    gap: 8px;
+  }
+
+  .item-tag {
+    order: 1;
+    margin-right: 0;
+  }
+
+  .item-arrow {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .item-main {
+    order: 3;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .item-title {
+    font-size: 0.95rem;
+  }
 }
 </style>

@@ -695,10 +695,13 @@ onUnmounted(() => {
   flex: 1;
 }
 
+/* 화살표 그림은 작아도 되지만, 눌리는 넓이는 손가락에 맞춘다 */
 .mobile-sub-toggle {
   background: none;
   border: none;
   padding: 6px;
+  min-width: 44px;
+  min-height: 44px;
   cursor: pointer;
   color: var(--text-secondary);
   display: flex;
@@ -950,6 +953,8 @@ onUnmounted(() => {
   right: -100%;
   width: 300px;
   height: 100vh;
+  /* 휴대폰 주소창이 차지하는 높이를 뺀 실제 화면 높이. 모르는 브라우저는 위의 100vh 를 쓴다. */
+  height: 100dvh;
   background: rgba(248, 250, 252, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -958,6 +963,11 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   padding: 80px 24px 40px;
+  /* 하위 메뉴를 여럿 펼치면 내용이 화면보다 길어진다.
+     스크롤을 열어 두지 않으면 아래쪽 항목과 로그인 단추에 손이 닿지 않는다. */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   transition: right var(--transition-slow);
 }
 
@@ -1040,11 +1050,13 @@ onUnmounted(() => {
   width: 100%;
 }
 
+/* 칸 사이를 gap 으로 벌리면 그 빈 자리는 눌리지 않는다.
+   링크 자체에 위아래 여백을 줘서 손가락이 닿는 넓이를 44px 가까이 확보한다. */
 .mobile-nav ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 2px;
 }
 
 .mobile-nav a {
@@ -1052,6 +1064,7 @@ onUnmounted(() => {
   font-weight: 500;
   color: var(--text-secondary);
   display: block;
+  padding: 10px 0;
 }
 
 .mobile-nav a:hover {

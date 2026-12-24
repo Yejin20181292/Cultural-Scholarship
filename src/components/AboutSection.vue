@@ -474,5 +474,24 @@ onUnmounted(() => {
   .news-nav {
     top: 120px;
   }
+
+  /* 9px 짜리 점은 손가락으로 누르기 어렵다.
+     점은 조금만 키우고, 보이지 않는 덮개로 누르는 넓이를 36px 로 넓힌다.
+     칸 사이를 22px 로 벌려 옆 점의 덮개와 겹치지 않게 한다. */
+  .news-dots {
+    gap: 22px;
+  }
+
+  .news-dot {
+    position: relative;
+    width: 12px;
+    height: 12px;
+  }
+
+  .news-dot::after {
+    content: '';
+    position: absolute;
+    inset: -12px -11px;
+  }
 }
 </style>

@@ -422,10 +422,9 @@ watch(isAuthModalOpen, (val) => {
 <style scoped>
 .modal-backdrop {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  /* 100vw 는 세로 스크롤바 폭까지 포함해 가로로 조금 넘친다.
+     100vh 는 휴대폰 주소창에 가려 아래가 잘린다. 네 모서리에 붙이는 편이 정확하다. */
+  inset: 0;
   background: rgba(15, 23, 42, 0.6);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -820,5 +819,30 @@ watch(isAuthModalOpen, (val) => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+
+/* 좁은 화면에서는 바깥 여백과 안쪽 여백을 줄여 입력칸 폭을 확보하고,
+   닫기 단추는 손가락에 맞춰 44px 로 넓힌다. */
+@media (max-width: 480px) {
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-card {
+    max-height: 94vh;
+    max-height: 94dvh;
+    padding: 26px 18px;
+  }
+
+  .close-btn {
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
 }
 </style>

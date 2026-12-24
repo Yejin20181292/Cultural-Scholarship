@@ -1962,6 +1962,25 @@ watch(activeTab, (newTab) => {
     font-size: 0.88rem;
   }
 
+  /* 점은 조금만 키우고, 보이지 않는 덮개로 누르는 넓이를 36px 로 넓힌다.
+     칸 사이를 22px 로 벌려 옆 점의 덮개와 겹치지 않게 한다.
+     사진 상자가 넘치는 부분을 잘라내므로 덮개는 위쪽으로 더 넓힌다. */
+  .era-slide-dots {
+    gap: 22px;
+  }
+
+  .era-dot {
+    position: relative;
+    width: 12px;
+    height: 12px;
+  }
+
+  .era-dot::after {
+    content: '';
+    position: absolute;
+    inset: -16px -11px -8px;
+  }
+
   .era-body {
     padding-left: 18px;
     padding-right: 18px;

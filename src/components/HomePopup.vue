@@ -249,13 +249,17 @@ onUnmounted(() => {
   cursor: grabbing;
 }
 
+/* 손가락으로 누르는 화면을 생각해 44px 로 잡는다. × 글자는 그대로 두고 칸만 넓힌다. */
 .popup-x {
   position: absolute;
   z-index: 2;
-  top: 12px;
-  right: 14px;
-  width: 32px;
-  height: 32px;
+  top: 6px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   border: none;
   background: transparent;
   font-size: 1.7rem;
