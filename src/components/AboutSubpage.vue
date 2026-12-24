@@ -1042,12 +1042,22 @@ const disarmCountUp = () => {
   stopCountUp();
 };
 
-// 카드 넉 장이 위아래로 모두 화면 안에 들어왔는가.
-// 화면보다 카드 묶음이 더 긴 경우(좁은 화면에서 넉 장이 세로로 쌓일 때)에는
-// 화면을 위아래로 가득 채운 순간을 '다 보이는 것'으로 친다.
+// 숫자를 세기 시작할 때가 됐는가.
+//
+// 카드 묶음이 화면보다 짧으면(넓은 화면) 넉 장이 모두 들어온 순간을 쓴다.
+//
+// 좁은 화면에서는 넉 장이 세로로 쌓여 묶음이 화면보다 길어진다(예: 1080px 대 844px).
+// 이때 '화면을 위아래로 가득 채운 순간'을 조건으로 걸면 겹치는 비율이 딱 0.78 인
+// 한 지점에서만 참이 되는데, IntersectionObserver 는 미리 정해 둔 기준점을
+// 지나갈 때만 알려 주므로 그 지점에 기준점이 없으면 조건을 확인할 기회조차 없다.
+// 그래서 넉 장을 한눈에 볼 수 없는 경우에는 '묶음이 화면 한가운데를 지나는 동안'으로
+// 범위를 넓혀 둔다. 범위로 두면 어느 기준점을 지나든 한 번은 참으로 걸린다.
 const isFullyInView = (rect: DOMRectReadOnly | DOMRect) => {
   const viewH = window.innerHeight;
-  if (rect.height > viewH) return rect.top <= 0 && rect.bottom >= viewH;
+  if (rect.height > viewH) {
+    const middle = viewH / 2;
+    return rect.top <= middle && rect.bottom >= middle;
+  }
   return rect.top >= 0 && rect.bottom <= viewH;
 };
 
