@@ -1010,6 +1010,41 @@ onUnmounted(() => {
   cursor: not-allowed;
 }
 
+/* 좁은 화면에서는 자료 한 장을 위에서 아래로 쌓는다.
+   가로로 두면 배지·내용·크기·단추가 폭을 나눠 가져 제목 칸에 70px 남짓만 남고,
+   글자가 두세 자씩 세로로 내려가며 '다운로드' 넉 자까지 두 줄로 쪼개진다.
+   600px 에서는 한 줄 그대로가 보기 좋아 이 폭 아래에서만 바꾼다. */
+@media (max-width: 560px) {
+  .resource-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  /* 1) [PDF] 배지 → 2) 내용 */
+  .resource-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .file-format-badge {
+    align-self: flex-start;
+  }
+
+  /* 3) 맨 아래 — 파일 크기는 왼쪽, 내려받기 단추는 오른쪽 */
+  .resource-download {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .download-btn {
+    padding: 11px 18px;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 1024px) {
   .news-grid { grid-template-columns: 1fr; }
 }
